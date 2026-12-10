@@ -9,7 +9,8 @@ export interface ShoptetProxyOptions {
 const VITE_PREFIXES = ['/@vite', '/@id', '/@fs', '/@react-refresh', '/src/', '/node_modules/', '/tools/', '/__vite'];
 
 const DEV_SNIPPET = '<script type="module" src="/@vite/client"></script><script type="module" src="/src/dev.ts"></script>';
-const LOADER_RE = /<!--\s*my-eshop:start\s*-->[\s\S]*?<!--\s*my-eshop:end\s*-->/g;
+// NOTE: Shoptet strips HTML comments from the slot, so the production loader is matched by its jsDelivr URL
+const LOADER_RE = /<link[^>]+cdn\.jsdelivr\.net\/gh\/[^>]+\/dist\/my-eshop\.css[^>]*>|<script[^>]+cdn\.jsdelivr\.net\/gh\/[^>]+\/dist\/my-eshop\.js[^>]*><\/script>/g;
 const SKIP_REQUEST_HEADERS = new Set(['host', 'origin', 'referer', 'accept-encoding', 'content-length', 'connection']);
 const SKIP_RESPONSE_HEADERS = new Set(['content-encoding', 'content-length', 'transfer-encoding', 'connection', 'set-cookie', 'location', 'strict-transport-security']);
 
