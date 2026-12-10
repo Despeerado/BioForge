@@ -1,0 +1,6 @@
+@use 'tokens';
+
+// Harmless marker used to verify that the stylesheet is loaded
+html[data-my-eshop] {
+	--my-eshop-loaded: 1;
+}
