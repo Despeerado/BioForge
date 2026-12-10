@@ -84,7 +84,10 @@ export function shoptetProxy({ shopUrl }: ShoptetProxyOptions): Plugin {
 						// JSON-escaped form used in inline scripts
 						html = html.split(shop.origin.replace(/\//g, '\\/')).join(localOrigin.replace(/\//g, '\\/'));
 						html = html.replace(LOADER_RE, '');
-						html = html.includes('</body>') ? html.replace('</body>', `${DEV_SNIPPET}</body>`) : html + DEV_SNIPPET;
+						// Ajax odpovědi Shoptetu (JSON našeptávače, fragmenty) jsou taky text/html: snippet jen do celých stránek,
+						// jinak by rozbil JSON.parse v handleru Shoptetu
+						if (html.includes('</body>')) html = html.replace('</body>', `${DEV_SNIPPET}</body>`);
+						else if (/<html[\s>]/i.test(html)) html += DEV_SNIPPET;
 						res.end(html);
 						return;
 					}
