@@ -1,0 +1,107 @@
+// Vyhledávání v hlavičce: pilulka s jemným okrajem a pozadím surface, kulaté tlačítko s lupou uvnitř.
+// Fokus bere fieldset přes :focus-within (obrys inputu je vypnutý, jeho roli přebírá prstenec ve fresh).
+// Našeptávač Shoptetu (.search-whisperer) se vkládá do .search-form a zůstává nedotčený, jen dostane
+// zaoblení a stín. Texty: placeholder a ikonu doplňuje src/components/header-actions.ts.
+#header .search-form {
+	fieldset {
+		align-items: center;
+		background-color: var(--me-color-surface);
+		border: 1px solid var(--me-color-border);
+		border-radius: var(--me-radius-pill);
+		display: flex;
+		gap: 4px;
+		margin: 0;
+		min-height: 52px;
+		min-width: 0;
+		padding: 3px;
+		transition:
+			border-color 0.15s,
+			box-shadow 0.15s,
+			background-color 0.15s;
+		width: 100%;
+
+		&:hover {
+			border-color: var(--me-color-muted);
+		}
+
+		&:focus-within {
+			background-color: var(--me-color-white);
+			border-color: var(--me-color-fresh);
+			box-shadow: 0 0 0 4px var(--me-color-focus-ring);
+		}
+	}
+
+	.search-input,
+	.query-input {
+		background: transparent;
+		border: 0;
+		box-shadow: none;
+		color: var(--me-color-text);
+		flex: 1 1 auto;
+		font-size: 16px; // pod 16 px by iOS Safari při fokusu přiblížil stránku
+		height: 44px;
+		min-width: 0;
+		outline: 0;
+		padding: 0 8px 0 20px;
+
+		&::placeholder {
+			color: var(--me-color-muted);
+			opacity: 1;
+		}
+
+		// Nativní křížek vyhledávacího inputu v prohlížečích na Webkitu
+		&::-webkit-search-cancel-button {
+			cursor: pointer;
+		}
+	}
+
+	// Tlačítko HLEDAT: Shoptet ho barví terciární (oranžovou), oranžová zůstává pro akce a slevy
+	.btn.btn-default {
+		align-items: center;
+		background-color: var(--me-color-primary);
+		border: 0;
+		border-radius: 50%;
+		color: var(--me-color-white);
+		display: inline-flex;
+		flex: 0 0 auto;
+		height: var(--me-header-control);
+		justify-content: center;
+		margin: 0;
+		padding: 0;
+		width: var(--me-header-control);
+
+		&:hover {
+			background-color: var(--me-color-fresh-strong);
+		}
+
+		&:focus-visible {
+			background-color: var(--me-color-fresh-strong);
+			outline: 2px solid var(--me-color-primary);
+			outline-offset: 2px;
+		}
+
+		.me-icon {
+			display: block;
+		}
+	}
+
+	// Text tlačítka zůstává pro čtečky a SEO, vizuálně se nahrazuje lupou
+	.me-search-submit-text {
+		block-size: 1px;
+		clip-path: inset(50%);
+		inline-size: 1px;
+		overflow: hidden;
+		position: absolute;
+		white-space: nowrap;
+	}
+
+	.search-whisperer {
+		border-radius: 16px;
+		border-width: 1px;
+		box-shadow: var(--me-shadow-popup);
+		left: 0; // leží ve fieldsetu (static), bez left by se posunul o jeho okraj a odsazení
+		margin-top: 8px;
+		overflow: hidden;
+		top: 100%;
+	}
+}

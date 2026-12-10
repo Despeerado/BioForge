@@ -1,0 +1,136 @@
+// Drobečková navigace Classicu 11 (.breadcrumbs). DOM: span#navigation-first (domů, odkaz s ikonou) a span#navigation-N
+// (odkaz, poslední úroveň bez odkazu, jen span[itemprop=name]), mezi nimi skrytý .navigation-bullet. Odsazení dává
+// kontejner (.breadcrumbs-wrapper je .container), proto se ruší záporný okraj a boční padding odkazů.
+$breadcrumb-icon-size: 16px;
+$breadcrumb-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E");
+$breadcrumb-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11.5L12 4l9 7.5'/%3E%3Cpath d='M5.5 10v10h13V10'/%3E%3Cpath d='M10 20v-6h4v6'/%3E%3C/svg%3E");
+
+.breadcrumbs-wrapper .breadcrumbs {
+	// Nativní domek Classicu (absolutně položený ::before celé lišty) nahrazuje maska na odkazu domů
+	&::before {
+		content: none;
+	}
+
+	align-items: center;
+	color: var(--me-color-muted);
+	flex-wrap: wrap;
+	font-size: 14px;
+	line-height: 1.4;
+	margin: 0;
+	padding-block: 14px;
+
+	> span {
+		align-items: center;
+		display: flex;
+		min-width: 0;
+	}
+
+	// Oddělovač: jemná šipka před každou položkou kromě první. Nativní .navigation-bullet se nepoužívá.
+	> span + span::before {
+		background-color: var(--me-color-border);
+		content: '';
+		flex: none;
+		height: 12px;
+		margin-inline: 8px;
+		mask: $breadcrumb-chevron center / contain no-repeat;
+		width: 12px;
+	}
+
+	.navigation-bullet {
+		display: none;
+	}
+
+	a,
+	span[itemprop='name'] {
+		color: inherit;
+		display: block;
+		padding: 0;
+	}
+
+	// Classic kreslí odkazům diagonální přepážky (a::before/::after, absolutně), nahrazují je šipky mezi položkami
+	a:not(.navigation-home-icon)::before,
+	a::after {
+		content: none;
+	}
+
+	a {
+		border-radius: 4px;
+		height: auto;
+		line-height: inherit;
+		min-height: 0;
+		text-decoration: none;
+		transition: color 0.2s;
+
+		&:hover {
+			color: var(--me-color-fresh-strong);
+			text-decoration: underline;
+			text-underline-offset: 3px;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--me-color-primary);
+			outline-offset: 2px;
+		}
+	}
+
+	// Poslední úroveň: tmavší text, bez odkazu
+	[data-testid='breadcrumbsLastLevel'] span[itemprop='name'] {
+		color: var(--me-color-text);
+		font-weight: 600;
+	}
+}
+
+// Domovská ikona: nativní ikona z ::before/::after se nahradí maskou, text "Domů" zůstává pro čtečky (.sr-only)
+// #navigation-first: Classic nastavuje odkazu domů odsazení pravidlem s vyšší specificitou
+.breadcrumbs-wrapper #navigation-first a.navigation-home-icon {
+	height: $breadcrumb-icon-size;
+	padding: 0;
+	position: relative;
+	width: $breadcrumb-icon-size;
+
+	&::before {
+		background-color: currentcolor;
+		border: 0;
+		content: '';
+		height: $breadcrumb-icon-size;
+		left: 0;
+		mask: $breadcrumb-home center / contain no-repeat;
+		position: absolute;
+		top: 0;
+		transform: none;
+		width: $breadcrumb-icon-size;
+	}
+
+	&::after {
+		content: none;
+	}
+}
+
+// Mobil: jeden řádek. Mezilehlé úrovně se skryjí, zůstane domů, nadřazená a aktuální položka, delší názvy se zkrátí.
+@media (width <= 767px) {
+	.breadcrumbs-wrapper .breadcrumbs {
+		display: flex; // Classic drobečky na mobilu skrývá úplně
+		flex-wrap: nowrap;
+		overflow: hidden;
+
+		> span:not(#navigation-first, :nth-last-child(-n + 2)) {
+			display: none;
+		}
+
+		> span:not(#navigation-first) {
+			flex: 0 1 auto;
+		}
+
+		a,
+		span[itemprop='name'] {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+
+		> span:not(#navigation-first) a,
+		> span:not(#navigation-first) span[itemprop='name'] {
+			max-width: 100%;
+		}
+	}
+}

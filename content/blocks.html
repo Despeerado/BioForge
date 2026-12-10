@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="cs">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>BioForge: katalog obsahových bloků</title>
+		<!-- Náhled katalogu: npm run dev, pak https://localhost:5173/@fs/ABSOLUTNI_CESTA_K_REPU/content/blocks.html (styly z src/styles/main.scss). -->
+		<link rel="stylesheet" href="/src/styles/main.scss?direct" />
+		<style>
+			/* Jen pro náhled katalogu, do administrace se nekopíruje */
+			html {
+				font-size: 62.5%;
+			}
+			body {
+				font-family: var(--me-font-body);
+				margin: 0 auto;
+				max-width: 1200px;
+				padding: 24px 16px 80px;
+			}
+			.catalog-h {
+				border-top: 2px solid #e2dfd7;
+				font: 700 20px/1.3 sans-serif;
+				margin: 56px 0 8px;
+				padding-top: 12px;
+			}
+			.catalog-note {
+				color: #5b7065;
+				font: 14px/1.4 sans-serif;
+				margin: 0 0 12px;
+			}
+			.catalog-narrow {
+				border: 1px dashed #b8ccc3;
+				max-width: 420px;
+				padding: 8px;
+			}
+		</style>
+	</head>
+	<body>
+		<h1 style="font: 700 28px sans-serif">Katalog obsahových bloků BioForge</h1>
+		<p class="catalog-note">
+			Každý blok je mezi komentáři BLOCK a END. Zkopírujte HTML mezi nimi do zdrojového kódu WYSIWYG editoru (Nástroje, Zdrojový kód). Postup a seznam tříd: content/README.md.
+		</p>
+
+		<h2 class="catalog-h">me-btn: tlačítka</h2>
+		<p class="catalog-note">Varianty: me-btn--primary, me-btn--outline, me-btn--light (jen na tmavém pozadí).</p>
+		<!-- BLOCK me-btn -->
+		<p>
+			<a class="me-btn me-btn--primary" href="/proteiny/">Zobrazit proteiny</a>
+			<a class="me-btn me-btn--outline" href="/kvalita-a-testovani/">Jak testujeme</a>
+		</p>
+		<!-- END me-btn -->
+
+		<h2 class="catalog-h">me-glyph: ikony (me-icon je v hlavičce a patičce obsazené inline SVG)</h2>
+		<p class="catalog-note">
+			Prázdný span s CSS maskou, barvu řídí color. Názvy: leaf, flask, box, truck, shield, drop, dumbbell, bolt, moon, apple, heart, sun, search, mail, book, check, arrow, image.
+		</p>
+		<!-- BLOCK me-glyph -->
+		<p style="color: #1a7d52">
+			<span class="me-glyph me-glyph--leaf" aria-hidden="true"></span>
+			<span class="me-glyph me-glyph--flask" aria-hidden="true"></span>
+			<span class="me-glyph me-glyph--box" aria-hidden="true"></span>
+			<span class="me-glyph me-glyph--truck" aria-hidden="true"></span>
+			<span class="me-glyph me-glyph--shield" aria-hidden="true"></span>
+			<span class="me-glyph me-glyph--dumbbell" aria-hidden="true"></span>
+			<span class="me-glyph me-glyph--bolt" aria-hidden="true"></span>
+			<span class="me-glyph me-glyph--moon" aria-hidden="true"></span>
+			<span class="me-glyph me-glyph--apple" aria-hidden="true"></span>
+			<span class="me-glyph me-glyph--sun" aria-hidden="true"></span>
+			<span class="me-glyph me-glyph--heart" aria-hidden="true"></span>
+			<span class="me-glyph me-glyph--drop" aria-hidden="true"></span>
+			<span class="me-glyph me-glyph--book" aria-hidden="true"></span>
+			<span class="me-glyph me-glyph--search" aria-hidden="true"></span>
+			<span class="me-glyph me-glyph--mail" aria-hidden="true"></span>
+			<span class="me-glyph me-glyph--check" aria-hidden="true"></span>
+		</p>
+		<!-- END me-glyph -->
+
+		<h2 class="catalog-h">me-section: sekce (surface, fresh, primary)</h2>
+		<p class="catalog-note">Varianty pozadí: bez modifikátoru (bílé), me-section--surface, me-section--fresh, me-section--primary (tmavá, bílý text).</p>
+		<!-- BLOCK me-section -->
+		<div class="me-section me-section--surface">
+			<div class="me-section__head">
+				<h2 class="me-section__title">Nadpis sekce</h2>
+				<p class="me-section__lead">Krátký perex sekce, jedna až dvě věty.</p>
+			</div>
+			<p>Obsah sekce: libovolné bloky nebo běžný text.</p>
+		</div>
+		<div class="me-section me-section--primary">
+			<div class="me-section__head">
+				<h2 class="me-section__title">Tmavá sekce</h2>
+				<p class="me-section__lead">Na tmavém pozadí používejte tlačítko me-btn--light.</p>
+			</div>
+			<p style="text-align: center"><a class="me-btn me-btn--light" href="/proteiny/">Zobrazit proteiny</a></p>
+		</div>
+		<!-- END me-section -->
+
+		<h2 class="catalog-h">me-media: obrázek a text (50/50)</h2>
+		<p class="catalog-note">
+			Obrázek je v HTML vždy první, me-media--reverse prohodí sloupce jen na širším bloku (na mobilu je obrázek nahoře). Zástupný obrázek se později nahradí tagem img se třídou me-media__img.
+		</p>
+		<!-- BLOCK me-media -->
+		<div class="me-media">
+			<div class="me-media__inner">
+				<div class="me-media__img me-media__img--placeholder" aria-hidden="true"></div>
+				<div class="me-media__body">
+					<h2 class="me-media__title">Nadpis bloku</h2>
+					<p class="me-media__text">Text vedle obrázku. Zhruba dvě až čtyři věty.</p>
+					<a class="me-btn me-btn--primary" href="/kvalita-a-testovani/">Zjistit více</a>
+				</div>
+			</div>
+		</div>
+		<!-- END me-media -->
+		<!-- BLOCK me-media--reverse -->
+		<div class="me-media me-media--reverse">
+			<div class="me-media__inner">
+				<!-- Až bude fotka: <img class="me-media__img" src="/user/documents/upload/NAZEV.jpg" alt="Popis" width="800" height="600" loading="lazy" /> -->
+				<div class="me-media__img me-media__img--placeholder" aria-hidden="true"></div>
+				<div class="me-media__body">
+					<h2 class="me-media__title">Text vlevo, obrázek vpravo</h2>
+					<p class="me-media__text">Stejný blok s modifikátorem me-media--reverse.</p>
+					<ul class="me-links">
+						<li><a href="/nase-novinky/jak-vybrat-protein/">Jak vybrat protein</a></li>
+						<li><a href="/nase-novinky/kreatin-bez-mytu/">Kreatin bez mýtů</a></li>
+					</ul>
+					<a class="me-btn me-btn--outline" href="/nase-novinky/">Všechny články</a>
+				</div>
+			</div>
+		</div>
+		<!-- END me-media--reverse -->
+
+		<h2 class="catalog-h">me-tiles: dlaždice (2, 3 nebo 4 sloupce)</h2>
+		<p class="catalog-note">Sloupce: me-tiles--2, me-tiles--3, me-tiles--4. Na užším bloku se sloupce samy slučují (2, pak 1). Celá dlaždice je odkaz.</p>
+		<!-- BLOCK me-tiles -->
+		<div class="me-tiles me-tiles--3">
+			<ul class="me-tiles__list">
+				<li class="me-tile"><span class="me-glyph me-glyph--dumbbell" aria-hidden="true"></span>
+<h3 class="me-tile__title"><a class="me-tile__link" href="/proteiny/">Svaly a regenerace</a></h3>
+<p class="me-tile__text">Bílkoviny přispívají k růstu a udržení svalové hmoty.</p>
+</li>
+				<li class="me-tile"><span class="me-glyph me-glyph--bolt" aria-hidden="true"></span>
+<h3 class="me-tile__title"><a class="me-tile__link" href="/sportovni-vyziva/">Výkon při tréninku</a></h3>
+<p class="me-tile__text">Kreatin zvyšuje fyzický výkon při opakovaných krátkých a intenzivních cvičeních.</p>
+</li>
+				<li class="me-tile"><span class="me-glyph me-glyph--sun" aria-hidden="true"></span>
+<h3 class="me-tile__title"><a class="me-tile__link" href="/vitaminy-a-mineraly/">Imunita a energie</a></h3>
+<p class="me-tile__text">Vitamin D přispívá k normální funkci imunitního systému.</p>
+</li>
+			</ul>
+		</div>
+		<!-- END me-tiles -->
+		<p class="catalog-note">Ukázka v úzkém sloupci (420 px):</p>
+		<div class="catalog-narrow">
+			<div class="me-tiles me-tiles--4">
+				<ul class="me-tiles__list">
+					<li class="me-tile"><span class="me-glyph me-glyph--dumbbell" aria-hidden="true"></span>
+<h3 class="me-tile__title"><a class="me-tile__link" href="/proteiny/">Proteiny</a></h3>
+<p class="me-tile__text">Svaly a regenerace.</p>
+</li>
+					<li class="me-tile"><span class="me-glyph me-glyph--sun" aria-hidden="true"></span>
+<h3 class="me-tile__title"><a class="me-tile__link" href="/vitaminy-a-mineraly/">Vitamíny</a></h3>
+<p class="me-tile__text">Imunita a energie.</p>
+</li>
+				</ul>
+			</div>
+		</div>
+
+		<h2 class="catalog-h">me-usp: řada výhod</h2>
+		<!-- BLOCK me-usp -->
+		<div class="me-usp">
+			<ul class="me-usp__list">
+				<li>
+					<span class="me-usp__icon"><span class="me-glyph me-glyph--flask" aria-hidden="true"></span></span>
+					<div>
+						<h3 class="me-usp__title">Laboratorně ověřené šarže</h3>
+						<p class="me-usp__text">Každou šarži testujeme v laboratoři.</p>
+					</div>
+				</li>
+				<li>
+					<span class="me-usp__icon"><span class="me-glyph me-glyph--drop" aria-hidden="true"></span></span>
+					<div>
+						<h3 class="me-usp__title">Přesné dávky</h3>
+						<p class="me-usp__text">Bez zbytečných plnidel.</p>
+					</div>
+				</li>
+				<li>
+					<span class="me-usp__icon"><span class="me-glyph me-glyph--box" aria-hidden="true"></span></span>
+					<div>
+						<h3 class="me-usp__title">Odeslání do 24 hodin</h3>
+						<p class="me-usp__text">Objednávky expedujeme rychle.</p>
+					</div>
+				</li>
+				<li>
+					<span class="me-usp__icon"><span class="me-glyph me-glyph--truck" aria-hidden="true"></span></span>
+					<div>
+						<h3 class="me-usp__title">Doprava zdarma od 1 500 Kč</h3>
+						<p class="me-usp__text">Při nižší hodnotě uvidíte cenu v košíku.</p>
+					</div>
+				</li>
+			</ul>
+		</div>
+		<!-- END me-usp -->
+
+		<h2 class="catalog-h">me-cta: výzva</h2>
+		<!-- BLOCK me-cta -->
+		<div class="me-cta">
+			<div class="me-cta__inner">
+				<div>
+					<h2 class="me-cta__title">Nevíte, kterou variantu zvolit?</h2>
+					<p class="me-cta__text">Napište nám a poradíme s výběrem.</p>
+				</div>
+				<a class="me-btn me-btn--light" href="/kontakty/">Kontaktovat nás</a>
+			</div>
+		</div>
+		<!-- END me-cta -->
+
+		<h2 class="catalog-h">me-faq: akordeon (details a summary)</h2>
+		<p class="catalog-note">Funguje bez JavaScriptu. Atribut open u details otevře položku hned při načtení.</p>
+		<!-- BLOCK me-faq -->
+		<div class="me-faq">
+			<details class="me-faq__item" open>
+				<summary class="me-faq__q">Jak dlouho trvá doručení?</summary>
+				<div class="me-faq__a">
+					<p>Doba doručení závisí na zvoleném dopravci. Možnosti uvidíte v košíku, přehled najdete na stránce <a href="/doprava-a-platba/">Doprava a platba</a>.</p>
+				</div>
+			</details>
+			<details class="me-faq__item">
+				<summary class="me-faq__q">Jakou mají doplňky trvanlivost?</summary>
+				<div class="me-faq__a">
+					<p>Datum minimální trvanlivosti je uvedeno na obalu každého produktu.</p>
+				</div>
+			</details>
+		</div>
+		<!-- END me-faq -->
+	</body>
+</html>

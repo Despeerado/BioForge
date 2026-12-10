@@ -1,0 +1,147 @@
+// Karty produktů ve výpisu (kategorie, úvodní stránka, související).
+// Shoptet dělí buňky mřížky čarami a mezera 20 px vzniká z paddingu .product (10 + 10).
+// Kartou se proto stává vnitřní .p: ruším čáry buňky a rámeček s pozadím dávám na .p.
+// Specificita .products.products-block > .product (0,3,0) přebije Shoptet nth-child pravidla
+// pro border-width bez !important.
+.products.products-block > .product {
+	border-width: 0;
+}
+
+// Mezera mezi kartami vzniká z paddingu .product (10 + 10). Záporný okraj mřížky vrací první kartu
+// na levou hranu obsahu (stejnou jako logo nebo postranní panel) a poslední na pravou.
+.products-block {
+	margin-inline: -10px;
+}
+
+// Počet karet v řadě v kategorii a ve výsledcích hledání od 1400 px. Shoptet řeší sloupce šířkou buňky
+// (flex-wrap, 33,33 % od 1200 px). Selektor má specificitu 0,3,0, aby přebil .columns-4 .products-block > div.
+// Pod 1400 px platí počty Shoptetu. Poslední neúplná řada zůstává vlevo, buňky mají pevnou šířku.
+// Úvodní stránka sem nepatří: skupiny produktů jsou tam karusely (_product-carousel.scss).
+@media (width >= 1400px) {
+	.multiple-columns-body .products-page.products-block > .product {
+		width: 20%;
+	}
+}
+
+.products-block .p {
+	background-color: var(--me-color-surface);
+	border: 1px solid var(--me-color-border);
+	border-radius: 10px;
+	padding: 20px;
+	transition:
+		border-color 0.2s,
+		box-shadow 0.2s;
+
+	&:hover,
+	&:focus-within {
+		border-color: var(--me-color-fresh-strong);
+		box-shadow: 0 4px 14px var(--me-color-shadow-primary);
+	}
+
+	// Obrázek na bílé dlaždici (koncept: .thumb se zaoblením 6 px)
+	a.image {
+		background-color: var(--me-color-white);
+		border-radius: 6px;
+		margin-bottom: 14px;
+
+		img {
+			border-radius: 6px;
+		}
+	}
+
+	// Kód produktu: pozadí bylo bílé na hraně karty, přesouvám ho dovnitř karty
+	.p-code {
+		background-color: transparent;
+		color: var(--me-color-muted);
+		font-size: 12px;
+		right: 28px;
+		top: 28px;
+	}
+
+	// Spodní blok (cena + tlačítko) oddělit čárou jako .card-foot v konceptu. Bez margin-top: auto,
+	// aby ceny a tlačítka v jedné řadě karet ležely na stejné výšce (název má pevnou výšku).
+	.p-bottom {
+		border-top: 1px solid var(--me-color-border);
+		padding-top: 12px;
+	}
+
+	.name {
+		color: var(--me-color-primary);
+		font-weight: 700;
+		line-height: 1.3;
+
+		&:hover,
+		&:focus-visible {
+			color: var(--me-color-fresh-strong);
+		}
+	}
+
+	.price-final,
+	.price-final strong {
+		color: var(--me-color-text);
+		font-weight: 700;
+	}
+
+	.p-desc {
+		color: var(--me-color-muted);
+	}
+
+	// Dostupnost: Shoptet dává zelenou #3c840f inline (kontrast na surface jen 4,2:1),
+	// proto !important. Přepisuji jen tuto zelenou, ostatní stavy (např. červená) zůstanou.
+	.availability [style*='3c840f' i] {
+		color: var(--me-color-fresh-strong) !important;
+	}
+
+	// Tlačítka v kartě (barvy Do košíku jsou níže, platí i pro detail produktu)
+	.p-tools .btn {
+		border-radius: 5px;
+		font-weight: 700;
+		transition:
+			background-color 0.2s,
+			border-color 0.2s;
+	}
+
+	// Detail (u produktů s variantami): primary, hover fresh-strong, jako .btn-sm v konceptu
+	.p-tools .btn-primary {
+		background-color: var(--me-color-primary);
+		border-color: var(--me-color-primary);
+		color: var(--me-color-white);
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--me-color-fresh-strong);
+			border-color: var(--me-color-fresh-strong);
+			color: var(--me-color-white);
+		}
+	}
+}
+
+// Na mobilu (2 sloupce) menší vnitřní odsazení karty
+@media (width <= 767px) {
+	.products-block .p {
+		border-radius: 8px;
+		padding: 12px;
+
+		.p-code {
+			right: 18px;
+			top: 18px;
+		}
+	}
+}
+
+// Do košíku (výpis i detail; detail má .btn-conversion, které sdílí i objednávka, proto cílím
+// jen na .add-to-cart-button): sekundární barva z administrace #28b477 má s bílým textem jen 2,7:1,
+// proto fresh-strong (5,1:1). Hover tmavší primary (10,6:1).
+.btn.btn-cart,
+.btn.add-to-cart-button {
+	background-color: var(--me-color-fresh-strong);
+	border-color: var(--me-color-fresh-strong);
+	color: var(--me-color-white);
+
+	&:hover,
+	&:focus-visible {
+		background-color: var(--me-color-primary);
+		border-color: var(--me-color-primary);
+		color: var(--me-color-white);
+	}
+}

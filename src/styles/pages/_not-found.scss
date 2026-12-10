@@ -1,0 +1,136 @@
+// Stránka 404 (body.in-404). Obsah doplňuje src/components/not-found.ts, kategorie jsou dlaždice me-tiles.
+.in-404 .empty-content-404 {
+	margin-inline: auto;
+	max-width: 1000px;
+	width: 100%; // Classic dává .empty-content pevných 800 px
+	padding: 24px 0 56px;
+	text-align: center;
+
+	h1 {
+		color: var(--me-color-primary);
+		font-family: var(--me-font-heading);
+		font-size: clamp(28px, 4vw, 40px);
+		line-height: 1.2;
+		margin: 0 0 12px;
+		text-transform: none;
+	}
+
+	h2 {
+		color: var(--me-color-muted);
+		font-family: var(--me-font-body);
+		font-size: 20px;
+		font-weight: 400;
+		line-height: 1.4;
+		margin: 0 0 8px;
+		text-transform: none;
+	}
+
+	// Šablona dává h2 dekorativní ikonu (::after), tady ji nechceme
+	h2::after {
+		content: none;
+	}
+
+	p {
+		font-size: 16px;
+		line-height: 1.55;
+		margin: 0 0 16px;
+	}
+}
+
+// Velké číslo nad nadpisem: dekorace, čtečky ho přeskočí (aria-hidden)
+.in-404 .empty-content-404 .me-404__code {
+	background: linear-gradient(135deg, var(--me-color-primary) 0%, var(--me-color-fresh) 100%);
+	background-clip: text;
+	color: transparent;
+	font-family: var(--me-font-heading);
+	font-size: clamp(88px, 18vw, 160px);
+	font-weight: 800;
+	letter-spacing: 0;
+	line-height: 1;
+	margin: 0 0 8px;
+}
+
+// Nativní tlačítko Zpět do obchodu: vzhled sjednocen s me-btn
+.in-404 .empty-content-404 .btn {
+	background-color: var(--me-color-primary);
+	border: 2px solid var(--me-color-primary);
+	border-radius: var(--me-radius-pill);
+	color: var(--me-color-white);
+	font-size: 16px;
+	font-weight: 600;
+	min-height: 48px;
+	padding: 10px 26px;
+	text-transform: none;
+
+	&:hover,
+	&:focus-visible {
+		background-color: var(--me-color-fresh-strong);
+		border-color: var(--me-color-fresh-strong);
+		color: var(--me-color-white);
+	}
+}
+
+.me-404__extra {
+	margin-top: 40px;
+	text-align: left;
+}
+
+.me-404__search {
+	margin: 0 auto 40px;
+	max-width: 560px;
+}
+
+.me-404__search-label {
+	color: var(--me-color-primary);
+	display: block;
+	font-size: 16px;
+	font-weight: 600;
+	margin-bottom: 8px;
+}
+
+.me-404__search-row {
+	display: flex;
+	gap: 8px;
+}
+
+.me-404__search-input {
+	background-color: var(--me-color-white);
+	border: 2px solid var(--me-color-border);
+	border-radius: var(--me-radius-pill);
+	box-sizing: border-box;
+	color: var(--me-color-text);
+	flex: 1;
+	font-family: var(--me-font-body);
+	font-size: 16px;
+	height: 48px;
+	min-width: 0;
+	padding: 0 20px;
+
+	&:focus {
+		border-color: var(--me-color-primary);
+		outline: 3px solid var(--me-color-primary);
+		outline-offset: 0;
+	}
+}
+
+.in-404 .me-404__extra .me-404__heading {
+	color: var(--me-color-primary);
+	font-family: var(--me-font-heading);
+	font-size: 22px;
+	font-weight: 700;
+	margin: 0 0 16px;
+	text-align: center;
+	text-transform: none;
+}
+
+.me-404__contact {
+	margin-top: 32px;
+	text-align: center;
+}
+
+.me-404__contact a {
+	color: var(--me-color-fresh-strong);
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}

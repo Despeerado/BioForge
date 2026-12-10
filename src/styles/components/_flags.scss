@@ -1,0 +1,28 @@
+// Štítky produktů. Akce a sleva oranžové, novinka zelená, tip primary.
+// Bílý text na accent (3,5:1) a fresh (2,7:1) nesplňuje WCAG AA, proto tmavší varianty *-strong.
+.flag {
+	color: var(--me-color-white);
+
+	&.flag-action,
+	&.flag-discount {
+		background-color: var(--me-color-accent-strong);
+	}
+
+	&.flag-new {
+		background-color: var(--me-color-fresh-strong);
+	}
+
+	&.flag-tip {
+		background-color: var(--me-color-primary);
+	}
+
+	// Vlastní štítek (Výprodej) má v HTML inline style="background-color", jinak ho nelze přebít
+	&.flag-custom1 {
+		background-color: var(--me-color-accent-strong) !important;
+	}
+}
+
+.flags-extra .price-save,
+.flags-extra .price-standard {
+	color: var(--me-color-white);
+}

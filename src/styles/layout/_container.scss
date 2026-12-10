@@ -1,0 +1,37 @@
+// Kontejner celého webu (horní lišta, hlavička, menu, drobečky, obsah, patička).
+// Šířka a gutter jsou v tokenech (--me-container-*). Shoptet Classic dává .container pevnou šířku
+// podle breakpointu (747 až 1418 px) a obsah odsazuje paddingem 20 px; tady je to jedno pravidlo.
+// Pořadí řeší specificitu: build se načítá po CSS šablony, .container má stejnou specificitu (0,1,0).
+.container {
+	box-sizing: border-box;
+	max-width: calc(var(--me-container-max) + 2 * var(--me-container-gutter));
+	padding-inline: var(--me-container-gutter);
+	width: 100%; // auto by se ve flex rodiči (.content-wrapper-in) smrštilo na obsah
+}
+
+// Obsah stránky: Shoptet tu padding kontejneru ruší (0) a odsazuje až .content (20 px), takže by
+// obsah ležel jinde než logo. Odsazení dává kontejner, .content jen mezeru za postranním panelem.
+// Specificita 0,2,0 přebíjí i mobilní pravidlo .content-wrapper.container (padding 10 px).
+// Objednávka (.ordering-process .content-wrapper.container, 0,3,0) zůstává beze změny.
+.content-wrapper.container {
+	padding-inline: var(--me-container-gutter);
+}
+
+.content-wrapper-in > .content {
+	padding-inline: 0;
+}
+
+// Mezera za postranním panelem platí jen vedle něj (od 768 px), na mobilu leží panel nad obsahem
+@media (width >= 768px) {
+	.sidebar ~ .content {
+		padding-inline-start: 24px;
+	}
+}
+
+// Pruh hlavního menu: Shoptet ho roztahuje zápornými okraji o 20 px za hranu obsahu.
+// Pozadí pruhu má začínat a končit na hraně loga, text položek zůstává odsazený paddingem odkazu.
+@media (width >= 768px) {
+	#navigation {
+		margin-inline: 0;
+	}
+}

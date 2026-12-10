@@ -1,0 +1,237 @@
+// Karusel bannerů na úvodní stránce (Embla, src/components/banner-carousel.ts).
+// Karty na výšku 2:3 s pevnou velikostí (mobil 280 x 420, od 768 px 380 x 570), zaoblení 10 px jako karty produktů.
+// Karusel je přes celou šířku okna: dráha slidů sahá k oběma okrajům, ale první slide (a po doběhnutí
+// i poslední) leží na hraně kontejneru, tedy pod logem. Odsazení dráhy je --me-container-edge (procenta
+// odkazují na plnou šířku obalu). Šířka okna se nepoužívá, proto stránka nezíská vodorovný posuvník.
+// Velikosti slidů řídí CSS proměnné na .wide-carousel, takže stejné rozměry platí před inicializací
+// (původní Bootstrap DOM jako řada karet se scroll-snap) i po ní (Embla DOM): bez skoku layoutu.
+
+@use 'carousel-controls' as controls;
+
+$dots-height: 40px; // rezerva pod karuselem: 12 px odsazení + 24 px tečka + 4 px na focus ring
+
+@mixin card {
+	aspect-ratio: 2 / 3;
+	background-color: var(--me-color-surface);
+	border-radius: 10px;
+	overflow: hidden;
+	position: relative;
+}
+
+@mixin card-image {
+	display: block;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	width: 100%;
+}
+
+// Shoptet dává .wide-carousel overflow: hidden a odsazení vlevo. Ořez jen vodorovně, aby stíny
+// a focus ring nebyly seříznuté shora ani zdola.
+.wide-carousel {
+	--bc-gap: 12px;
+	--bc-slide-width: 280px;
+
+	overflow: visible;
+	overflow-x: clip;
+	padding-inline: 0;
+
+	@media (width >= 768px) {
+		--bc-gap: 20px;
+		--bc-slide-width: 380px;
+	}
+}
+
+// Pás karuselu bez plochy a bez čar: Shoptet mu jako .homepage-box dává pozadí a rámeček nahoře i dole
+.homepage-box.before-carousel {
+	background-color: transparent;
+	border-block: 0;
+}
+
+// Obal úvodního karuselu: kontejner Shoptetu se rozevře na celou šířku a ruší zápornou mezeru řady
+.before-carousel .container {
+	max-width: none;
+	min-width: 0;
+	padding-inline: 0;
+}
+
+.before-carousel .banners-row {
+	margin-inline: 0;
+}
+
+// Před inicializací (a bez JS): řada karet se scroll-snap, Bootstrap ovládání skryté.
+// Selektory mají specificitu 0,4,0 a víc, aby přebily Bootstrap pravidla pro .item a stavy slide.
+.wide-carousel > .carousel {
+	padding-bottom: $dots-height;
+
+	> .carousel-control {
+		display: none;
+	}
+
+	> .carousel-inner {
+		display: flex;
+		gap: var(--bc-gap);
+		padding-inline: var(--me-container-edge);
+		scroll-padding-inline: var(--me-container-edge);
+
+		// Shoptet (setCarouselHeight) dává .carousel-inner inline min-height podle šířky obrázku v plné šířce
+		min-height: 0 !important;
+		overflow: auto hidden;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+
+		> .item {
+			@include card;
+
+			display: block;
+			flex: 0 0 var(--bc-slide-width);
+			scroll-snap-align: start;
+
+			img {
+				@include card-image;
+			}
+
+			a {
+				display: block;
+				height: 100%;
+			}
+		}
+
+		> .item:is(.next, .prev, .active, .left, .right) {
+			display: block;
+			left: 0;
+			transform: none;
+			transition: none;
+		}
+	}
+}
+
+.banner-carousel {
+	position: relative;
+
+	&__stage {
+		position: relative;
+	}
+
+	&__viewport {
+		overflow: hidden;
+	}
+
+	&__container {
+		display: flex;
+		gap: var(--bc-gap);
+		padding-inline: var(--me-container-edge);
+		touch-action: pan-y pinch-zoom;
+	}
+
+	&__slide {
+		@include card;
+
+		flex: 0 0 var(--bc-slide-width);
+		min-width: 0;
+
+		a {
+			display: block;
+			height: 100%;
+		}
+
+		img {
+			@include card-image;
+
+			-webkit-user-drag: none;
+		}
+
+		// Focus ring ve dvou barvách je vidět na tmavém i světlém banneru a nesmí ho ořezat overflow karty
+		a:focus-visible {
+			outline: 2px solid transparent;
+
+			&::after {
+				border-radius: inherit;
+				box-shadow:
+					inset 0 0 0 3px var(--me-carousel-focus-outer),
+					inset 0 0 0 6px var(--me-carousel-focus-inner);
+				content: '';
+				inset: 0;
+				pointer-events: none;
+				position: absolute;
+			}
+		}
+	}
+
+	&__arrow {
+		@include controls.arrow;
+
+		// Šipky leží na hranách kontejneru (ne okna), procenta odkazují na šířku .banner-carousel__stage
+		&--prev {
+			left: var(--me-container-edge);
+		}
+
+		&--next {
+			right: var(--me-container-edge);
+		}
+	}
+
+	&__dots {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0;
+		justify-content: center;
+		margin-top: 12px;
+		min-height: 24px;
+		padding-bottom: 4px;
+	}
+
+	&--static &__dots {
+		visibility: hidden; // zachová výšku, takže se obsah pod karuselem neposune
+	}
+
+	// Tlačítko 24 x 24 px (cíl pro prst), vizuální tečka je ::before
+	&__dot {
+		align-items: center;
+		background: none;
+		border: 0;
+		color: var(--me-carousel-dot);
+		cursor: pointer;
+		display: flex;
+		height: 24px;
+		justify-content: center;
+		padding: 0;
+		width: 24px;
+
+		&::before {
+			background-color: currentcolor;
+			border-radius: 5px;
+			content: '';
+			height: 10px;
+			width: 10px;
+		}
+
+		&--active {
+			color: var(--me-carousel-dot-active);
+
+			&::before {
+				width: 20px;
+			}
+		}
+
+		&:hover {
+			color: var(--me-carousel-dot-active);
+		}
+
+		&:focus-visible {
+			border-radius: 50%;
+			box-shadow:
+				0 0 0 2px var(--me-carousel-focus-inner),
+				0 0 0 4px var(--me-carousel-focus-outer);
+			outline: 2px solid transparent;
+		}
+
+		@media (prefers-reduced-motion: no-preference) {
+			&::before {
+				transition:
+					background-color 0.2s,
+					width 0.2s;
+			}
+		}
+	}
+}

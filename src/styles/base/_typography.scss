@@ -1,0 +1,19 @@
+// Základ: barvy textu, tlumeného textu a okrajů. Shoptet Classic 11 řídí barvy přes
+// CSS proměnné na :root, přepis proměnných dosáhne všech míst najednou bez zvyšování specifičnosti.
+:root {
+	--colors-foregrounds-headlines-primary: var(--me-color-text);
+	--colors-foregrounds-content-primary: var(--me-color-text);
+	--colors-foregrounds-content-primary-dark: var(--me-color-text);
+	--colors-foregrounds-content-secondary: var(--me-color-text);
+	--colors-foregrounds-content-tertiary: var(--me-color-muted);
+	--colors-foregrounds-borders-secondary: var(--me-color-border);
+}
+
+// Shoptet si v postranním panelu proměnnou přepisuje lokálně na #707070
+.sidebar {
+	--colors-foregrounds-content-tertiary: var(--me-color-muted);
+}
+
+body {
+	color: var(--me-color-text);
+}

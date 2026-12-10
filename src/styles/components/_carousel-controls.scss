@@ -1,0 +1,51 @@
+// Společný vzhled ovládání karuselů (bannery, produktové skupiny): kulatá šipka 48 px.
+// Mixin se vkládá do `&__arrow` bloku karuselu, umístění (left, right, top) si určuje každý karusel sám.
+// Barvy jsou v tokenech --me-carousel-*: ikona primary na bílé 10,6:1, při hoveru bílá na primary,
+// focus ring ve dvou barvách (bílá + primary) je vidět na světlém i tmavém podkladu (nad 3:1).
+@mixin arrow {
+	align-items: center;
+	background-color: var(--me-carousel-arrow-bg);
+	border: 0;
+	border-radius: 50%;
+	box-shadow: 0 2px 8px var(--me-color-shadow-primary);
+	color: var(--me-carousel-arrow-fg);
+	cursor: pointer;
+	display: none;
+	height: 48px;
+	justify-content: center;
+	margin-top: -24px;
+	padding: 0;
+	position: absolute;
+	top: 50%;
+	width: 48px;
+	z-index: 1;
+
+	@media (width >= 768px) {
+		display: flex;
+	}
+
+	&:hover {
+		background-color: var(--me-carousel-arrow-bg-hover);
+		color: var(--me-carousel-arrow-fg-hover);
+	}
+
+	&:focus-visible {
+		box-shadow:
+			0 0 0 3px var(--me-carousel-focus-inner),
+			0 0 0 6px var(--me-carousel-focus-outer);
+		outline: 2px solid transparent;
+	}
+
+	&:disabled {
+		opacity: 0;
+		pointer-events: none;
+		visibility: hidden;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		transition:
+			background-color 0.2s,
+			color 0.2s,
+			opacity 0.2s;
+	}
+}

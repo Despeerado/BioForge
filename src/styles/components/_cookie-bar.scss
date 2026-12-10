@@ -1,0 +1,27 @@
+// Cookie lišta. Shoptet barví lištu CSS proměnnými --cookies-notice-* nastavenými inline na :root
+// (tmavě modrá #1A1937), takže stačí přepsat proměnné na prvku lišty.
+// Názvy tříd Shoptetu (siteCookies__*) neodpovídají BEM vzoru stylelintu, proto se lišta
+// cílí přes stabilní atribut data-testid, který Shoptet používá i v testech.
+// Kontrasty: bílá na primary 10,6:1, primary na bílé (tlačítka) 10,6:1,
+// bílá na fresh-strong (hover tlačítka Nastavení) 5,1:1.
+[data-testid='cookiesPopup'] {
+	--cookies-notice-background: var(--me-color-primary);
+	--cookies-notice-color: var(--me-color-white);
+	--cookies-notice-button-hover: var(--me-color-surface-fresh);
+	--cookies-notice-link-hover: var(--me-color-fresh-strong);
+
+	// Stín formuláře byl modrý (rgba(27, 25, 57)), teď v odstínu primary
+	> div {
+		box-shadow: 0 0 30px var(--me-color-shadow-primary);
+	}
+
+	// Po scrollu je lišta přes celou šířku a stín nese kontejner
+	&[class*='--scrolled'] {
+		box-shadow: 0 0 30px var(--me-color-shadow-primary);
+	}
+
+	// Tlačítka Odmítnout, Souhlasím a Nastavení: sjednocené zaoblení s kartami a tlačítky e-shopu
+	button {
+		border-radius: 6px;
+	}
+}

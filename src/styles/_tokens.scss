@@ -1,13 +1,87 @@
-// TODO: replace placeholders with tokens from Figma
+// Design tokeny BioForge (paleta z vizuálního konceptu). Hex hodnoty patří jen sem.
 :root {
-	--me-color-primary: #3c7781;
-	--me-color-text: #1a1a1a;
+	// Barvy
 	--me-color-bg: #fff;
+	--me-color-white: #fff;
+	--me-color-surface: #f4f2ed;
+	--me-color-surface-fresh: #ebf5f0;
+	--me-color-text: #1a1d1a;
+	--me-color-muted: #5b7065;
+	--me-color-primary: #1e4638;
+	--me-color-fresh: #28b477;
+	--me-color-fresh-hover: #219a65;
+	--me-color-accent: #d96b27;
+	--me-color-accent-hover: #b95a1e;
+
+	// Tmavší varianty pro bílý text na štítcích (kontrast nad 4,5:1)
+	--me-color-fresh-strong: #1a7d52;
+	--me-color-accent-strong: #b95a1e;
+	--me-color-border: #e2dfd7;
+	--me-color-shadow-primary: rgb(30 70 56 / 40%); // stín nad primary (cookie lišta)
+
+	// Hlavička: ovládací prvky (min. cílová plocha 44 px), ikony 24 px, zaoblení a prstenec fokusu
+	--me-header-control: 44px;
+	--me-header-icon: 24px;
+	--me-radius-pill: 999px;
+	--me-color-focus-ring: rgb(40 180 119 / 30%); // fresh na bílé; obrys prvku si drží kontrast sám (primary)
+	--me-shadow-popup: 0 8px 24px rgb(30 70 56 / 14%);
+
+	// Karusel bannerů: šipky (primary na bílé 10,6:1) a tečky (muted na bílé 5,3:1 a na surface 4,8:1, aktivní primary 9,4:1)
+	--me-carousel-arrow-bg: var(--me-color-white);
+	--me-carousel-arrow-fg: var(--me-color-primary);
+	--me-carousel-arrow-bg-hover: var(--me-color-primary);
+	--me-carousel-arrow-fg-hover: var(--me-color-white);
+	--me-carousel-dot: var(--me-color-muted);
+	--me-carousel-dot-active: var(--me-color-primary);
+	--me-carousel-focus-inner: var(--me-color-white);
+	--me-carousel-focus-outer: var(--me-color-primary);
+
+	// Patička
+	--me-color-footer-bg: #1e4638;
+	--me-color-footer-text: #d8e4df;
+	--me-color-footer-muted: #b8ccc3;
+	--me-color-footer-border: rgb(255 255 255 / 12%);
+	--me-color-footer-chip-bg: rgb(255 255 255 / 8%); // chipy dopravy a plateb
+	--me-color-footer-focus: #fff; // obrys fokusu na tmavém pozadí (kontrast 10,6:1)
+
+	// Mezery
 	--me-space-1: 0.25rem;
 	--me-space-2: 0.5rem;
 	--me-space-3: 1rem;
 	--me-space-4: 1.5rem;
-	--me-font-body: 'Source Sans 3', sans-serif;
-	--me-font-heading: 'Exo 2', sans-serif;
+
+	// Kontejner: obsah max. 1680 px plus boční odsazení (gutter) na každé straně. Šířka gutteru roste
+	// s viewportem (media query níže). Edge je vzdálenost levé (a pravé) hrany obsahu od okraje plného
+	// bloku: využívá se u prvků přes celou šířku (karusel), kde procenta odkazují na šířku rodiče.
+	--me-container-max: 1680px;
+	--me-container-gutter: 16px;
+	--me-container-edge: max(var(--me-container-gutter), calc((100% - var(--me-container-max)) / 2));
+
+	// Písma: bere je z návrháře šablon Shoptetu (Nastavení, Písmo), ten je i načítá; fallback pro dev bez šablony
+	--me-font-body: var(--template-font, 'Source Sans 3'), sans-serif;
+	--me-font-heading: var(--template-headings-font, 'Exo 2'), sans-serif;
 	--me-font-size-base: 1rem;
+}
+
+// Breakpointy Bootstrapu: md 768, xl 1200
+@media (width >= 768px) {
+	:root {
+		--me-container-gutter: 24px;
+	}
+}
+
+@media (width >= 1200px) {
+	:root {
+		--me-container-gutter: 32px;
+	}
+}
+
+// Hlavní menu kategorií (src/styles/layout/_navigation.scss)
+:root {
+	--me-nav-height: 52px; // výška pruhu menu na desktopu
+	--me-nav-pad: 22px; // vodorovné odsazení odkazu (mezera mezi položkami je dvojnásobek)
+	--me-nav-row: 48px; // výška řádku v mobilním menu
+	--me-nav-underline: 3px;
+	--me-shadow-drawer: -8px 0 24px rgb(30 70 56 / 18%);
+	--me-nav-transition: 0.2s ease-out;
 }

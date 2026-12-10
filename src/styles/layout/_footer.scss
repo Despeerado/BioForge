@@ -1,0 +1,376 @@
+// Patička. Shoptet barví jen #footer>.container, proto nastavujeme obě úrovně.
+#footer,
+#footer > .container {
+	background-color: var(--me-color-footer-bg);
+	color: var(--me-color-footer-text);
+}
+
+#footer {
+	.footer-bottom,
+	.custom-footer,
+	.footer-links-icons {
+		border-color: var(--me-color-footer-border);
+	}
+
+	.copyright,
+	.contact-box,
+	.footer-bottom {
+		color: var(--me-color-footer-muted);
+	}
+
+	strong,
+	h4 {
+		color: var(--me-color-white);
+	}
+
+	// ul a: Shoptet má pravidlo "#footer ul a" se stejnou specifičností
+	a,
+	ul a,
+	.contact-box a {
+		color: var(--me-color-footer-muted);
+
+		&:hover,
+		&:focus-visible {
+			color: var(--me-color-white);
+		}
+	}
+}
+
+// Nová patička (src/components/site-footer.ts). Nativní logo a seznam odkazů zůstávají v DOM, po inicializaci
+// se skryjí; bez JS je patička Shoptetu funkční. Selektory začínají #footer, aby vyhrály nad "#footer ul a".
+#footer .footer-rows.me-footer-ready {
+	> .site-name,
+	> .custom-footer {
+		display: none;
+	}
+}
+
+#footer .me-footer {
+	color: var(--me-color-footer-text);
+	font-family: var(--me-font-body);
+	font-size: 16px; // html má v Classicu font-size 10px
+	line-height: 1.5;
+	padding-block: 48px 8px;
+	text-align: left;
+
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+}
+
+#footer .me-footer__grid {
+	display: grid;
+	gap: 32px 24px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+// Nadpisy bloků. Shoptet barví h3 sám, proto výslovně bílá.
+#footer .me-footer__heading,
+#footer .me-footer__subheading {
+	color: var(--me-color-white);
+	font-family: var(--me-font-heading);
+	font-weight: 700;
+	letter-spacing: 0;
+	margin: 0 0 16px;
+	text-transform: none;
+}
+
+#footer .me-footer__heading {
+	font-size: 18px;
+	line-height: 1.3;
+}
+
+#footer .me-footer__subheading {
+	font-size: 15px;
+	margin-bottom: 12px;
+}
+
+// Odkazy: podtržení zůstává (rozlišení odkazu nespoléhá jen na barvu), na hoveru a fokusu bílá
+#footer .me-footer a {
+	color: var(--me-color-footer-text);
+	text-decoration: none;
+
+	&:hover,
+	&:focus-visible {
+		color: var(--me-color-white);
+		text-decoration: underline;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--me-color-footer-focus);
+		outline-offset: 3px;
+		border-radius: 4px;
+	}
+}
+
+#footer .me-footer__list {
+	display: grid;
+	gap: 10px;
+}
+
+// Brand
+#footer .me-footer__logo {
+	display: inline-block;
+	margin-bottom: 16px;
+	text-decoration: none;
+
+	&:hover,
+	&:focus-visible {
+		text-decoration: none;
+	}
+}
+
+#footer .me-footer__logo-text {
+	color: var(--me-color-white);
+	font-family: var(--me-font-heading);
+	font-size: 34px;
+	font-weight: 800;
+	letter-spacing: -0.035em;
+	line-height: 1.2;
+}
+
+#footer .me-footer__tagline {
+	color: var(--me-color-footer-muted);
+	margin: 0 0 24px;
+	max-width: 32ch;
+}
+
+#footer .me-footer__socials {
+	display: flex;
+	gap: 8px;
+}
+
+#footer .me-footer__social {
+	align-items: center;
+	border: 1px solid var(--me-color-footer-muted);
+	border-radius: var(--me-radius-pill);
+	display: inline-flex;
+	height: var(--me-header-control);
+	justify-content: center;
+	width: var(--me-header-control);
+
+	&:hover,
+	&:focus-visible {
+		background-color: var(--me-color-footer-chip-bg);
+		border-color: var(--me-color-white);
+		text-decoration: none;
+	}
+
+	.me-icon {
+		display: block;
+		pointer-events: none;
+	}
+}
+
+// Zákaznická podpora
+#footer .me-footer__contact-list {
+	display: grid;
+	gap: 4px;
+}
+
+#footer .me-footer__contact-item {
+	align-items: center;
+	display: flex;
+	gap: 12px;
+	min-height: 32px;
+}
+
+#footer .me-footer__contact-icon {
+	color: var(--me-color-footer-muted);
+	display: inline-flex;
+	flex: 0 0 auto;
+}
+
+#footer .me-footer__hours {
+	color: var(--me-color-footer-text);
+}
+
+// Řádek dopravy a plateb
+#footer .me-footer__services {
+	border-top: 1px solid var(--me-color-footer-border);
+	display: grid;
+	gap: 24px 48px;
+	margin-top: 40px;
+	padding-block: 24px;
+}
+
+#footer .me-footer__chip-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+#footer .me-footer__chip {
+	background-color: var(--me-color-footer-chip-bg);
+	border: 1px solid var(--me-color-footer-border);
+	border-radius: var(--me-radius-pill);
+	color: var(--me-color-footer-text);
+	font-size: 14px;
+	line-height: 1.2;
+	padding: 8px 14px;
+}
+
+// Nadpis sloupce je na desktopu text, na mobilu tlačítko akordeonu
+#footer .me-footer__toggle {
+	align-items: center;
+	background: transparent;
+	border: 0;
+	color: inherit;
+	cursor: pointer;
+	display: flex;
+	font: inherit;
+	justify-content: space-between;
+	letter-spacing: inherit;
+	min-height: var(--me-header-control);
+	padding: 0;
+	text-align: left;
+	width: 100%;
+
+	&:focus-visible {
+		outline: 2px solid var(--me-color-footer-focus);
+		outline-offset: 2px;
+		border-radius: 4px;
+	}
+
+	.me-icon {
+		flex: 0 0 auto;
+		transition: transform 0.2s;
+	}
+}
+
+#footer .me-footer__col.is-open .me-footer__toggle .me-icon {
+	transform: rotate(180deg);
+}
+
+// Tablet: 2 sloupce, brand přes celou šířku
+@media (width >= 768px) {
+	#footer .me-footer__grid > .me-footer__brand {
+		grid-column: 1 / -1;
+	}
+
+	#footer .me-footer__services {
+		grid-template-columns: auto 1fr;
+	}
+}
+
+// Desktop: brand | 3 sloupce odkazů | podpora
+@media (width >= 1024px) {
+	#footer .me-footer__grid {
+		gap: 32px;
+		grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)) minmax(0, 1.3fr);
+	}
+
+	#footer .me-footer__grid > .me-footer__brand {
+		grid-column: auto;
+	}
+}
+
+// Mobil: brand a podpora nahoře, sloupce odkazů jako akordeon (zavřené, dokud je JS neotevře)
+@media (width <= 767px) {
+	#footer .me-footer {
+		padding-block-start: 32px;
+	}
+
+	#footer .me-footer__grid {
+		gap: 0;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	#footer .me-footer__brand {
+		margin-bottom: 24px;
+		order: 1;
+	}
+
+	#footer .me-footer__contact {
+		margin-bottom: 24px;
+		order: 2;
+	}
+
+	#footer .me-footer__col {
+		order: 3;
+	}
+
+	#footer .me-footer__col.is-accordion {
+		border-top: 1px solid var(--me-color-footer-border);
+
+		.me-footer__heading {
+			margin: 0;
+		}
+
+		.me-footer__panel {
+			display: none;
+		}
+
+		&.is-open .me-footer__panel {
+			display: block;
+			padding-bottom: 12px;
+		}
+
+		.me-footer__list {
+			gap: 0;
+		}
+
+		.me-footer__link {
+			align-items: center;
+			display: flex;
+			min-height: var(--me-header-control);
+		}
+	}
+
+	#footer .me-footer__contact .me-footer__link--contact {
+		align-items: center;
+		display: inline-flex;
+		min-height: var(--me-header-control);
+	}
+
+	#footer .me-footer__services {
+		margin-top: 0;
+	}
+}
+
+// Spodní lišta: copyright vlevo, Shoptet vpravo; na mobilu pod sebou
+#footer .container.footer-bottom {
+	align-items: center;
+	display: flex;
+	flex-flow: row-reverse wrap;
+	gap: 8px 24px;
+	justify-content: space-between;
+	padding-block: 20px;
+	text-align: left;
+
+	// Clearfix Shoptetu by se ve flexu stal prázdnou položkou a přidal mezeru
+	&::before,
+	&::after {
+		content: none;
+	}
+
+	.copyright {
+		color: var(--me-color-footer-muted);
+		flex: 1 1 auto;
+		float: none;
+		margin: 0;
+		padding: 0;
+		text-align: left;
+	}
+
+	#signature {
+		flex: 0 0 auto;
+		float: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.copyright a.cookies-settings {
+		margin-inline-start: 12px;
+		text-decoration: underline;
+	}
+}
+
+@media (width <= 767px) {
+	#footer .container.footer-bottom {
+		align-items: flex-start;
+		flex-flow: column-reverse nowrap;
+	}
+}

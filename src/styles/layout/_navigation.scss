@@ -1,0 +1,435 @@
+// Hlavní menu kategorií (Classic 11): `nav#navigation > .navigation-in > ul.menu-level-1`, podmenu `ul.menu-level-2`.
+// Desktop (od 768 px): bílý pruh s linkami, odkazy s podtržením při hover/fokusu/aktivní kategorii, podmenu jako
+// bílý panel pod položkou. Mobil (do 767 px): off-canvas panel z pravé strany, otevírá ho burger v hlavičce.
+// Shoptet přepíná třídy sám: `fitted`/`visible` na nav, `splitted` na položkách, které se nevešly (jdou do
+// `.menu-helper` "Více"), `exp` na rozbalené položce a `submenu-visible` na body. Aktivní kategorie má `a.active`.
+// Selektory začínají #navigation, takže přepis vyhrává specificitou a ne !important.
+
+// Společné: odkazy bez dekorace, písmo těla
+#navigation .navigation-in a {
+	text-decoration: none;
+	text-transform: none;
+}
+
+// Šipka podkategorií: glyph fontu Shoptetu, na obou zařízeních jen otáčení
+#navigation .submenu-arrow {
+	color: currentcolor;
+	font-size: 10px;
+	line-height: 1;
+}
+
+@media (width <= 767px) {
+	#navigation {
+		background-color: var(--me-color-white);
+	}
+
+	.navigation-window-visible #navigation {
+		box-shadow: var(--me-shadow-drawer);
+	}
+
+	#navigation .navigation-in {
+		background-color: var(--me-color-white);
+		box-sizing: border-box;
+		padding-top: var(--me-nav-row); // místo pro tlačítko zavření
+	}
+
+	#navigation .navigation-close {
+		align-items: center;
+		box-sizing: border-box;
+		color: var(--me-color-primary);
+		cursor: pointer;
+		display: flex;
+		height: var(--me-nav-row);
+		justify-content: center;
+		padding: 0;
+		width: var(--me-nav-row);
+		z-index: 1;
+	}
+
+	#navigation .navigation-in > ul > li {
+		border-color: var(--me-color-border);
+	}
+
+	// Řádek: text vlevo, šipka v pravém rohu jako samostatná cílová plocha (rozbalení řeší handler na šipce)
+	#navigation .navigation-in > ul > li > a,
+	#navigation .navigation-in ul.menu-level-2 li > a:not([aria-hidden='true']),
+	#navigation .navigation-in ul.menu-level-2 li > div > a,
+	#navigation .navigation-in > ul:not(.menu-level-1) li > a {
+		align-items: center;
+		box-sizing: border-box;
+		display: flex;
+		font-family: var(--me-font-body);
+		min-height: var(--me-nav-row);
+		padding-block: 0;
+		padding-inline: 20px 0;
+	}
+
+	#navigation .navigation-in > ul > li > a {
+		color: var(--me-color-primary);
+		font-size: 16px;
+		font-weight: 600;
+		line-height: 1.25;
+	}
+
+	#navigation .navigation-in > ul > li > a b {
+		font-weight: inherit;
+	}
+
+	#navigation .navigation-in > ul > li > a.active {
+		box-shadow: inset 3px 0 0 var(--me-color-fresh);
+	}
+
+	#navigation .navigation-in > ul > li.exp > a {
+		background-color: var(--me-color-surface-fresh);
+	}
+
+	#navigation .navigation-in > ul > li > a .submenu-arrow {
+		align-items: center;
+		display: flex;
+		flex: 0 0 auto;
+		height: var(--me-nav-row);
+		justify-content: center;
+		margin-left: auto;
+		padding: 0;
+		width: var(--me-nav-row);
+	}
+
+	// Podkategorie: odsazené, na surface pozadí, 48 px řádky
+	#navigation .navigation-in ul.menu-level-2 {
+		background-color: var(--me-color-surface);
+		border-top: 1px solid var(--me-color-border);
+	}
+
+	#navigation .navigation-in ul.menu-level-2 li {
+		border-color: var(--me-color-border);
+	}
+
+	#navigation .navigation-in ul.menu-level-2 li + li {
+		border-top: 1px solid var(--me-color-border);
+	}
+
+	#navigation .navigation-in ul.menu-level-2 li > div > a,
+	#navigation .navigation-in ul.menu-level-2 li > a:not([aria-hidden='true']) {
+		color: var(--me-color-text);
+		font-size: 15px;
+		font-weight: 500;
+		padding-inline: 36px 20px;
+	}
+
+	#navigation .navigation-in ul.menu-level-2 li > div > a:hover,
+	#navigation .navigation-in ul.menu-level-2 li > a:not([aria-hidden='true']):hover {
+		color: var(--me-color-primary);
+	}
+
+	// Přihlášení pod kategoriemi
+	#navigation .navigation-in > ul:not(.menu-level-1) li > a {
+		color: var(--me-color-primary);
+		font-size: 15px;
+		font-weight: 500;
+		padding-inline: 20px;
+	}
+
+	#navigation .navigation-in a:focus-visible,
+	#navigation .navigation-close:focus-visible {
+		outline: 2px solid var(--me-color-primary);
+		outline-offset: -2px;
+	}
+}
+
+@media (width >= 768px) {
+	// Pruh menu: bílý, jemné linky nahoře a dole (inset stín nezabírá místo, takže podmenu navazuje na spodní hranu)
+	#navigation {
+		background-color: var(--me-color-white);
+		box-shadow:
+			inset 0 1px 0 var(--me-color-border),
+			inset 0 -1px 0 var(--me-color-border);
+		height: var(--me-nav-height);
+	}
+
+	#navigation .navigation-in {
+		background-color: transparent;
+		font-family: var(--me-font-body);
+		font-size: 16px;
+		line-height: 1.25;
+	}
+
+	#navigation .navigation-in > ul {
+		align-items: stretch;
+	}
+
+	// Položky bez oddělovačů, bez Shoptetového posunu při hoveru
+	#navigation .navigation-in > ul > li {
+		border: 0;
+	}
+
+	#navigation .navigation-in > ul > li.ext {
+		position: relative; // podmenu se kotví k položce, ne k celému pruhu
+	}
+
+	#navigation .navigation-in > ul > li > a,
+	#navigation .navigation-in > ul > li > a:hover,
+	#navigation .navigation-in > ul > li.exp > a,
+	#navigation .navigation-in > ul > li:first-child > a,
+	#navigation .navigation-in > ul > li:first-child > a:hover {
+		align-items: center;
+		background-color: transparent;
+		box-sizing: border-box;
+		color: var(--me-color-primary);
+		display: flex;
+		font-size: var(--me-nav-font, 16px);
+		font-weight: 600;
+		height: var(--me-nav-height);
+		margin: 0;
+		padding: 0 var(--me-nav-pad);
+	}
+
+	// První položka leží na hraně obsahu (logo)
+	#navigation .navigation-in > ul > li:first-child > a,
+	#navigation .navigation-in > ul > li:first-child > a:hover {
+		padding-inline-start: 0;
+	}
+
+	#navigation .navigation-in > ul > li > a b {
+		align-items: center;
+		display: flex;
+		font-weight: inherit;
+		height: 100%;
+		position: relative;
+		white-space: nowrap;
+	}
+
+	// Podtržení: animované roztažení zleva
+	#navigation .navigation-in > ul > li > a b::after {
+		background-color: var(--me-color-fresh);
+		border-radius: 2px 2px 0 0;
+		bottom: 0;
+		content: '';
+		height: var(--me-nav-underline);
+		left: 0;
+		position: absolute;
+		right: 0;
+		transform: scaleX(0);
+		transform-origin: left center;
+		transition: transform var(--me-nav-transition);
+	}
+
+	#navigation .navigation-in > ul > li > a:hover b::after,
+	#navigation .navigation-in > ul > li > a:focus-visible b::after,
+	#navigation .navigation-in > ul > li > a.active b::after,
+	#navigation .navigation-in > ul > li.ext:focus-within:not([data-me-closed]) > a b::after,
+	#navigation .navigation-in > ul > li.exp > a b::after {
+		transform: scaleX(1);
+	}
+
+	#navigation .navigation-in > ul > li > a:focus-visible {
+		outline: 2px solid var(--me-color-primary);
+		outline-offset: -6px;
+		border-radius: 8px;
+	}
+
+	// "Veškerý sortiment": ikona mřížky před textem (maska, barva z currentcolor)
+	#navigation .navigation-in > ul > li > a[href$='/sortiment/'] b::before {
+		background-color: var(--me-color-fresh-strong);
+		content: '';
+		flex: 0 0 auto;
+		height: 18px;
+		margin-inline-end: 10px;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Crect x='3.5' y='3.5' width='7' height='7' rx='1.5'/%3E%3Crect x='13.5' y='3.5' width='7' height='7' rx='1.5'/%3E%3Crect x='3.5' y='13.5' width='7' height='7' rx='1.5'/%3E%3Crect x='13.5' y='13.5' width='7' height='7' rx='1.5'/%3E%3C/svg%3E")
+			center / contain no-repeat;
+		width: 18px;
+	}
+
+	// Malá šipka u položek s podmenu (Shoptet ji na desktopu skrývá)
+	#navigation .navigation-in > ul > li.ext > a > .submenu-arrow {
+		align-items: center;
+		display: flex;
+		font-size: 8px;
+		padding-left: 7px;
+	}
+
+	// Podmenu: bílý panel pod položkou, jeden sloupec
+	#navigation .navigation-in ul.menu-level-2 {
+		background-color: var(--me-color-white);
+		border: 1px solid var(--me-color-border);
+		border-radius: 14px;
+		box-shadow: var(--me-shadow-popup);
+		box-sizing: border-box;
+		left: 0;
+		margin: 0;
+		min-width: 260px;
+		padding: 8px;
+		text-align: left;
+		top: 100%;
+		width: max-content;
+	}
+
+	// Rozbalení myší dělá Shoptet (`exp` + `submenu-visible`), klávesnicí tady :focus-within (Shoptet ji nepodporuje:
+	// Enter jen následuje odkaz). Escape zavře panel přes data-me-closed (src/components/main-menu.ts).
+	.submenu-visible #navigation .navigation-in > ul > li.ext.exp > ul,
+	#navigation .navigation-in > ul > li.ext:focus-within:not([data-me-closed]) > ul {
+		align-items: stretch;
+		border-bottom: 1px solid var(--me-color-border);
+		display: flex;
+		flex-flow: column nowrap;
+	}
+
+	#navigation:has(li.ext:focus-within:not([data-me-closed])) {
+		overflow: visible;
+	}
+
+	#navigation .navigation-in > ul > li.ext:focus-within:not([data-me-closed]) > a .submenu-arrow::after {
+		transform: rotate(180deg);
+	}
+
+	#navigation .navigation-in > ul > li.ext > ul > li {
+		align-items: stretch;
+		display: block;
+		flex: 0 0 auto;
+		min-height: 0;
+		width: auto;
+	}
+
+	// Náhledové obrázky podkategorií v seznamu nejsou potřeba (aria-hidden, mimo pořadí tabulátoru)
+	#navigation .navigation-in > ul > li.ext > ul > li > a.menu-image {
+		display: none;
+	}
+
+	#navigation .navigation-in > ul > li.ext > ul > li > div {
+		display: block;
+		width: auto;
+	}
+
+	#navigation .navigation-in > ul > li.ext > ul > li > div > a,
+	#navigation .navigation-in > ul > li.ext > ul > li > a:not([aria-hidden='true']) {
+		border-radius: 8px;
+		box-sizing: border-box;
+		color: var(--me-color-text);
+		display: block;
+		font-size: 15px;
+		font-weight: 500;
+		line-height: 1.3;
+		padding: 10px 14px;
+		transition:
+			background-color 0.15s,
+			color 0.15s;
+		width: 100%;
+	}
+
+	#navigation .navigation-in > ul > li.ext > ul > li > div > a:hover,
+	#navigation .navigation-in > ul > li.ext > ul > li > a:not([aria-hidden='true']):hover,
+	#navigation .navigation-in > ul > li.ext > ul > li > div > a:focus-visible {
+		background-color: var(--me-color-surface);
+		color: var(--me-color-primary);
+	}
+
+	#navigation .navigation-in > ul > li.ext > ul > li > div > a:focus-visible {
+		outline: 2px solid var(--me-color-primary);
+		outline-offset: -2px;
+	}
+
+	#navigation .navigation-in > ul > li.ext > ul > li > div > a.active {
+		background-color: var(--me-color-surface-fresh);
+		color: var(--me-color-primary);
+	}
+
+	// Třetí úroveň (Shoptet ji vypisuje inline pod názvem): drobný popisek
+	#navigation .navigation-in > ul > li.ext > ul > li > div > ul {
+		display: none;
+	}
+}
+
+// Tlačítko "Více" (burger vpravo): Shoptet ho zobrazí jen tehdy, když se položky nevejdou (`.visible`).
+// Obsahuje kopie přetékajících položek, proto dostane stejný vzhled panelu jako podmenu.
+@media (width >= 768px) {
+	.navigation-wrapper .menu-helper {
+		color: var(--me-color-primary);
+		font-family: var(--me-font-body);
+		height: var(--me-nav-height);
+	}
+
+	.navigation-wrapper .menu-helper::after {
+		border-radius: 10px;
+		color: var(--me-color-primary);
+		font-size: 20px;
+		height: 40px;
+		line-height: 40px;
+		transition: background-color 0.15s;
+		width: 40px;
+	}
+
+	.navigation-wrapper .menu-helper:hover::after,
+	.navigation-wrapper .menu-helper:focus-visible::after,
+	.menu-helper-visible .navigation-wrapper .menu-helper::after {
+		background-color: var(--me-color-surface-fresh);
+	}
+
+	.navigation-wrapper .menu-helper:focus-visible {
+		outline: 0;
+	}
+
+	.navigation-wrapper .menu-helper:focus-visible::after {
+		outline: 2px solid var(--me-color-primary);
+		outline-offset: -2px;
+	}
+
+	.navigation-wrapper .menu-helper > ul {
+		background-color: var(--me-color-white);
+		border: 1px solid var(--me-color-border);
+		border-radius: 14px;
+		box-shadow: var(--me-shadow-popup);
+		box-sizing: border-box;
+		padding: 8px;
+		top: 100%;
+	}
+
+	.navigation-wrapper .menu-helper > ul > li {
+		border: 0;
+	}
+
+	.navigation-wrapper .menu-helper > ul > li > a,
+	.navigation-wrapper .menu-helper .menu-level-2 a {
+		border-radius: 8px;
+		color: var(--me-color-primary);
+		font-size: 15px;
+		font-weight: 600;
+		padding: 11px 14px;
+		text-decoration: none;
+	}
+
+	.navigation-wrapper .menu-helper .menu-level-2 a {
+		color: var(--me-color-text);
+		font-weight: 500;
+		padding-inline-start: 28px;
+	}
+
+	.navigation-wrapper .menu-helper > ul > li > a:hover,
+	.navigation-wrapper .menu-helper > ul > li > a:focus-visible,
+	.navigation-wrapper .menu-helper .menu-level-2 a:hover,
+	.navigation-wrapper .menu-helper .menu-level-2 a:focus-visible {
+		background-color: var(--me-color-surface);
+		color: var(--me-color-primary);
+	}
+
+	.navigation-wrapper .menu-helper > ul > li > a.active {
+		background-color: var(--me-color-surface-fresh);
+	}
+
+	.navigation-wrapper .menu-helper .submenu-arrow {
+		font-size: 8px;
+	}
+}
+
+@media (width >= 768px) and (width <= 1199px) {
+	#navigation {
+		--me-nav-font: 15px;
+		--me-nav-pad: 15px;
+	}
+}
+
+// Respektuj snížený pohyb: podtržení se objeví bez animace
+@media (prefers-reduced-motion: reduce) {
+	#navigation .navigation-in > ul > li > a b::after,
+	#navigation .submenu-arrow::after {
+		transition: none;
+	}
+}

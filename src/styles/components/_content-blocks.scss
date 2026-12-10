@@ -1,0 +1,664 @@
+// Knihovna obsahových bloků pro WYSIWYG pole administrace (úvodní text, stránky, články, popisy kategorií).
+// Dokumentace a HTML snippety: content/README.md, content/blocks.html.
+// Pravidla:
+// - Jen třídy s prefixem me-, žádné inline styly ani JS. Kořen bloku je kontejner (container-type), takže se
+//   rozložení řídí šířkou sloupce, ne okna (blok funguje i v úzkém sloupci článku nebo popisu kategorie).
+// - Ikony jsou prázdné <span class="me-glyph me-glyph--NAZEV"> (me-icon je obsazené SVG ikonami hlavičky a patičky) s CSS maskou (SVG v datu URI). Editor Shoptetu sice
+//   inline <svg> zachová, ale maska je odolnější: nevyžaduje žádné značky navíc a barvu řídí color.
+// - Fonty a velikosti v px: html má v Classicu font-size 10px.
+// - Specificita nejvýš 0,2,0 (rodič + prvek), obsah Classicu (.content h2, .content p, .content a) se přebíjí
+//   až u prvků, kde to nutné je (nadpisy, odkazy).
+
+@use 'sass:map';
+
+$me-glyph-paths: (
+	leaf: "%3Cpath d='M5 19c0-8 5-14 15-14 0 10-6 15-14 15'/%3E%3Cpath d='M5 19c2-5 5-8 9-10'/%3E",
+	flask: "%3Cpath d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8'/%3E",
+	box: "%3Cpath d='M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10'/%3E",
+	truck: "%3Cpath d='M2 6h11v11H2zM13 9h4l4 4v4h-8'/%3E%3Ccircle cx='6.5' cy='18' r='2'/%3E%3Ccircle cx='17.5' cy='18' r='2'/%3E",
+	shield: "%3Cpath d='M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM8.5 12l2.5 2.5 5-5'/%3E",
+	drop: "%3Cpath d='M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z'/%3E",
+	dumbbell: "%3Cpath d='M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12'/%3E",
+	bolt: "%3Cpath d='M13 2L4 14h7l-1 8 9-12h-7l1-8z'/%3E",
+	moon: "%3Cpath d='M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z'/%3E",
+	apple: "%3Cpath d='M12 8c-2-2-7-1-7 5 0 5 3 8 5 8 1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 5-3 5-8 0-6-5-7-7-5zM12 8c0-2 1-4 3-5'/%3E",
+	heart: "%3Cpath d='M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z'/%3E",
+	sun: "%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E",
+	search: "%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M16.5 16.5L21 21'/%3E",
+	mail: "%3Cpath d='M3 5h18v14H3zM3 6l9 7 9-7'/%3E",
+	book: "%3Cpath d='M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z'/%3E",
+	check: "%3Cpath d='M4 12l5 5L20 6'/%3E",
+	arrow: "%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E",
+	image: "%3Cpath d='M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6'/%3E%3Ccircle cx='9' cy='9.5' r='1.5'/%3E",
+);
+
+@function me-glyph-url($name) {
+	@return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E#{map.get($me-glyph-paths, $name)}%3C/svg%3E");
+}
+
+$me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+
+// Společné pro kořeny bloků
+.me-media,
+.me-tiles,
+.me-usp,
+.me-cta,
+.me-faq {
+	box-sizing: border-box;
+	container-type: inline-size;
+	font-family: var(--me-font-body);
+	font-size: 16px;
+	line-height: 1.55;
+	margin-block: 32px;
+}
+
+// Nadpisy a odstavce bloků: Classic dává obsahu vlastní velikosti a okraje, proto zde výslovně
+.me-section__title,
+.me-media__title,
+.me-tile__title,
+.me-usp__title,
+.me-cta__title {
+	font-family: var(--me-font-heading);
+	font-weight: 700;
+	letter-spacing: 0;
+	line-height: 1.25;
+	margin: 0;
+	text-transform: none;
+}
+
+.me-section__lead,
+.me-media__text,
+.me-tile__text,
+.me-usp__text,
+.me-cta__text {
+	font-size: 16px;
+	line-height: 1.55;
+	margin: 0;
+}
+
+// ---------------------------------------------------------------- Ikony
+.me-glyph {
+	background-color: currentcolor;
+	display: inline-block;
+	flex: none;
+	height: 28px;
+	mask: me-glyph-url(leaf) center / contain no-repeat;
+	vertical-align: middle;
+	width: 28px;
+
+	@each $name, $path in $me-glyph-paths {
+		&.me-glyph--#{$name} {
+			mask-image: me-glyph-url($name);
+		}
+	}
+}
+
+// ---------------------------------------------------------------- Tlačítka
+// Selektor .me-btn.me-btn (0,2,0) přebíjí barvu odkazů obsahu Classicu i hover nativních .btn
+.me-btn.me-btn {
+	align-items: center;
+	border: 2px solid transparent;
+	border-radius: var(--me-radius-pill);
+	box-sizing: border-box;
+	cursor: pointer;
+	display: inline-flex;
+	font-family: var(--me-font-body);
+	font-size: 16px;
+	font-weight: 600;
+	gap: 8px;
+	justify-content: center;
+	line-height: 1.2;
+	min-height: 48px;
+	padding: 10px 26px;
+	text-align: center;
+	text-decoration: none;
+	transition:
+		background-color 0.2s,
+		border-color 0.2s,
+		color 0.2s;
+
+	&:focus-visible {
+		outline: 3px solid var(--me-color-primary);
+		outline-offset: 2px;
+	}
+}
+
+.me-btn--primary.me-btn {
+	background-color: var(--me-color-fresh-strong);
+	color: var(--me-color-white);
+
+	&:hover,
+	&:focus-visible {
+		background-color: var(--me-color-primary);
+		color: var(--me-color-white);
+	}
+}
+
+.me-btn--outline.me-btn {
+	background-color: transparent;
+	border-color: var(--me-color-primary);
+	color: var(--me-color-primary);
+
+	&:hover,
+	&:focus-visible {
+		background-color: var(--me-color-primary);
+		color: var(--me-color-white);
+	}
+}
+
+// Na tmavém pozadí (me-section--primary, me-cta)
+.me-btn--light.me-btn {
+	background-color: var(--me-color-white);
+	color: var(--me-color-primary);
+
+	&:hover,
+	&:focus-visible {
+		background-color: var(--me-color-surface-fresh);
+		color: var(--me-color-primary);
+	}
+
+	&:focus-visible {
+		outline-color: var(--me-color-white);
+	}
+}
+
+// ---------------------------------------------------------------- Sekce
+.me-section {
+	background-color: var(--me-color-bg);
+	border-radius: 16px;
+	box-sizing: border-box;
+	color: var(--me-color-text);
+	margin-block: 40px;
+	padding: clamp(24px, 5vw, 64px) clamp(16px, 4vw, 56px);
+
+	> :first-child {
+		margin-top: 0;
+	}
+
+	> :last-child {
+		margin-bottom: 0;
+	}
+}
+
+.me-section--surface {
+	background-color: var(--me-color-surface);
+}
+
+.me-section--fresh {
+	background-color: var(--me-color-surface-fresh);
+}
+
+.me-section--primary {
+	background-color: var(--me-color-primary);
+	color: var(--me-color-white);
+
+	.me-section__title,
+	.me-section__lead {
+		color: var(--me-color-white);
+	}
+}
+
+.me-section__head {
+	margin: 0 auto 32px;
+	max-width: 720px;
+	text-align: center;
+}
+
+.me-section__title {
+	color: var(--me-color-primary);
+	font-size: clamp(24px, 3.2vw, 34px);
+}
+
+.me-section__lead {
+	color: var(--me-color-muted);
+	font-size: 18px;
+	margin-top: 12px;
+}
+
+// ---------------------------------------------------------------- Seznam odkazů (v me-media__body, me-section)
+.me-links {
+	display: grid;
+	gap: 8px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+
+	> li {
+		margin: 0;
+		padding: 0 0 0 26px;
+		position: relative;
+
+		&::before {
+			background-color: var(--me-color-fresh-strong);
+			content: '';
+			height: 18px;
+			left: 0;
+			mask: me-glyph-url(arrow) center / contain no-repeat;
+			position: absolute;
+			top: 4px;
+			width: 18px;
+		}
+	}
+}
+
+#content .me-links a,
+.me-links a {
+	color: var(--me-color-primary);
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+
+	&:hover {
+		color: var(--me-color-fresh-strong);
+	}
+}
+
+// Patka sekce (odkaz pod blokem, např. "Všechny dotazy")
+.me-section__foot {
+	margin: 24px 0 0;
+	text-align: center;
+}
+
+// ---------------------------------------------------------------- Obrázek a text
+.me-media__inner {
+	align-items: center;
+	display: grid;
+	gap: 24px;
+}
+
+.me-media__img {
+	aspect-ratio: 4 / 3;
+	border-radius: 16px;
+	display: block;
+	height: auto;
+	max-height: 420px;
+	max-width: 100%;
+	object-fit: cover;
+	width: 100%;
+}
+
+// Zástupný obrázek: <div class="me-media__img me-media__img--placeholder" aria-hidden="true"></div>
+.me-media__img--placeholder {
+	background: linear-gradient(135deg, var(--me-color-surface-fresh) 0%, var(--me-color-surface) 100%);
+	color: var(--me-color-fresh-strong);
+	position: relative;
+
+	&::after {
+		background-color: currentcolor;
+		content: '';
+		height: 64px;
+		inset: 0;
+		margin: auto;
+		mask: me-glyph-url(image) center / contain no-repeat;
+		opacity: 0.35;
+		position: absolute;
+		width: 64px;
+	}
+}
+
+.me-media__body {
+	display: grid;
+	gap: 14px;
+	justify-items: start;
+}
+
+.me-media__title {
+	color: var(--me-color-primary);
+	font-size: clamp(22px, 3vw, 30px);
+}
+
+.me-media__text {
+	color: var(--me-color-text);
+}
+
+@container (width >= 640px) {
+	.me-media__inner {
+		gap: 48px;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	// Modifikátor otáčí jen vizuální pořadí (v HTML je obrázek vždy první), na mobilu zůstává obrázek nahoře
+	.me-media--reverse .me-media__img {
+		order: 2;
+	}
+}
+
+// ---------------------------------------------------------------- Dlaždice
+// Markup: <li class="me-tile"> s ikonou, nadpisem h3 s odkazem a textem. Odkaz je roztažený přes celou dlaždici
+// (::after), protože editor Shoptetu (TinyMCE) odstraní odkaz, který obaluje blokové prvky (h3, p).
+.me-tiles__list {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: minmax(0, 1fr);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.me-tile {
+	background-color: var(--me-color-white);
+	border: 1px solid var(--me-color-border);
+	border-radius: 16px;
+	box-sizing: border-box;
+	color: var(--me-color-text);
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	list-style: none;
+	margin: 0;
+	padding: 24px;
+	position: relative;
+	transition:
+		border-color 0.2s,
+		box-shadow 0.2s,
+		transform 0.2s;
+
+	&::before {
+		content: none;
+	}
+
+	// Šipka v rohu naznačuje odkaz
+	&::after {
+		background-color: var(--me-color-fresh-strong);
+		bottom: 22px;
+		content: '';
+		height: 20px;
+		mask: me-glyph-url(arrow) center / contain no-repeat;
+		position: absolute;
+		right: 22px;
+		transition: transform 0.2s;
+		width: 20px;
+	}
+
+	.me-glyph {
+		background-color: var(--me-color-fresh-strong);
+		height: 40px;
+		width: 40px;
+	}
+
+	&:hover {
+		border-color: var(--me-color-fresh-strong);
+		box-shadow: var(--me-shadow-popup);
+		transform: translateY(-3px);
+
+		&::after {
+			transform: translateX(4px);
+		}
+	}
+}
+
+.me-tile .me-tile__link {
+	color: inherit;
+	text-decoration: none;
+
+	&::after {
+		border-radius: 16px;
+		content: '';
+		inset: 0;
+		position: absolute;
+	}
+
+	&:hover {
+		color: inherit;
+	}
+
+	&:focus-visible {
+		outline: none;
+
+		&::after {
+			outline: 3px solid var(--me-color-primary);
+			outline-offset: 2px;
+		}
+	}
+}
+
+.me-tile__title {
+	color: var(--me-color-primary);
+	font-size: 20px;
+	padding-right: 28px;
+}
+
+.me-tile__text {
+	color: var(--me-color-muted);
+	padding-bottom: 20px;
+}
+
+@container (width >= 480px) {
+	.me-tiles__list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@container (width >= 840px) {
+	.me-tiles--3 .me-tiles__list {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.me-tiles--4 .me-tiles__list {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+// ---------------------------------------------------------------- Výhody
+.me-usp__list {
+	display: grid;
+	gap: 20px 24px;
+	grid-template-columns: minmax(0, 1fr);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+
+	> li {
+		align-items: flex-start;
+		display: flex;
+		gap: 14px;
+		margin: 0;
+		padding: 0;
+
+		&::before {
+			content: none;
+		}
+	}
+}
+
+.me-usp .me-glyph {
+	background-color: var(--me-color-fresh-strong);
+	height: 28px;
+	width: 28px;
+}
+
+.me-usp__icon {
+	align-items: center;
+	background-color: var(--me-color-surface-fresh);
+	border-radius: 50%;
+	color: var(--me-color-fresh-strong);
+	display: flex;
+	flex: none;
+	height: 52px;
+	justify-content: center;
+	width: 52px;
+}
+
+.me-usp__title {
+	color: var(--me-color-primary);
+	font-size: 17px;
+}
+
+.me-usp__text {
+	color: var(--me-color-muted);
+	font-size: 15px;
+	margin-top: 2px;
+}
+
+@container (width >= 520px) {
+	.me-usp__list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@container (width >= 960px) {
+	.me-usp__list {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+// ---------------------------------------------------------------- Výzva
+.me-cta__inner {
+	align-items: flex-start;
+	background-color: var(--me-color-primary);
+	border-radius: 16px;
+	color: var(--me-color-white);
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	padding: clamp(24px, 4vw, 48px);
+}
+
+.me-cta__title {
+	color: var(--me-color-white);
+	font-size: clamp(22px, 3vw, 30px);
+}
+
+.me-cta__text {
+	color: var(--me-color-footer-text);
+	margin-top: 8px;
+	max-width: 640px;
+}
+
+@container (width >= 720px) {
+	.me-cta__inner {
+		align-items: center;
+		flex-direction: row;
+		justify-content: space-between;
+	}
+}
+
+// ---------------------------------------------------------------- FAQ (nativní details/summary)
+.me-faq {
+	interpolate-size: allow-keywords;
+}
+
+.me-faq__item {
+	background-color: var(--me-color-white);
+	border: 1px solid var(--me-color-border);
+	border-radius: 12px;
+	margin: 0 0 10px;
+	overflow: hidden;
+	transition: border-color 0.2s;
+
+	&[open] {
+		border-color: var(--me-color-fresh-strong);
+	}
+
+	// Plynulé otevření tam, kde ho prohlížeč umí (::details-content); jinde se obsah jen zobrazí
+	&::details-content {
+		block-size: 0;
+		overflow: hidden;
+		transition:
+			block-size 0.3s ease,
+			content-visibility 0.3s ease allow-discrete;
+	}
+
+	&[open]::details-content {
+		block-size: auto;
+	}
+}
+
+.me-faq__q {
+	align-items: center;
+	color: var(--me-color-primary);
+	cursor: pointer;
+	display: flex;
+	font-family: var(--me-font-heading);
+	font-size: 18px;
+	font-weight: 700;
+	gap: 16px;
+	justify-content: space-between;
+	line-height: 1.35;
+	list-style: none;
+	min-height: 48px;
+	padding: 14px 20px;
+
+	&::-webkit-details-marker {
+		display: none;
+	}
+
+	&::after {
+		background-color: var(--me-color-fresh-strong);
+		content: '';
+		flex: none;
+		height: 22px;
+		mask: $me-chevron center / contain no-repeat;
+		transition: transform 0.3s;
+		width: 22px;
+	}
+
+	&:hover {
+		color: var(--me-color-fresh-strong);
+	}
+
+	&:focus-visible {
+		outline: 3px solid var(--me-color-primary);
+		outline-offset: -3px;
+	}
+}
+
+.me-faq__item[open] > .me-faq__q::after {
+	transform: rotate(180deg);
+}
+
+.me-faq__a {
+	color: var(--me-color-text);
+	padding: 0 20px 18px;
+
+	> :first-child {
+		margin-top: 0;
+	}
+
+	> :last-child {
+		margin-bottom: 0;
+	}
+}
+
+// Odkaz v odpovědi: Classic dává odkazům obsahu vlastní barvu přes ID selektor, proto scope #content
+#content .me-faq__a a {
+	color: var(--me-color-fresh-strong);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+
+	&:hover {
+		color: var(--me-color-primary);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.me-faq__item::details-content,
+	.me-faq__q::after,
+	.me-tile,
+	.me-tile::after,
+	.me-btn.me-btn {
+		transition: none;
+	}
+
+	.me-tile:hover {
+		transform: none;
+	}
+}
+
+// Úvodní stránka: uvítací pás má zelené pozadí, s bloky uvnitř se vrací na bílou (bloky mají vlastní plochy)
+.homepage-box.welcome-wrapper:has(.me-section, .me-usp, .me-media) {
+	background-color: var(--me-color-bg);
+	border-bottom: 0;
+}
+
+// Uvítací text Classicu: pravidlo ".welcome div" (0,1,1) dává KAŽDÉMU vnořenému div max-width 800 px a vystředění,
+// takže by se rozbily i vnitřní prvky bloků. S bloky uvnitř se omezení ruší (zbytek obsahu zůstává beze změny).
+.homepage-box.welcome-wrapper .welcome:has(.me-section, .me-usp, .me-media) div {
+	margin-inline: 0;
+	max-width: none;
+}
+
+.homepage-box.welcome-wrapper .welcome:has(.me-section, .me-usp, .me-media) .me-section__head {
+	margin-inline: auto;
+	max-width: 720px;
+}

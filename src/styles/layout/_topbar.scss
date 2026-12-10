@@ -1,0 +1,44 @@
+// Horní lišta (telefon, odkazy) a informační proužek.
+.top-navigation-bar {
+	background-color: var(--me-color-primary);
+	border-color: var(--me-color-primary);
+	color: var(--me-color-white);
+
+	// Shoptet barví i vnitřní bloky samostatně na bílou
+	.top-navigation-contacts,
+	.top-navigation-menu {
+		background-color: transparent;
+	}
+
+	strong,
+	.top-navigation-bar-menu li::before,
+	.responsive-tools a,
+	.top-navigation-menu-trigger {
+		color: var(--me-color-white);
+	}
+
+	// Bílé odkazy: fresh na primary má kontrast jen 4,1:1, pod WCAG AA pro malý text
+	.top-navigation-contacts a,
+	.top-navigation-bar-menu a,
+	.top-nav-button {
+		color: var(--me-color-white);
+	}
+
+	.top-navigation-contacts a:hover,
+	.top-navigation-bar-menu a:hover,
+	.top-nav-button:hover,
+	.top-navigation-contacts a:focus-visible,
+	.top-navigation-bar-menu a:focus-visible,
+	.top-nav-button:focus-visible {
+		text-decoration: underline;
+	}
+}
+
+.site-msg.information {
+	background-color: var(--me-color-primary);
+	color: var(--me-color-white);
+
+	.close::before {
+		color: var(--me-color-white);
+	}
+}

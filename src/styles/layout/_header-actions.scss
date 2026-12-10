@@ -1,0 +1,271 @@
+// Akce v hlavičce: Oblíbené, Účet, Košík. Společný základ `.me-header-action` nese i nativní odkaz
+// košíku Shoptetu (a.cart-count), třídu mu přidá src/components/header-actions.ts.
+// Specificita: Shoptet stylí `.header-top .btn.cart-count` (0,3,0) a `#header .cart-count`, proto selektory
+// začínají #header a přepis vyhrává bez !important. Výjimka je jen to, co Shoptet skrývá přes !important (viz cena).
+.me-header-action,
+#header .navigation-buttons a.cart-count.me-header-action {
+	align-items: center;
+	background: transparent;
+	border: 0;
+	border-radius: 12px;
+	color: var(--me-color-primary);
+	cursor: pointer;
+	display: inline-flex;
+	flex-direction: column;
+	font-family: var(--me-font-body);
+	font-size: 13px;
+	font-weight: 600;
+	gap: 2px;
+	justify-content: center;
+	line-height: 1.2;
+	min-height: var(--me-header-control);
+	min-width: var(--me-header-control);
+	padding: 6px 10px;
+	position: relative;
+	text-decoration: none;
+	transition:
+		background-color 0.15s,
+		color 0.15s;
+
+	&:hover {
+		background-color: var(--me-color-surface-fresh);
+		color: var(--me-color-primary);
+		text-decoration: none;
+	}
+
+	&:focus-visible {
+		background-color: var(--me-color-surface-fresh);
+		outline: 2px solid var(--me-color-primary);
+		outline-offset: 2px;
+	}
+
+	// Shoptet kreslí ikonu košíku fontem přes :before, nahrazuje ji inline SVG
+	&::before {
+		content: none;
+		display: none;
+	}
+}
+
+#header .navigation-buttons {
+	align-items: center;
+	display: flex;
+	gap: 4px;
+	justify-content: flex-end;
+}
+
+.me-header-action__icon {
+	display: inline-flex;
+	height: var(--me-header-icon);
+	position: relative;
+	width: var(--me-header-icon);
+
+	.me-icon {
+		display: block;
+
+		// Handler .toggle-window Shoptetu bere jen cíl kliku typu HTMLElement; SVG (SVGElement) by ignoroval
+		pointer-events: none;
+	}
+}
+
+.me-header-action__label {
+	text-transform: none; // Shoptet píše text v hlavičce košíku verzálkami
+	white-space: nowrap;
+}
+
+// Odznak: počet kusů v košíku (nativní <i>) a počet oblíbených
+.me-header-action__badge,
+#header .navigation-buttons a.cart-count.me-header-action > i {
+	align-items: center;
+	background-color: var(--me-color-accent-strong);
+	border-radius: var(--me-radius-pill);
+	box-sizing: border-box;
+	color: var(--me-color-white);
+	display: inline-flex;
+	font-size: 11px;
+	font-style: normal;
+	font-weight: 700;
+	height: 18px;
+	justify-content: center;
+	line-height: 1;
+	min-width: 18px;
+	padding: 0 5px;
+	left: calc(50% + 2px); // Shoptet dává odznaku left: 18px, bez left: auto by se roztáhl
+	position: absolute;
+	right: auto;
+	top: 2px;
+	width: auto;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.me-header-action__icon > .me-header-action__badge {
+	left: auto;
+	right: -10px;
+	top: -8px;
+}
+
+// Cena v košíku nahrazuje popisek "Košík" (od 1200 px; níže Shoptet cenu skrývá přes !important).
+// Prázdný košík: nativní text "Prázdný košík" zůstává jen pro čtečky.
+#header .navigation-buttons a.cart-count.me-header-action {
+	.cart-price {
+		font-family: inherit;
+		font-size: 13px;
+		font-weight: 700;
+		margin: 0;
+		order: 3;
+		text-transform: none;
+		white-space: nowrap;
+	}
+
+	&:not(.full) .cart-price {
+		block-size: 1px;
+		clip-path: inset(50%);
+		inline-size: 1px;
+		overflow: hidden;
+		position: absolute;
+	}
+
+	.me-header-action__icon {
+		order: 1;
+	}
+
+	.me-header-action__label {
+		order: 2;
+	}
+}
+
+@media (width >= 1200px) {
+	#header .navigation-buttons a.cart-count.me-header-action.full .me-header-action__label {
+		display: none;
+	}
+}
+
+// Po akcích je jediné skrývání přihlašovacího tlačítka v horní liště: účet je teď ikona v hlavičce
+html[data-me-header-actions] .top-navigation-bar .top-nav-button-login {
+	display: none;
+}
+
+@media (width <= 767px) {
+	// Pravidla mobilní hlavičky neplatí v objednávce (ordering-process), tam má Shoptet vlastní zjednodušenou lištu
+	body:not(.ordering-process) {
+		// Na mobilu jen ikony. Akce leží v zelené horní liště (Shoptet ji drží fixně nahoře), vlevo od burger menu.
+		// Lupa a přihlášení v liště Shoptetu odpadají: hledání je řádek pod lištou, účet je ikona vedle košíku.
+		.top-navigation-bar .responsive-tools > a[data-target='search'],
+		.top-navigation-bar .responsive-tools > a[data-target='login'] {
+			display: none;
+		}
+
+		// Výšku lišty (50 px) dřív tvořily ikony lupy a přihlášení v toku, teď ji drží lišta sama
+		.top-navigation-bar .responsive-tools {
+			box-sizing: border-box;
+			height: 50px;
+			padding-block: 0;
+		}
+
+		// Burger na 44 px cílovou plochu
+		.top-navigation-bar .responsive-tools > a[data-target='navigation'] {
+			height: var(--me-header-control);
+			width: var(--me-header-control);
+		}
+
+		#header .navigation-buttons {
+			gap: 0;
+			height: 50px;
+			padding: 0;
+			position: absolute;
+			right: calc(var(--me-container-gutter) + 40px);
+			top: -50px;
+			z-index: 3;
+		}
+
+		.me-header-action,
+		#header .navigation-buttons a.cart-count.me-header-action {
+			color: var(--me-color-white);
+			height: var(--me-header-control);
+			padding: 0;
+			position: relative;
+			right: auto;
+			top: auto;
+			width: var(--me-header-control);
+
+			&:hover {
+				background-color: rgb(255 255 255 / 12%);
+				color: var(--me-color-white);
+			}
+
+			&:focus-visible {
+				background-color: rgb(255 255 255 / 12%);
+				outline-color: var(--me-color-white);
+			}
+		}
+
+		.me-header-action__label,
+		#header .navigation-buttons a.cart-count.me-header-action .cart-price {
+			block-size: 1px;
+			clip-path: inset(50%);
+			inline-size: 1px;
+			overflow: hidden;
+			position: absolute;
+		}
+
+		.me-header-action__icon > .me-header-action__badge,
+		#header .navigation-buttons a.cart-count.me-header-action > i {
+			border: 2px solid var(--me-color-primary);
+			top: 4px;
+		}
+
+		.me-header-action__icon > .me-header-action__badge {
+			left: auto;
+			right: -8px;
+			top: -6px;
+		}
+
+		// Řádek vyhledávání pod lištou
+		#header .search {
+			display: block;
+			padding-block: 10px 12px;
+		}
+
+		#header .search-form {
+			display: flex;
+			margin: 0;
+		}
+
+		// Hlavička je v toku pod fixní lištou (hledání odjíždí se stránkou), lišta zůstává fixní.
+		// Shoptet dává stránce padding-top 69 px (lišta 50 + mezera 19) a hlavičku fixuje, tady jen lištu.
+		.overall-wrapper {
+			padding-top: 50px;
+		}
+
+		// z-index 56 jako lišta (a dřív fixní hlavička): logo a akce leží v hlavičce, ale vizuálně na liště
+		#header {
+			position: relative;
+			top: auto; // Shoptet fixní hlavičku odsazuje top: 50px, u relativní by ji to posunulo
+			z-index: 56;
+		}
+	}
+
+	// Lišta se při scrollu dolů schovává posunem; posouvá se celý blok akcí, ne košík zvlášť (jinak 2x)
+	.scrolled-down body:not(.ordering-process, .search-window-visible) #header .navigation-buttons {
+		transform: translateY(-200%);
+	}
+
+	.scrolled-down body:not(.ordering-process, .search-window-visible) #header .navigation-buttons .cart-count {
+		transform: none;
+	}
+}
+
+// Okno přihlášení: Shoptet ho kotví k tlačítku v horní liště (top 21 px), účet je teď v hlavičce.
+// Svislá poloha i šipka jako u okna košíku, šipka míří na ikonu Účet (vedle košíku).
+@media (width >= 768px) {
+	.popup-widget.login-widget {
+		margin-top: 18px;
+		top: 103px;
+
+		&::before {
+			right: 96px;
+		}
+	}
+}

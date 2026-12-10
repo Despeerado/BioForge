@@ -1,0 +1,140 @@
+// Karusely produktových skupin na úvodní stránce (Embla, src/components/product-carousel.ts).
+// Struktura Shoptetu: .homepage-group-title (nadpis) a .products-block (#products-N) s kartami .product > .p.
+// Skupina zůstává beze změny a po inicializaci slouží jako kontejner Embla. Nadpis, počet ani pořadí skupin
+// se nepředpokládá, pravidla platí pro každou skupinu, kterou Shoptet na úvodní stránce vypíše.
+// Úvodní stránka je přes celou šířku okna: kontejner Shoptetu (.content-wrapper) se rozevře a každý
+// přímý potomek .content si odsazení na hranu obsahu (--me-container-edge) dává sám. Procenta tak
+// odkazují na šířku obalu (bez posuvníku), šířka okna se nepoužívá a stránka nezíská vodorovný posuvník.
+// Karty skupiny mají pevnou šířku podle breakpointu. Stejné rozměry platí před inicializací (řada
+// karet se scroll-snap) i po ní (Embla DOM), takže se layout neposune.
+
+@use 'carousel-controls' as controls;
+
+// Skupiny podle struktury Shoptetu (stejný výběr jako v product-carousel.ts)
+$group: "[data-testid^='productGroup_'], .products-block[class*='homepage-products-']";
+
+// Rozměry karet. Šířka karty pro padding 20 px (mobil 12 px) a rámeček 1 px vychází na vnitřní šířku
+// 108 px (150 px) až 274 px (316 px). Cena (20 px) a tlačítko Do košíku se vejdou i na 150 px,
+// protože na mobilu leží pod sebou (Shoptet .columns-mobile-2).
+.type-index {
+	--pc-gap: 12px;
+	--pc-card-width: 150px;
+	--pc-card-inset: 13px; // rámeček 1 px + padding karty 12 px
+
+	@media (width >= 576px) {
+		--pc-card-width: 180px;
+	}
+
+	@media (width >= 768px) {
+		--pc-gap: 20px;
+		--pc-card-width: 220px;
+		--pc-card-inset: 21px; // rámeček 1 px + padding karty 20 px
+	}
+
+	@media (width >= 992px) {
+		--pc-card-width: 260px;
+	}
+
+	@media (width >= 1200px) {
+		--pc-gap: 24px;
+	}
+
+	@media (width >= 1400px) {
+		--pc-card-width: 316px;
+	}
+}
+
+// Obal obsahu přes celou šířku okna. Specificita 0,3,0 přebíjí .content-wrapper.container (0,2,0).
+.type-index .content-wrapper.container {
+	max-width: none;
+	padding-inline: 0;
+}
+
+// Přímí potomci .content (benefity, nadpisy, skupiny) mají odsazení na hranu obsahu. Procenta odkazují
+// na šířku .content, tedy na plnou šířku obalu.
+.type-index .content-wrapper-in > .content > * {
+	box-sizing: border-box;
+	padding-inline: var(--me-container-edge);
+}
+
+// Nadpis skupiny vlevo na hraně kontejneru (Shoptet ho centruje)
+.type-index .content-wrapper-in > .content > .homepage-group-title {
+	text-align: start;
+}
+
+// Region karuselu vkládá komponenta, odsazení dráhy řeší až skupina uvnitř
+.type-index .content-wrapper-in > .content > .product-carousel {
+	padding-inline: 0;
+}
+
+// Skupina (před inicializací i jako kontejner Embla): jedna řada karet bez zalamování.
+// Odsazení vlevo je hrana obsahu, vpravo ho nahrazuje okraj poslední karty (viz níže).
+.type-index :is(#{$group}) {
+	box-sizing: border-box;
+	display: flex;
+	flex-wrap: nowrap;
+	gap: var(--pc-gap);
+	margin-inline: 0; // Shoptet/product-card: -10px
+	padding-inline: var(--me-container-edge) 0;
+
+	// Karta má pevnou šířku a bez vnějšího odsazení, mezeru dělá gap. Specificita 0,4,0 přebíjí
+	// Shoptet .columns-4 / .columns-mobile-2 .products-block > div (šířka, padding).
+	> .product {
+		box-sizing: border-box;
+		flex: 0 0 var(--pc-card-width);
+		min-width: 0;
+		padding: 0;
+		scroll-snap-align: start;
+		width: var(--pc-card-width);
+	}
+
+	// Poslední karta končí na hraně kontejneru. Procenta okraje odkazují na vnitřní šířku skupiny, ta je
+	// o odsazení vlevo (edge) užší než obal: hrana obalu je proto max(gutter, vnitřní šířka - max).
+	// Embla bere do délky dráhy okraj poslední karty, ne padding kontejneru.
+	> .product:last-child {
+		margin-inline-end: max(var(--me-container-gutter), calc(100% - var(--me-container-max)));
+	}
+}
+
+// Před inicializací (a bez JS): řada karet se scroll-snap
+.type-index :is(#{$group}):not(.product-carousel__container) {
+	overflow: auto hidden;
+	scroll-padding-inline: var(--me-container-edge);
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.product-carousel {
+	position: relative;
+
+	&__stage {
+		position: relative;
+	}
+
+	// Ořez jen vodorovně, aby stíny karet při hoveru nebyly seříznuté shora ani zdola
+	&__viewport {
+		overflow: hidden;
+		overflow: clip visible;
+	}
+
+	&__container {
+		touch-action: pan-y pinch-zoom;
+	}
+
+	// Šipky leží uprostřed obrázku produktu (rámeček + padding karty, polovina výšky obrázku 423:318)
+	// na hranách kontejneru. Nad kartami musí jít zvolit jejich odkazy, proto je šipka malá a kulatá.
+	&__arrow {
+		@include controls.arrow;
+
+		top: calc(var(--pc-card-inset) + (var(--pc-card-width) - 2 * var(--pc-card-inset)) * 318 / 423 / 2);
+
+		// Střed šipky leží na hraně kontejneru, procenta odkazují na šířku .product-carousel__stage
+		&--prev {
+			left: calc(var(--me-container-edge) - 24px);
+		}
+
+		&--next {
+			right: calc(var(--me-container-edge) - 24px);
+		}
+	}
+}

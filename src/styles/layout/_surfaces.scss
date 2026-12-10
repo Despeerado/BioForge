@@ -1,0 +1,44 @@
+// Plochy: sidebar, pruh řazení, úvodní boxy, dlaždice podkategorií a záložky detailu.
+// Shoptet bere šedou #f6f6f6 z --colors-surface-secondary, ale ta se používá i v objednávce
+// a v dalších prvcích, proto přebarvujeme cíleně a ne přes proměnnou.
+
+// Levý sloupec s filtry
+.sidebar {
+	background-color: var(--me-color-surface);
+}
+
+// Pruh řazení nad výpisem (Nejlevnější, Nejdražší, Abecedně)
+.category-header {
+	background-color: var(--me-color-surface);
+	border-radius: 6px;
+}
+
+// Úvodní stránka: pás pod bannerem je neutrální plocha, uvítací text svěže zelená
+.homepage-box {
+	background-color: var(--me-color-surface);
+}
+
+.homepage-box.welcome-wrapper {
+	background-color: var(--me-color-surface-fresh);
+	border-bottom: 1px solid var(--me-color-border);
+	border-top: 1px solid var(--me-color-border);
+}
+
+// Dlaždice podkategorií
+.subcategories li a {
+	background-color: var(--me-color-surface);
+	border-color: var(--me-color-border);
+	border-radius: 8px;
+	transition: border-color 0.2s;
+
+	&:hover,
+	&:focus-visible {
+		border-color: var(--me-color-fresh-strong);
+	}
+}
+
+// Záložky na detailu produktu (Popis, Parametry...)
+.shp-tabs-holder {
+	background-color: var(--me-color-surface);
+	border-color: var(--me-color-border);
+}
