@@ -15,8 +15,10 @@ function readEnv() {
 	return env;
 }
 
-const user = readEnv().GITHUB_USER || '<GITHUB_USER>';
-const base = `https://cdn.jsdelivr.net/gh/${user}/my_eshop@v${pkg.version}/dist`;
+const env = readEnv();
+const user = env.GITHUB_USER || '<GITHUB_USER>';
+const repo = env.GITHUB_REPO || 'BioForge';
+const base = `https://cdn.jsdelivr.net/gh/${user}/${repo}@v${pkg.version}/dist`;
 
 console.log(`<!-- my-eshop:start -->
 <link rel="stylesheet" href="${base}/my-eshop.css">

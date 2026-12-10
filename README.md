@@ -1,4 +1,4 @@
-# my_eshop
+# BioForge
 
 Vlastní frontend vrstva (TypeScript, SCSS, vanilla) nad Shoptet e-shopem na tarifu Free, šablona Classic 11. Živý e-shop: https://832694.myshoptet.com. Téma: doplňky stravy.
 
