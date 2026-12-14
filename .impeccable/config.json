@@ -1,0 +1,50 @@
+{
+	"hook": {
+		"enabled": true,
+		"limits": {
+			"maxFindings": 5,
+			"maxChars": 8000
+		}
+	},
+	"detector": {
+		"ignoreRules": [],
+		"ignoreFiles": [],
+		"ignoreValues": [
+			{
+				"rule": "gradient-text",
+				"value": "*",
+				"files": ["src/styles/pages/_not-found.scss"],
+				"createdAt": "2026-12-14T13:38:21.285Z",
+				"reason": "user confirmed: dekorativní číslo 404 je sankcionovaná výjimka v DESIGN.md"
+			},
+			{
+				"rule": "design-system-font-size",
+				"value": "10px",
+				"files": ["src/styles/layout/_navigation.scss"],
+				"createdAt": "2026-12-14T17:27:53.384Z",
+				"reason": "Šipka podkategorií je glyph ikonového fontu Shoptetu, ne text"
+			},
+			{
+				"rule": "design-system-font-size",
+				"value": "8px",
+				"files": ["src/styles/layout/_navigation.scss"],
+				"createdAt": "2026-12-14T17:27:53.431Z",
+				"reason": "Malá šipka podmenu je glyph ikonového fontu Shoptetu, ne text"
+			},
+			{
+				"rule": "design-system-font-size",
+				"value": "88px",
+				"files": ["src/styles/pages/_not-found.scss"],
+				"createdAt": "2026-12-14T17:27:53.467Z",
+				"reason": "Dekorativní číslo 404 je sankcionovaná výjimka v DESIGN.md"
+			},
+			{
+				"rule": "design-system-font-size",
+				"value": "160px",
+				"files": ["src/styles/pages/_not-found.scss"],
+				"createdAt": "2026-12-14T17:27:53.499Z",
+				"reason": "Horní mez clamp dekorativního čísla 404, sankcionovaná výjimka v DESIGN.md"
+			}
+		]
+	}
+}

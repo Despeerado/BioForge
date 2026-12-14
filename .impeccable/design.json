@@ -1,0 +1,399 @@
+{
+	"schemaVersion": 2,
+	"generatedAt": "2026-12-14T13:36:11+00:00",
+	"title": "Design System: BioForge",
+	"extensions": {
+		"colorMeta": {
+			"ink-forest": {
+				"role": "neutral",
+				"displayName": "Lesní inkoust",
+				"canonical": "#162420",
+				"tonalRamp": ["#212c29", "#304f46", "#446f62", "#578e7f", "#7aae9f", "#a6c9bf", "#d0e2dd", "#f0f4f3"]
+			},
+			"pine-primary": {
+				"role": "primary",
+				"displayName": "Borová primary",
+				"canonical": "#1e4638",
+				"tonalRamp": ["#1d2f29", "#265947", "#367d64", "#45a181", "#69bfa1", "#9bd4c0", "#c9e8dd", "#eff5f3"]
+			},
+			"pine-deep": {
+				"role": "primary",
+				"displayName": "Hluboká borovice",
+				"canonical": "#145c3c",
+				"tonalRamp": ["#173528", "#176944", "#209360", "#29bd7b", "#4fd99c", "#8ae6bd", "#c0f1db", "#edf7f3"]
+			},
+			"leaf-fresh": {
+				"role": "secondary",
+				"displayName": "Listová zelená",
+				"canonical": "#1b8a5a",
+				"tonalRamp": ["#173628", "#156b46", "#1d9561", "#26c07d", "#4cdc9e", "#88e8be", "#bff2dc", "#edf7f3"]
+			},
+			"leaf-strong": {
+				"role": "secondary",
+				"displayName": "Silná listová",
+				"canonical": "#1a7d52",
+				"tonalRamp": ["#173528", "#166a45", "#1f9461", "#28be7d", "#4eda9d", "#89e6be", "#c0f2dc", "#edf7f3"]
+			},
+			"leaf-hover": {
+				"role": "secondary",
+				"displayName": "Listová hover",
+				"canonical": "#167a4f",
+				"tonalRamp": ["#163628", "#136c46", "#1b9762", "#23c27e", "#4ade9e", "#86e9bf", "#bef3dc", "#edf8f3"]
+			},
+			"leaf-glow": {
+				"role": "secondary",
+				"displayName": "Světlušková zelená",
+				"canonical": "#3dc488",
+				"tonalRamp": ["#1a3228", "#1e6244", "#2a895f", "#36b07a", "#5bcd9a", "#92debc", "#c4eddb", "#eef6f3"]
+			},
+			"ember-accent": {
+				"role": "tertiary",
+				"displayName": "Žhavá oranžová",
+				"canonical": "#f26419",
+				"tonalRamp": ["#3b2012", "#792e07", "#a9410a", "#d9530c", "#f47634", "#f7a478", "#fbceb7", "#f9f0eb"]
+			},
+			"ember-strong": {
+				"role": "tertiary",
+				"displayName": "Silná žhavá",
+				"canonical": "#b95a1e",
+				"tonalRamp": ["#372316", "#6e3512", "#9a4b19", "#c56020", "#e18247", "#ebac84", "#f4d3bd", "#f8f1ed"]
+			},
+			"moss-muted": {
+				"role": "neutral",
+				"displayName": "Mechová tlumená",
+				"canonical": "#5b7065",
+				"tonalRamp": ["#242926", "#39463f", "#506259", "#677f72", "#899f93", "#b0bfb7", "#d5ddd9", "#f1f3f2"]
+			},
+			"stone-line": {
+				"role": "neutral",
+				"displayName": "Kamenná linka",
+				"canonical": "#e2dfd7",
+				"tonalRamp": ["#2a2823", "#4a4436", "#67604b", "#857b60", "#a59c83", "#c3bdac", "#dfdcd3", "#f3f3f1"]
+			},
+			"oat-surface": {
+				"role": "neutral",
+				"displayName": "Ovesná plocha",
+				"canonical": "#f4f2ed",
+				"tonalRamp": ["#2c2921", "#4f4630", "#6f6244", "#8e7f57", "#ae9f7a", "#c9bfa6", "#e2ddd0", "#f4f3f0"]
+			},
+			"mint-surface": {
+				"role": "neutral",
+				"displayName": "Mátová plocha",
+				"canonical": "#ebf5f0",
+				"tonalRamp": ["#1f2e26", "#2a5540", "#3b7759", "#4c9973", "#70b894", "#a0cfb8", "#cce6d9", "#f0f5f2"]
+			},
+			"sage-card": {
+				"role": "neutral",
+				"displayName": "Šalvějová karta",
+				"canonical": "#eff4f1",
+				"tonalRamp": ["#222b25", "#344c3d", "#496a56", "#5d886e", "#80a890", "#aac5b5", "#d2e0d7", "#f1f4f2"]
+			},
+			"sage-card-hover": {
+				"role": "neutral",
+				"displayName": "Šalvějová hover",
+				"canonical": "#e3ebe6",
+				"tonalRamp": ["#222a25", "#354a3d", "#4a6856", "#60866e", "#82a68f", "#acc3b5", "#d2dfd7", "#f1f4f2"]
+			},
+			"vegan-pill": {
+				"role": "neutral",
+				"displayName": "Vegan pilulka",
+				"canonical": "#d9eee2",
+				"tonalRamp": ["#1d2f25", "#27583c", "#377b54", "#479f6c", "#6bbd8e", "#9cd3b4", "#cae7d7", "#eff5f2"]
+			},
+			"field-border": {
+				"role": "neutral",
+				"displayName": "Okraj pole",
+				"canonical": "#7d8d85",
+				"tonalRamp": ["#252826", "#3c4440", "#535f59", "#6b7a73", "#8d9b94", "#b3bcb8", "#d6dbd9", "#f2f3f2"]
+			},
+			"error-red": {
+				"role": "neutral",
+				"displayName": "Chybová červená",
+				"canonical": "#b3261e",
+				"tonalRamp": ["#371816", "#6d1712", "#99201a", "#c52a21", "#e05048", "#eb8a85", "#f4c0bd", "#f8eded"]
+			},
+			"error-bg": {
+				"role": "neutral",
+				"displayName": "Chybový podklad",
+				"canonical": "#fdf0ef",
+				"tonalRamp": ["#381714", "#71150e", "#9f1e14", "#cc2619", "#e74c41", "#ef8880", "#f7bfbb", "#f8edec"]
+			},
+			"warning-bg": {
+				"role": "neutral",
+				"displayName": "Varovný podklad",
+				"canonical": "#fdf3e7",
+				"tonalRamp": ["#3a2813", "#76450a", "#a5600e", "#d47c12", "#ef9c39", "#f4bd7b", "#f9dcb8", "#f9f3ec"]
+			},
+			"footer-text": {
+				"role": "neutral",
+				"displayName": "Text patičky",
+				"canonical": "#d8e4df",
+				"tonalRamp": ["#222a27", "#344b42", "#49695c", "#5e8876", "#80a797", "#abc5ba", "#d2e0da", "#f1f4f2"]
+			},
+			"footer-muted": {
+				"role": "neutral",
+				"displayName": "Tlumený text patičky",
+				"canonical": "#b8ccc3",
+				"tonalRamp": ["#222a27", "#354a41", "#4b685b", "#608675", "#82a596", "#acc3b9", "#d2dfd9", "#f1f4f2"]
+			},
+			"white": {
+				"role": "neutral",
+				"displayName": "Bílá",
+				"canonical": "#ffffff",
+				"tonalRamp": ["#262626", "#404040", "#595959", "#737373", "#949494", "#b8b8b8", "#d9d9d9", "#f2f2f2"]
+			}
+		},
+		"typographyMeta": {
+			"display": {
+				"displayName": "Display",
+				"purpose": "Textové logo v hlavičce a patičce."
+			},
+			"headline": {
+				"displayName": "Headline",
+				"purpose": "H1 detailu, článku a výpisu blogu."
+			},
+			"title": {
+				"displayName": "Title",
+				"purpose": "Nadpisy kategorie, košíku a sekcí."
+			},
+			"price": {
+				"displayName": "Price",
+				"purpose": "Ceny v kartě, na detailu a v košíku."
+			},
+			"body": {
+				"displayName": "Body",
+				"purpose": "Texty obsahových bloků a popisů."
+			},
+			"body-strong": {
+				"displayName": "Body strong",
+				"purpose": "Tlačítka, množství, název produktu."
+			},
+			"label": {
+				"displayName": "Label",
+				"purpose": "Štítky produktů."
+			},
+			"overline": {
+				"displayName": "Overline",
+				"purpose": "Popisky skupin v našeptávači a mega menu."
+			}
+		},
+		"shadows": [
+			{
+				"name": "card-hover",
+				"value": "0 10px 24px rgb(30 70 56 / 14%)",
+				"purpose": "Karta produktu po najetí."
+			},
+			{
+				"name": "popup",
+				"value": "0 8px 24px rgb(30 70 56 / 14%)",
+				"purpose": "Rozbalovací panely hlavičky a našeptávač."
+			},
+			{
+				"name": "drawer",
+				"value": "-8px 0 24px rgb(30 70 56 / 18%)",
+				"purpose": "Mobilní menu."
+			},
+			{
+				"name": "sticky-cart",
+				"value": "0 -4px 16px rgb(30 70 56 / 14%)",
+				"purpose": "Plovoucí lišta košíku."
+			},
+			{
+				"name": "fav",
+				"value": "0 2px 8px rgb(22 36 32 / 18%)",
+				"purpose": "Kruh srdíčka nad obrázkem."
+			},
+			{
+				"name": "toast",
+				"value": "0 8px 24px rgb(22 36 32 / 28%)",
+				"purpose": "Toast a plovoucí hlášky."
+			},
+			{
+				"name": "modal",
+				"value": "0 16px 48px rgb(22 36 32 / 28%)",
+				"purpose": "Modaly colorboxu."
+			}
+		],
+		"motion": [
+			{
+				"name": "control",
+				"value": "0.2s",
+				"purpose": "Barvy tlačítek, polí a dlaždic."
+			},
+			{
+				"name": "nav",
+				"value": "0.2s ease-out",
+				"purpose": "Menu a podmenu."
+			},
+			{
+				"name": "card",
+				"value": "0.25s ease-out",
+				"purpose": "Zvednutí karty (-3px) a zvětšení obrázku (1.04)."
+			},
+			{
+				"name": "banner",
+				"value": "0.35s ease-out",
+				"purpose": "Bannery."
+			}
+		],
+		"breakpoints": [
+			{
+				"name": "md",
+				"value": "768px"
+			},
+			{
+				"name": "lg",
+				"value": "992px"
+			},
+			{
+				"name": "lg-plus",
+				"value": "1024px"
+			},
+			{
+				"name": "xl",
+				"value": "1200px"
+			},
+			{
+				"name": "container-max",
+				"value": "1680px"
+			}
+		]
+	},
+	"components": [
+		{
+			"name": "Primary Button",
+			"kind": "button",
+			"refersTo": "button-primary",
+			"description": "Hlavní akce: Do košíku, odeslání formuláře, výzva v obsahu.",
+			"html": "<button class=\"ds-btn ds-btn--primary\">Do košíku</button>",
+			"css": ":host{--me-color-text:#162420;--me-color-primary:#1e4638;--me-color-fresh-strong:#1a7d52;--me-color-white:#fff;--me-color-surface:#f4f2ed;--me-color-surface-fresh:#ebf5f0;--me-color-border:#e2dfd7;--me-card-surface:#eff4f1;font-family:'Source Sans 3',sans-serif;color:#162420}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 26px;border:2px solid transparent;border-radius:999px;font:600 16px/1.2 'Source Sans 3',sans-serif;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}.ds-btn:focus-visible{outline:3px solid #1e4638;outline-offset:2px}@media (prefers-reduced-motion:reduce){.ds-btn{transition:none}}.ds-btn--primary{background:#1a7d52;color:#fff}.ds-btn--primary:hover,.ds-btn--primary:focus-visible{background:#1e4638}.ds-btn--primary:active{background:#145c3c}"
+		},
+		{
+			"name": "Outline Button",
+			"kind": "button",
+			"refersTo": "button-outline",
+			"description": "Vedlejší akce na světlé ploše.",
+			"html": "<button class=\"ds-btn ds-btn--outline\">Všechny články</button>",
+			"css": ":host{--me-color-text:#162420;--me-color-primary:#1e4638;--me-color-fresh-strong:#1a7d52;--me-color-white:#fff;--me-color-surface:#f4f2ed;--me-color-surface-fresh:#ebf5f0;--me-color-border:#e2dfd7;--me-card-surface:#eff4f1;font-family:'Source Sans 3',sans-serif;color:#162420}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 26px;border:2px solid transparent;border-radius:999px;font:600 16px/1.2 'Source Sans 3',sans-serif;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}.ds-btn:focus-visible{outline:3px solid #1e4638;outline-offset:2px}@media (prefers-reduced-motion:reduce){.ds-btn{transition:none}}.ds-btn--outline{background:transparent;border-color:#1e4638;color:#1e4638}.ds-btn--outline:hover,.ds-btn--outline:focus-visible{background:#1e4638;color:#fff}.ds-btn--outline:active{background:#145c3c;color:#fff}"
+		},
+		{
+			"name": "Light Button",
+			"kind": "button",
+			"refersTo": "button-light",
+			"description": "Akce na tmavé ploše (sekce primary, výzva, gradient).",
+			"html": "<div class=\"ds-dark\"><button class=\"ds-btn ds-btn--light\">Jak testujeme</button></div>",
+			"css": ":host{--me-color-text:#162420;--me-color-primary:#1e4638;--me-color-fresh-strong:#1a7d52;--me-color-white:#fff;--me-color-surface:#f4f2ed;--me-color-surface-fresh:#ebf5f0;--me-color-border:#e2dfd7;--me-card-surface:#eff4f1;font-family:'Source Sans 3',sans-serif;color:#162420}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 26px;border:2px solid transparent;border-radius:999px;font:600 16px/1.2 'Source Sans 3',sans-serif;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}.ds-btn:focus-visible{outline:3px solid #1e4638;outline-offset:2px}@media (prefers-reduced-motion:reduce){.ds-btn{transition:none}}.ds-dark{background:linear-gradient(135deg,#1e4638 0%,#145c3c 100%);padding:24px;border-radius:16px}.ds-btn--light{background:#fff;color:#1e4638}.ds-btn--light:hover,.ds-btn--light:focus-visible{background:#ebf5f0}.ds-btn--light:focus-visible{outline-color:#fff}.ds-btn--light:active{background:#d9eee2}"
+		},
+		{
+			"name": "Product Card",
+			"kind": "card",
+			"refersTo": "card-image",
+			"description": "Měkká dlaždice produktu: šalvějová plocha, štítky, srdíčko, cena a kruhové tlačítko košíku.",
+			"html": "<article class=\"ds-card\"><a class=\"ds-card__media\" href=\"#\"><span class=\"ds-flag ds-flag--new\">Novinka</span><span class=\"ds-flag ds-flag--vegan\">Vegan</span><span class=\"ds-card__fav\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#1e4638\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z\"/></svg></span></a><h3 class=\"ds-card__name\"><a href=\"#\">Vegan Protein Blend</a></h3><div class=\"ds-card__foot\"><span class=\"ds-card__price\">749 Kč</span><button class=\"ds-card__cart\" aria-label=\"Do košíku\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2\"/><circle cx=\"10\" cy=\"20\" r=\"1.4\"/><circle cx=\"17\" cy=\"20\" r=\"1.4\"/></svg></button></div></article>",
+			"css": ":host{--me-color-text:#162420;--me-color-primary:#1e4638;--me-color-fresh-strong:#1a7d52;--me-color-white:#fff;--me-color-surface:#f4f2ed;--me-color-surface-fresh:#ebf5f0;--me-color-border:#e2dfd7;--me-card-surface:#eff4f1;font-family:'Source Sans 3',sans-serif;color:#162420}.ds-card{width:240px;position:relative;transition:transform .25s ease-out}.ds-card:hover{transform:translateY(-3px)}.ds-card__media{display:flex;gap:6px;align-items:flex-start;aspect-ratio:1;background:#eff4f1;border-radius:16px;padding:12px;position:relative;transition:background-color .25s ease-out,box-shadow .25s ease-out}.ds-card:hover .ds-card__media{background:#e3ebe6;box-shadow:0 10px 24px rgb(30 70 56 / 14%)}.ds-card__fav{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgb(22 36 32 / 18%)}.ds-flag{border-radius:999px;padding:4px 10px;font:700 12px/1.2 'Source Sans 3',sans-serif}.ds-flag--new{background:#1a7d52;color:#fff}.ds-flag--vegan{background:#d9eee2;color:#1e4638}.ds-card__name{font:600 16px/1.3 'Source Sans 3',sans-serif;min-height:2.6em;margin:12px 0 8px}.ds-card__name a{color:#162420;text-decoration:none}.ds-card__name a:focus-visible{outline:3px solid #1e4638;outline-offset:2px}.ds-card__foot{display:flex;align-items:center;justify-content:space-between}.ds-card__price{font:700 20px/1.2 'Exo 2',sans-serif}.ds-card__cart{width:44px;height:44px;border-radius:50%;border:0;background:#1a7d52;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background-color .2s}.ds-card__cart:hover,.ds-card__cart:focus-visible{background:#1e4638}.ds-card__cart:focus-visible{outline:3px solid #1e4638;outline-offset:2px}.ds-card__cart:active{background:#145c3c}@media (prefers-reduced-motion:reduce){.ds-card,.ds-card__media{transition:none}.ds-card:hover{transform:none}}"
+		},
+		{
+			"name": "Product Flags",
+			"kind": "chip",
+			"refersTo": "flag-new",
+			"description": "Štítky produktů jako malé pilulky.",
+			"html": "<div class=\"ds-flags\"><span class=\"ds-flag ds-flag--new\">Novinka</span><span class=\"ds-flag ds-flag--tip\">Tip</span><span class=\"ds-flag ds-flag--action\">Akce</span><span class=\"ds-flag ds-flag--vegan\">Vegan</span><span class=\"ds-flag ds-flag--discount\">-13 %</span></div>",
+			"css": ":host{--me-color-text:#162420;--me-color-primary:#1e4638;--me-color-fresh-strong:#1a7d52;--me-color-white:#fff;--me-color-surface:#f4f2ed;--me-color-surface-fresh:#ebf5f0;--me-color-border:#e2dfd7;--me-card-surface:#eff4f1;font-family:'Source Sans 3',sans-serif;color:#162420}.ds-flags{display:flex;flex-wrap:wrap;gap:6px}.ds-flag{border-radius:999px;padding:4px 10px;font:700 12px/1.2 'Source Sans 3',sans-serif;color:#fff}.ds-flag--new{background:#1a7d52}.ds-flag--tip{background:#1e4638}.ds-flag--action{background:#b95a1e}.ds-flag--vegan{background:#d9eee2;color:#1e4638}.ds-flag--discount{background:#f26419;color:#162420}"
+		},
+		{
+			"name": "Text Input",
+			"kind": "input",
+			"refersTo": "input",
+			"description": "Pole formuláře a košíku s funkčním ohraničením a chybovým stavem.",
+			"html": "<label class=\"ds-field\"><span>E-mail</span><input class=\"ds-input\" type=\"email\" placeholder=\"jana@example.cz\"></label><label class=\"ds-field\"><span>Telefon</span><input class=\"ds-input ds-input--error\" aria-invalid=\"true\" value=\"12\"></label>",
+			"css": ":host{--me-color-text:#162420;--me-color-primary:#1e4638;--me-color-fresh-strong:#1a7d52;--me-color-white:#fff;--me-color-surface:#f4f2ed;--me-color-surface-fresh:#ebf5f0;--me-color-border:#e2dfd7;--me-card-surface:#eff4f1;font-family:'Source Sans 3',sans-serif;color:#162420}.ds-field{display:grid;gap:6px;margin-bottom:12px;font:600 14px/1.2 'Source Sans 3',sans-serif}.ds-input{height:48px;padding:0 14px;border:1px solid #7d8d85;border-radius:10px;background:#fff;color:#162420;font:400 16px 'Source Sans 3',sans-serif}.ds-input:hover{border-color:#1e4638}.ds-input:focus-visible{outline:0;border-color:#1a7d52;box-shadow:0 0 0 1px #1a7d52}.ds-input--error{border-color:#b3261e;background:#fdf0ef}.ds-input--error:focus-visible{box-shadow:0 0 0 1px #b3261e}.ds-input:disabled{background:#f4f2ed;color:#5b7065}"
+		},
+		{
+			"name": "Content Tile",
+			"kind": "card",
+			"refersTo": "tile",
+			"description": "Dlaždice obsahového bloku s ikonou a odkazem roztaženým přes celou plochu.",
+			"html": "<div class=\"ds-tile\"><span class=\"ds-tile__icon\" aria-hidden=\"true\"></span><h3 class=\"ds-tile__title\"><a href=\"#\">Svaly a regenerace</a></h3><p class=\"ds-tile__text\">Bílkoviny přispívají k růstu a udržení svalové hmoty.</p></div>",
+			"css": ":host{--me-color-text:#162420;--me-color-primary:#1e4638;--me-color-fresh-strong:#1a7d52;--me-color-white:#fff;--me-color-surface:#f4f2ed;--me-color-surface-fresh:#ebf5f0;--me-color-border:#e2dfd7;--me-card-surface:#eff4f1;font-family:'Source Sans 3',sans-serif;color:#162420}.ds-tile{position:relative;width:260px;background:#fff;border:1px solid #e2dfd7;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s}.ds-tile:hover{border-color:#1b8a5a}.ds-tile__icon{width:28px;height:28px;border-radius:8px;background:#ebf5f0;box-shadow:inset 0 0 0 2px #1b8a5a}.ds-tile__title{margin:0;font:700 20px/1.25 'Exo 2',sans-serif}.ds-tile__title a{color:#162420;text-decoration:none}.ds-tile__title a::after{content:'';position:absolute;inset:0;border-radius:16px}.ds-tile__title a:focus-visible::after{outline:3px solid #1e4638;outline-offset:2px}.ds-tile__text{margin:0;font:400 16px/1.55 'Source Sans 3',sans-serif;color:#5b7065}"
+		},
+		{
+			"name": "Brand Gradient Panel",
+			"kind": "custom",
+			"description": "Podpisová gradientová plocha (patička, hlavička kategorie, souhrn košíku).",
+			"html": "<section class=\"ds-hero\"><h2 class=\"ds-hero__title\">Proteiny</h2><p class=\"ds-hero__text\">Syrovátkové i rostlinné, s popisem složení a dávkování.</p><a class=\"ds-hero__link\" href=\"#\">Jak vybrat protein</a></section>",
+			"css": ":host{--me-color-text:#162420;--me-color-primary:#1e4638;--me-color-fresh-strong:#1a7d52;--me-color-white:#fff;--me-color-surface:#f4f2ed;--me-color-surface-fresh:#ebf5f0;--me-color-border:#e2dfd7;--me-card-surface:#eff4f1;font-family:'Source Sans 3',sans-serif;color:#162420}.ds-hero{background:#1e4638 linear-gradient(135deg,#1e4638 0%,#145c3c 100%);color:#fff;border-radius:16px;padding:24px 28px;max-width:520px}.ds-hero__title{margin:0 0 8px;font:700 30px/1.2 'Exo 2',sans-serif}.ds-hero__text{margin:0 0 12px;color:#b8ccc3;font:400 16px/1.55 'Source Sans 3',sans-serif}.ds-hero__link{color:#3dc488;font-weight:600}.ds-hero__link:hover{color:#fff}.ds-hero__link:focus-visible{outline:2px solid #fff;outline-offset:2px}"
+		},
+		{
+			"name": "Toast",
+			"kind": "custom",
+			"refersTo": "toast",
+			"description": "Odezva akce (Oblíbené) jako borová plovoucí karta.",
+			"html": "<div class=\"ds-toast\" role=\"status\">Přidáno do Oblíbených <a href=\"#\">Zobrazit</a></div>",
+			"css": ":host{--me-color-text:#162420;--me-color-primary:#1e4638;--me-color-fresh-strong:#1a7d52;--me-color-white:#fff;--me-color-surface:#f4f2ed;--me-color-surface-fresh:#ebf5f0;--me-color-border:#e2dfd7;--me-card-surface:#eff4f1;font-family:'Source Sans 3',sans-serif;color:#162420}.ds-toast{display:flex;justify-content:space-between;gap:16px;width:380px;max-width:100%;box-sizing:border-box;background:#1e4638;color:#fff;border-radius:12px;padding:14px 18px;font:600 16px/1.3 'Source Sans 3',sans-serif;box-shadow:0 8px 24px rgb(22 36 32 / 28%)}.ds-toast a{color:#3dc488}.ds-toast a:hover{color:#fff}.ds-toast a:focus-visible{outline:2px solid #fff;outline-offset:2px}"
+		}
+	],
+	"narrative": {
+		"northStar": "Tréninková laboratoř",
+		"overview": "BioForge spojuje dva světy. Ze zahradní laboratoře si bere klid, přesnost a čistotu: zelená z loga, teplá ovesná plocha, čísla, dávky a ceny podané věcně jako štítky na vzorku. Z tréninkového deníku si bere energii a disciplínu: sebevědomé nadpisy Exo 2, výrazná lesní zelená, jasný rytmus mřížky a odezva při každé interakci (karta se zvedne, tlačítko ztmavne do primary). Výsledek působí odborně a živě zároveň. Má oslovit sportovce, který chce rychle nakoupit, i začátečníka, který potřebuje důvěru.\n\nHloubka vzniká z tónových vrstev, ne ze stínů: bílá, ovesná, mátová a šalvějová plocha a podpisový lesní gradient. Stín se objeví až při interakci nebo u plovoucích prvků. Systém vědomě odmítá tři světy. **Slevový bazar** (červené odpočty, blikající štítky, přeplněné akce), **ezo bio** (akvarelové lístky, ruční písma, kraftový papír) a **generickou šablonu** (výchozí Shoptet, ostré rámečky, šedé boxy bez charakteru).\n\nCelý systém leží nad nativním DOM Shoptetu Classic 11. Barvy šablony se přepisují přes její proměnné `--colors-*` a vlastní hodnoty žijí jen v `src/styles/_tokens.scss` jako `--me-*`.",
+		"keyCharacteristics": [
+			"Lesní a listová zelená z loga nese značku, oranžová je jen jiskra.",
+			"Měkká geometrie: pilulková tlačítka a štítky, dlaždice a karty se zaoblením 16 px.",
+			"Ploché tónové vrstvy, stín jen při interakci a u plovoucích prvků.",
+			"Exo 2 pro nadpisy, ceny a logo, Source Sans 3 pro veškerý text a ovládání.",
+			"Přístupnost je zabudovaná v tokenech: každá kombinace barev má v komentáři změřený kontrast."
+		],
+		"rules": [
+			{
+				"name": "The Strong Twin Rule",
+				"body": "Bílý text nikdy nestojí na listové zelené (#1b8a5a) ani na žhavé oranžové (#f26419). Vždy dostane jejich silné dvojče: #1a7d52 nebo #b95a1e.",
+				"section": "colors"
+			},
+			{
+				"name": "The One Spark Rule",
+				"body": "Oranžová je jiskra, ne plocha. Smí na srdce Oblíbených, štítky Akce, Slevy a Výprodeje a na okraj varování, nikdy na tlačítka, nadpisy ani velké plochy. Patička a gradient značky jsou čistě zelené. Jedinou plošnou výjimkou je úzká horní lišta Doprava zdarma (`.site-msg.information`, žhavá oranžová s inkoustovým textem 5,1:1): jediný proužek oranžové na stránce, který ohlašuje nabídku.",
+				"section": "colors"
+			},
+			{
+				"name": "The Measured Pair Rule",
+				"body": "Každá nová barevná kombinace má v `_tokens.scss` komentář se změřeným kontrastem: text aspoň 4,5:1, grafika a ohraničení aspoň 3:1.",
+				"section": "colors"
+			},
+			{
+				"name": "The Numbers Wear Exo Rule",
+				"body": "Ceny a čísla, která rozhodují o nákupu, se sázejí v Exo 2 tučně. Laboratorní štítek má být čitelný na první pohled.",
+				"section": "typography"
+			},
+			{
+				"name": "The No Shouting Rule",
+				"body": "Verzálky jen v drobných popiscích (overline). Shoptet píše verzálkami štítky a hlavičku košíku, a to se ruší (`text-transform: none`).",
+				"section": "typography"
+			},
+			{
+				"name": "The Earned Shadow Rule",
+				"body": "Stín si prvek zaslouží jen tím, že se hýbe (hover karty) nebo plove nad obsahem (popup, drawer, toast, modal, lišta). Statická karta, dlaždice ani sekce stín nemá.",
+				"section": "elevation"
+			}
+		],
+		"dos": [
+			"**Do** brát každou barvu, mezeru a písmo z tokenů `--me-*` v `src/styles/_tokens.scss` a hex psát jen tam.",
+			"**Do** dávat bílému textu silná dvojčata: #1a7d52 místo #1b8a5a a #b95a1e místo #f26419.",
+			"**Do** ke každé nové barevné dvojici zapsat změřený kontrast (text 4,5:1, grafika 3:1).",
+			"**Do** stavět hloubku z ploch (#f4f2ed, #ebf5f0, #eff4f1, gradient značky), stín jen u hover a plovoucích prvků.",
+			"**Do** držet interaktivní prvky jako pilulky nebo kruhy s cílovou plochou aspoň 44 px.",
+			"**Do** sázet ceny v Exo 2 tučně a velikosti psát v px (rem je v Classicu 10 px).",
+			"**Do** rezervovat výšku bloků vkládaných JavaScriptem tokenem, aby nevznikal posun layoutu.",
+			"**Do** vypínat přechody a zvětšení při `prefers-reduced-motion`.",
+			"**Do** značit fokus plným obrysem `--me-focus-outline` (3 px primary, odsazení 2 px). Průhledné halo nikdy není jediným indikátorem."
+		],
+		"donts": [
+			"**Don't** dělat slevový bazar: žádné červené odpočty, blikající štítky ani přeplněné akční plochy. Oranžová zůstává jiskra.",
+			"**Don't** sklouznout do ezo bio: žádné akvarelové lístky, ruční písma, kraftový papír ani mystické motivy.",
+			"**Don't** nechat prosvítat generickou šablonu: žádné ostré rohy, šedé boxy, výchozí verzálky ani neutrálně šedé stíny.",
+			"**Don't** dávat oranžovou do gradientu patičky a značky. Je čistě zelený (rozhodnutí 2026-12-10).",
+			"**Don't** používat gradient na textu. Gradient patří plochám. Jedinou výjimkou je dekorativní číslo 404 (`.me-404__code`, `aria-hidden`, Exo 2 800, 88 až 160 px, primary do listové zelené).",
+			"**Don't** přidávat `@font-face` ani jiná písma než Exo 2 a Source Sans 3 z Návrháře šablon.",
+			"**Don't** používat `!important`, kromě přepisu inline barev štítků Shoptetu (s komentářem).",
+			"**Don't** obalovat blokové značky odkazem v obsahových blocích a nezaměňovat `me-glyph` (CSS maska) s `me-icon` (inline SVG)."
+		]
+	}
+}
