@@ -1,0 +1,31 @@
+{
+	"project": "my_eshop",
+	"baseURL": "https://localhost:5173",
+	"engines": ["chromium"],
+	"widths": "320-1920:40",
+	"loadWidths": [360, 768, 992, 1200, 1440],
+	"ignore": [],
+	"pages": [
+		{ "name": "hp", "path": "/", "tags": ["homepage"] },
+		{ "name": "kategorie-sortiment", "path": "/sortiment/", "tags": ["category"] },
+		{ "name": "kategorie-proteiny", "path": "/proteiny/", "tags": ["category"] },
+		{ "name": "pdp-varianty", "path": "/whey-80/", "tags": ["pdp", "variant"] },
+		{ "name": "pdp-bez-variant", "path": "/d3-k2/", "tags": ["pdp", "simple"] },
+		{ "name": "pdp-akce-vegan", "path": "/arasidove-maslo/", "tags": ["pdp", "variant", "discount"] },
+		{ "name": "blog", "path": "/nase-novinky/", "tags": ["blog"] },
+		{ "name": "clanek", "path": "/nase-novinky/jak-vybrat-protein/", "tags": ["blog", "article"] },
+		{ "name": "faq", "path": "/caste-dotazy/", "tags": ["page"] },
+		{ "name": "kosik-prazdny", "path": "/kosik/", "tags": ["cart"] },
+		{ "name": "hledani", "path": "/vyhledavani/?string=protein", "tags": ["search"] },
+		{ "name": "404", "path": "/neexistuje-xyz/", "tags": ["404"] }
+	],
+	"states": [
+		{
+			"name": "mobilni-menu",
+			"pages": ["hp"],
+			"widths": [360, 768],
+			"steps": [{ "tap": "[data-testid=\"hamburgerMenu\"]" }, { "waitFor": "#navigation" }],
+			"scope": "#navigation"
+		}
+	]
+}

@@ -9,6 +9,9 @@ export interface ShoptetProxyOptions {
 const VITE_PREFIXES = ['/@vite', '/@id', '/@fs', '/@react-refresh', '/src/', '/node_modules/', '/tools/', '/__vite'];
 
 const DEV_SNIPPET = '<script type="module" src="/@vite/client"></script><script type="module" src="/src/dev.ts"></script>';
+// Vite vkládá SCSS přes JS (~600 ms po prvním vykreslení), do té doby by stránka bez našich stylů probliknula.
+// Zákryt skryje html, src/dev.ts ho po načtení stylů odstraní, pojistka ho sundá nejpozději po 3 s.
+const DEV_CLOAK = '<style id="me-dev-cloak">html{visibility:hidden}</style><script>setTimeout(function(){var e=document.getElementById("me-dev-cloak");if(e)e.remove()},3000)</script>';
 // NOTE: Shoptet strips HTML comments from the slot, so the production loader is matched by its jsDelivr URL
 const LOADER_RE = /<link[^>]+cdn\.jsdelivr\.net\/gh\/[^>]+\/dist\/my-eshop\.css[^>]*>|<script[^>]+cdn\.jsdelivr\.net\/gh\/[^>]+\/dist\/my-eshop\.js[^>]*><\/script>/g;
 const SKIP_REQUEST_HEADERS = new Set(['host', 'origin', 'referer', 'accept-encoding', 'content-length', 'connection']);
@@ -86,8 +89,12 @@ export function shoptetProxy({ shopUrl }: ShoptetProxyOptions): Plugin {
 						html = html.replace(LOADER_RE, '');
 						// Ajax odpovědi Shoptetu (JSON našeptávače, fragmenty) jsou taky text/html: snippet jen do celých stránek,
 						// jinak by rozbil JSON.parse v handleru Shoptetu
-						if (html.includes('</body>')) html = html.replace('</body>', `${DEV_SNIPPET}</body>`);
-						else if (/<html[\s>]/i.test(html)) html += DEV_SNIPPET;
+						// Modaly colorbox se načítají XHR jako celé dokumenty; snippet v nich skryje stránku pod modalem
+						const isAjax = req.headers['x-requested-with'] === 'XMLHttpRequest';
+						const isPage = !isAjax && (html.includes('</body>') || /<html[\s>]/i.test(html));
+						if (isPage && html.includes('</head>')) html = html.replace('</head>', `${DEV_CLOAK}</head>`);
+						if (html.includes('</body>') && !isAjax) html = html.replace('</body>', `${DEV_SNIPPET}</body>`);
+						else if (isPage) html += DEV_SNIPPET;
 						res.end(html);
 						return;
 					}

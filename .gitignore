@@ -9,3 +9,10 @@ test-results
 
 # NOTE: globální ~/.gitignore ignoruje tests/, v portfoliu je chceme verzovat
 !tests/
+
+# Reporty sweepu (generované)
+tests/reports/
+
+# Skill impeccable jen lokálně pro tento projekt (neverzovat)
+.claude/skills/impeccable/
+.claude/agents/impeccable-*.md
