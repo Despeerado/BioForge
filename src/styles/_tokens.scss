@@ -254,6 +254,11 @@
 	--me-form-card-width-wide: 600px; // registrace
 }
 
+// Mezera mezi sekcemi titulní strany na mobilu (src/styles/pages/_index.scss): karusely, bannery, blog, uvítací pás, patička
+:root {
+	--me-home-gap: 32px;
+}
+
 // Střední bannery a rozšířené texty bannerů (src/styles/components/_middle-banners.scss, sdílí karusel bannerů)
 :root {
 	--me-banner-radius: 10px; // stejné zaoblení jako karty karuselu a produktů

@@ -324,6 +324,13 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 	}
 }
 
+// Jeden sloupec (obrázek nad textem): tlačítko pod textem je na střed jako „Všechny dotazy“ v sekci
+@container (width < 640px) {
+	.me-media__body > .me-btn {
+		justify-self: center;
+	}
+}
+
 // ---------------------------------------------------------------- Cíle (široké řádky)
 // Markup: <li class="me-goal"> s nadpisem h3 s odkazem (roztažený přes celý řádek), textem a cenou od.
 // Bez panelu a bez ikon: řádky odděluje jen linka.

@@ -106,22 +106,12 @@
 	}
 }
 
-// Mobil: nahoře je pevný zelený pruh 50 px (padding-top .overall-wrapper ho rezervuje) a logo s ikonami jsou
-// v hlavičce absolutně nad ní (top: -50px). Lišta ve toku leží pod pruhem a posouvá hlavičku o svou výšku
-// (--me-msg-h), proto se logo a ikony posunou o stejnou hodnotu nahoru zpět do pruhu. Po zavření Shoptet
+// Mobil: nahoře je pevný zelený pruh 50 px (padding-top .overall-wrapper ho rezervuje) s logem a ikonami (fixně,
+// viz _header-actions.scss). Lišta ve toku leží pod pruhem a při scrollu odjíždí se stránkou. Po zavření Shoptet
 // lištu odstraní z DOM a :has přestane platit.
 @media (width <= 767px) {
 	.overall-wrapper:has(> .site-msg.information) {
 		--me-msg-h: 36px;
-
-		#header .site-name,
-		#header .navigation-buttons {
-			top: calc(-50px - var(--me-msg-h));
-		}
-
-		#header .cart-count {
-			top: calc(-39px - var(--me-msg-h));
-		}
 	}
 
 	.overall-wrapper .site-msg.information {

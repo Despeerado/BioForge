@@ -215,8 +215,9 @@ html[data-me-header-actions] .top-navigation-bar .top-nav-button-login {
 }
 
 @media (width <= 767px) {
-	// Pravidla mobilní hlavičky neplatí v objednávce (ordering-process), tam má Shoptet vlastní zjednodušenou lištu
-	body:not(.ordering-process) {
+	// Mobilní hlavička platí i v objednávce (ordering-process): Shoptet tam lištu ve toku (static) a hlavičku fixuje,
+	// logo skrývá a hledání nemá. Níže se sjednocuje s ostatními stránkami (zelený pruh trvale nahoře).
+	body {
 		// Na mobilu jen ikony. Akce leží v zelené horní liště (Shoptet ji drží fixně nahoře), vlevo od burger menu.
 		// Lupa a přihlášení v liště Shoptetu odpadají: hledání je řádek pod lištou, účet je ikona vedle košíku.
 		.top-navigation-bar .responsive-tools > a[data-target='search'],
@@ -271,14 +272,23 @@ html[data-me-header-actions] .top-navigation-bar .top-nav-button-login {
 			width: calc(2 * var(--me-header-control));
 		}
 
+		// Logo a akce leží v hlavičce (ta se scrolluje se stránkou), ale kreslí se fixně přes zelený pruh, takže
+		// pruh je při scrollu trvale celý. z-index 57 je nad lištou (56) i okny košíku a přihlášení (56, fixed);
+		// otevřené menu (#navigation 1000) a jeho overlay (1002) leží nad nimi.
 		#header .navigation-buttons {
 			gap: 0;
 			height: 50px;
 			padding: 0;
-			position: absolute;
+			position: fixed;
 			right: calc(var(--me-container-gutter) + 40px);
-			top: -50px;
-			z-index: 3;
+			top: 0;
+			z-index: 57;
+		}
+
+		#header .site-name {
+			position: fixed;
+			top: 0;
+			z-index: 57;
 		}
 
 		.me-header-action,
@@ -320,10 +330,12 @@ html[data-me-header-actions] .top-navigation-bar .top-nav-button-login {
 			top: -6px;
 		}
 
-		// Řádek vyhledávání pod lištou
-		#header .search {
+		// Řádek vyhledávání pod lištou. Mezera k drobečkům (cíl cca 16 px mezi polem a textem): Shoptet dává hlavičce
+		// margin-bottom 19 px a hledání padding-bottom 12 px, drobečky mají nahoře 14 px (_breadcrumbs.scss).
+		// Zbývá 12 px pod hlavičkou a 4 px nad drobečky.
+		&:not(.ordering-process) #header .search {
 			display: block;
-			padding-block: 10px 12px;
+			padding-block: 10px 0;
 		}
 
 		#header .search-form {
@@ -331,27 +343,56 @@ html[data-me-header-actions] .top-navigation-bar .top-nav-button-login {
 			margin: 0;
 		}
 
-		// Hlavička je v toku pod fixní lištou (hledání odjíždí se stránkou), lišta zůstává fixní.
+		// Hlavička je v toku pod fixní lištou (hledání odjíždí se stránkou pod pruh), lišta zůstává fixní.
 		// Shoptet dává stránce padding-top 69 px (lišta 50 + mezera 19) a hlavičku fixuje, tady jen lištu.
 		.overall-wrapper {
 			padding-top: 50px;
 		}
 
-		// z-index 56 jako lišta (a dřív fixní hlavička): logo a akce leží v hlavičce, ale vizuálně na liště
+		// Bez z-indexu: hlavička netvoří vrstvu, takže hledání leží pod lištou (56) a fixní logo s akcemi (57) nad ní.
+		// V objednávce Shoptet hlavičku ohraničuje a lištu nechává ve toku, tady má lišta stejně jako jinde fixní polohu.
 		#header {
+			border-bottom: 0;
 			position: relative;
 			top: auto; // Shoptet fixní hlavičku odsazuje top: 50px, u relativní by ji to posunulo
-			z-index: 56;
+			z-index: auto;
+		}
+
+		&:not(.ordering-process) #header {
+			margin-bottom: 12px;
+		}
+
+		// V objednávce Shoptet logo skrývá (.ordering-process .site-name, 0,2,0) a hamburger kotví vpravo nahoře (60 px)
+		&.ordering-process {
+			.overall-wrapper {
+				padding-top: 50px; // Shoptet tam ruší padding (0,2,0), protože lištu nechává ve toku
+			}
+
+			.top-navigation-bar {
+				position: fixed;
+			}
+
+			#header .site-name {
+				display: block;
+			}
+
+			.top-navigation-bar .responsive-tools > a[data-target='navigation'] {
+				position: relative;
+				right: auto;
+				top: auto;
+			}
 		}
 	}
 
-	// Lišta se při scrollu dolů schovává posunem; posouvá se celý blok akcí, ne košík zvlášť (jinak 2x)
-	.scrolled-down body:not(.ordering-process, .search-window-visible) #header .navigation-buttons {
-		transform: translateY(-200%);
-	}
-
-	.scrolled-down body:not(.ordering-process, .search-window-visible) #header .navigation-buttons .cart-count {
-		transform: none;
+	// Pruh se při scrollu neschovává: Shoptet posouvá lištu (-110 %), logo (-100 %) a košík (-200 %) nahoru, tady
+	// zůstávají na místě. Selektory kopírují Shoptet (stejná specificita, vyhrává pořadí), proto dvě :not() za sebou.
+	/* stylelint-disable-next-line selector-not-notation */
+	.scrolled-down body:not(.ordering-process):not(.search-window-visible) {
+		.top-navigation-bar,
+		#header .site-name,
+		#header .cart-count {
+			transform: none;
+		}
 	}
 }
 

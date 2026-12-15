@@ -356,10 +356,11 @@
 			gap: 0;
 		}
 
+		// Řádek 34 px (dřív 44 px působil řídce); cílová plocha je pořád nad minimem 24 px (WCAG 2.5.8)
 		.me-footer__link {
 			align-items: center;
 			display: flex;
-			min-height: var(--me-header-control);
+			min-height: 34px;
 		}
 	}
 
@@ -413,8 +414,20 @@
 }
 
 @media (width <= 767px) {
+	// Tři vycentrované řádky: copyright, odkaz na cookies (v nativním DOM uvnitř .copyright, proto display: block), Shoptet
 	#footer .container.footer-bottom {
-		align-items: flex-start;
+		align-items: center;
 		flex-flow: column-reverse nowrap;
+		text-align: center;
+
+		.copyright {
+			flex: 0 0 auto;
+			text-align: center;
+		}
+
+		.copyright a.cookies-settings {
+			display: block;
+			margin: 8px 0 0;
+		}
 	}
 }

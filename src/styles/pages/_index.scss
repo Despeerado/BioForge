@@ -1,0 +1,30 @@
+// Titulní strana (body.type-index), mobil: jednotná mezera mezi sekcemi (--me-home-gap). Shoptet dává nadpisům skupin
+// 57 px nahoře a uvítacímu pásu 38 px okraj i padding, bannery se lepily na karty nad sebou. Desktop beze změny.
+
+@media (width <= 767px) {
+	// Nadpis produktové skupiny (po bannerech i po karuselu)
+	.type-index .content-wrapper-in > .content > .homepage-group-title {
+		margin-top: var(--me-home-gap);
+	}
+
+	// Prostřední bannery pod kartami produktů
+	.type-index .row.banners-content.body-banners {
+		margin-top: var(--me-home-gap);
+	}
+
+	// Uvítací pás (oddělovací linka nahoře): mezera nad linkou i pod ní je stejná, pod posledním blokem těsně k patičce
+	.type-index .homepage-box.welcome-wrapper {
+		margin-block: 0;
+		padding-block: var(--me-home-gap);
+		padding-inline: 0; // Shoptet dává pásu 38 px i na stranách, obsah ležel na 35 px místo na hraně obsahu (gutter 16 px)
+
+		// Sekce (FAQ) má vlastní boční padding plochy; plocha je bílá jako stránka, takže padding jen zužoval obsah
+		.welcome .me-section {
+			padding-inline: 0;
+		}
+
+		.welcome .me-section:last-child {
+			margin-bottom: 0;
+		}
+	}
+}

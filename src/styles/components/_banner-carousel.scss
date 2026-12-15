@@ -56,8 +56,12 @@ $dots-height: 40px; // rezerva pod karuselem: 12 px odsazení + 24 px tečka + 4
 	padding-inline: 0;
 }
 
-.before-carousel .banners-row {
+// V mobilním DOM (body bez třídy desktop) leží řada přímo v .content-wrapper.container bez obalu .before-carousel
+// a Shoptet jí dává `.content-wrapper.container .row` (záporný okraj -10 px, přetékala o 10 px), proto druhý selektor.
+.before-carousel .banners-row,
+.content-wrapper.container .row.banners-row {
 	margin-inline: 0;
+	padding-inline: 0; // odsazení dává kontejner a vnitřek karuselu (--me-container-edge)
 }
 
 // Před inicializací (a bez JS): řada karet se scroll-snap, Bootstrap ovládání skryté.

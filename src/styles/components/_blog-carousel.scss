@@ -31,13 +31,14 @@
 	}
 
 	// Nadpis jako u produktových skupin (.homepage-group-title.h4 z Classicu), vlevo na hraně obsahu
-	&__title.homepage-group-title {
+	// Selektor přes hlavičku (0,3,0): Shoptet dává nadpisu margin-top 19 px, takže byl níž než tlačítko vedle něj
+	&__head &__title.homepage-group-title {
 		margin: 0;
 		text-align: start;
 	}
 
-	// Malé sekundární tlačítko (základ .me-btn--outline z obsahových bloků)
-	&__all.me-btn {
+	// Malé sekundární tlačítko (základ .me-btn--outline z obsahových bloků, ten má stejnou specificitu a je později)
+	&__head &__all.me-btn {
 		font-size: 15px;
 		min-height: 40px;
 		padding: 6px 20px;

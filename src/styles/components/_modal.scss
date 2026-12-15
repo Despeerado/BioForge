@@ -327,13 +327,39 @@
 		color: var(--me-color-fresh-strong);
 	}
 
+	// Řádek dopravy zdarma jako lišta v košíku (_cart.scss .extra.delivery): světlá plocha, zaoblení, ikona v barvě značky
 	.extra {
-		color: var(--me-color-muted);
-		font-size: 14px;
-		margin-top: 12px;
+		align-items: center;
+		background-color: var(--me-color-surface-fresh);
+		border: 1px solid var(--me-color-border);
+		border-radius: var(--me-radius-md);
+		color: var(--me-color-primary);
+		display: flex;
+		font-size: 15px;
+		gap: 12px;
+		margin-top: 16px;
+		min-height: 56px;
+		padding: 12px 16px;
+
+		// Ikona kamionu Shoptetu je písmo kotvené absolutně vlevo (padding-left 60 px), tady je prvkem řádku
+		&::before {
+			color: var(--me-color-fresh-strong);
+			flex: none;
+			font-size: 28px;
+			height: 28px;
+			line-height: 1;
+			margin: 0;
+			position: static;
+			width: 28px;
+		}
+
+		> span {
+			flex: 1;
+			min-width: 0;
+		}
 
 		strong {
-			color: var(--me-color-fresh-strong);
+			color: var(--me-color-primary);
 		}
 	}
 }

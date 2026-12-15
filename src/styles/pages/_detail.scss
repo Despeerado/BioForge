@@ -69,6 +69,16 @@
 	padding: 0;
 	width: 100%;
 
+	// Mezi .p-image a odkazem je div#wrap s height: auto. Bez vlastní výšky by max-height: 100% na obrázku neplatilo
+	// a čtvercová fotka by se ořízla (kontejner má pevný poměr). Obal i odkaz proto vyplní kontejner.
+	> #wrap {
+		align-items: center;
+		display: flex;
+		height: 100%;
+		justify-content: center;
+		width: 100%;
+	}
+
 	.p-main-image {
 		align-items: center;
 		display: flex;
@@ -520,17 +530,17 @@
 		}
 	}
 
-	// Řádek akcí: Tisk je skrytý (CSS, bez JS), zůstává Zeptat se jako sekundární textové tlačítko s ikonou
+	// Řádek akcí: Tisk je skrytý (CSS, bez JS), zůstává Zeptat se jako sekundární tlačítko s ikonou (obrys, primary)
 	.social-buttons-wrapper {
 		border-top: 1px solid var(--me-color-border);
 		margin: 0;
-		padding-top: var(--me-detail-gap-8);
+		padding-top: var(--me-detail-gap-16);
 	}
 
 	.link-icons {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--me-detail-gap-4) var(--me-detail-gap-24);
+		gap: var(--me-detail-gap-8) var(--me-detail-gap-16);
 		margin: 0;
 	}
 
@@ -540,26 +550,34 @@
 
 	.link-icon {
 		align-items: center;
-		color: var(--me-color-fresh-strong);
+		border: 1px solid var(--me-color-border);
+		border-radius: var(--me-radius-md);
+		color: var(--me-color-primary);
 		display: inline-flex;
 		flex-direction: row;
 		font-size: 15px;
 		font-weight: 600;
 		gap: var(--me-detail-gap-8);
+		justify-content: center;
 		margin: 0;
 		min-height: var(--me-detail-link-height);
-		padding: 0;
+		padding: 0 var(--me-detail-gap-16);
 		text-decoration: none;
 		text-transform: none;
-		transition: color 0.2s;
+		transition:
+			background-color 0.2s,
+			border-color 0.2s;
 
-		span {
-			text-decoration: underline;
-			text-underline-offset: 3px;
+		// Ikona Shoptetu (písmo) má margin-bottom 1ex pro popisek pod ní; v řádku by seděla výš než text
+		&::before {
+			flex: none;
+			margin: 0;
 		}
 
 		&:hover,
 		&:focus-visible {
+			background-color: var(--me-color-surface-fresh);
+			border-color: var(--me-color-primary);
 			color: var(--me-color-primary);
 		}
 	}
@@ -625,6 +643,11 @@
 // Záložky: podtržený styl
 .type-detail .p-detail-tabs-wrapper {
 	margin-top: var(--me-detail-gap-24);
+
+	// Mobil: pod tlačítkem Zeptat se zbývá po okraji panelu jen malá mezera (dřív přes 50 px před záložkou Popis)
+	@media (width <= 767px) {
+		margin-top: var(--me-detail-gap-8);
+	}
 
 	.shp-tabs-holder,
 	.shp-tabs {

@@ -3,6 +3,8 @@
 // > .col-sm-4 | .col-sm-8 > .banner-wrapper > a > img + span.extended-banner-texts
 // > (.extended-banner-title, .extended-banner-text, .extended-banner-link). Texty jsou volitelné.
 // Šířky sloupců (4 a 8) ruší grid: bannery jsou vždy stejně široké.
+// Mobilní DOM (body bez třídy desktop) vykresluje řadu bez obalu .middle-banners-wrapper, proto selektory míří na
+// .body-banners, které je v obou variantách.
 
 // Rozšířené texty přes obrázek. Vkládá se do odkazu banneru (rodič má position: relative a overflow: hidden).
 // Text vlevo dole na tmavém přechodu (--me-banner-scrim), popis jen od 768 px. Tlačítko je span uvnitř odkazu,
@@ -147,8 +149,9 @@
 }
 
 // .container.row Bootstrapu má záporné okraje -10 px a sloupce padding 10 px; kvůli nim přetékala titulní strana
-// o 10 px. Řadu nahrazuje grid, okraje i padding se ruší.
-.middle-banners-wrapper .banners-content {
+// o 10 px. Řadu nahrazuje grid, okraje i padding se ruší. V mobilním DOM leží řada v .content-wrapper.container
+// a Shoptet jí tam dává `.content-wrapper.container .row` (0,3,0), proto selektor s třídou .row (0,3,0, vyhrává pořadí).
+.row.banners-content.body-banners {
 	display: grid;
 	gap: var(--me-banner-gap);
 	grid-template-columns: minmax(0, 1fr);
@@ -172,11 +175,11 @@
 }
 
 // Samostatný banner (jen jeden sloupec) zabírá celou řadu
-.middle-banners-wrapper .banners-content > [class*='col-']:only-child {
+.row.banners-content.body-banners > [class*='col-']:only-child {
 	grid-column: 1 / -1;
 }
 
-.middle-banners-wrapper .banner-wrapper {
+.body-banners .banner-wrapper {
 	aspect-ratio: var(--me-banner-ratio);
 	background-color: var(--me-color-surface);
 	border-radius: var(--me-banner-radius);

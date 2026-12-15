@@ -67,6 +67,22 @@
 	inset: var(--me-card-flag-inset) calc(var(--me-fav-size) + 2 * var(--me-card-flag-inset)) auto var(--me-card-flag-inset);
 }
 
+// Štítek slevy přestavený komponentou discount-flag ("až –13 %", data-me-discount): malý štítek mezi ostatními,
+// barva slevy z tokenů; původní cena je přeškrtnutá u ceny karty (.me-price-old). Specificita 0,6,0 přebíjí obecné pravidlo výše.
+.products-block > .product > .p .flags .flag.flag-discount[data-me-discount] {
+	background-color: var(--me-card-flag-discount-bg);
+	color: var(--me-card-flag-discount-fg);
+}
+
+// Původní cena u ceny karty (text "od 149 Kč" z štítku Shoptetu), menší a šedá
+.prices .price-standard.me-price-old {
+	color: var(--me-color-muted);
+	font-family: var(--me-font-body);
+	font-size: 13px;
+	font-weight: 400;
+	text-decoration: line-through;
+}
+
 // Štítek slevy ("od 149 Kč až -13 %"): šablona dělá z něj kruh 75 px, do kterého se text nevejde.
 // Přestavuji na pilulku vlevo dole na ploše obrázku: přeškrtnutá cena a procenta.
 // Slova "od" a "až" (textové uzly) musí zůstat vidět: bez nich by sleva u variant vypadala jako pevná (zavádějící cena).

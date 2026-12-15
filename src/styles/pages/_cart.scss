@@ -345,6 +345,7 @@
 		margin: 0 0 var(--me-cart-gap);
 		overflow: hidden;
 		padding: 0;
+		position: static; // Shoptet ho na mobilu fixuje na top: 0 (pod pruh hlavičky, ve které by zaniklo)
 
 		.step {
 			border-bottom: 3px solid var(--me-color-border);
@@ -624,8 +625,12 @@
 		background-color: var(--me-color-surface-fresh);
 		border-radius: var(--me-cart-radius);
 		color: var(--me-color-text);
-		margin: 16px 0 0;
+		display: block;
+		margin: 16px auto 0;
+		max-width: 100%;
 		padding: 12px 16px;
+		text-align: center;
+		width: fit-content;
 	}
 
 	.cart-summary {
@@ -1000,8 +1005,15 @@
 		}
 	}
 
-	.co-contact-information h2 {
-		padding-left: 56px;
+	// Osobní údaje a fakturační adresa bez ikon (nadpis začíná na hraně obsahu jako popisky polí)
+	.co-box.co-contact-information > h2,
+	.co-box.co-billing-address > h2 {
+		padding-left: 0;
+
+		&::before {
+			content: none;
+			display: none;
+		}
 	}
 
 	.form-legend {
@@ -1481,6 +1493,63 @@
 		.form-group--inline .form-control-wrapper,
 		.phone-combined-input {
 			max-width: none;
+		}
+
+		// Všechna pole stejně široká: Shoptet dává telefonu (.small, 220 px) a PSČ (.short, 160 px) pevné max-width
+		.form-control.small,
+		.form-control.short,
+		.form-group input.form-control.short {
+			max-width: none;
+			width: 100%;
+		}
+
+		.phone-combined-input .form-control {
+			width: 100%;
+		}
+
+		.login-button.btn {
+			display: flex;
+			justify-content: center;
+			width: 100%;
+		}
+
+		// Fakturační adresa: vnější .co-box dostával padding karty (28 px) k 16 px ostatních karet, pole byla užší
+		.co-box.co-billing-address {
+			padding: 16px;
+		}
+
+		// Poznámka a registrace: jedna karta stejně jako ostatní boxy (dřív volné řádky u levého okraje, odsazení 4 px)
+		.co-box-additional {
+			background-color: var(--me-color-white);
+			border: 1px solid var(--me-color-border);
+			border-radius: var(--me-cart-radius);
+			margin: 0 0 var(--me-cart-gap);
+			padding: 16px 16px 4px;
+
+			> .form-group,
+			> fieldset.stay-in-touch {
+				padding-inline: 0;
+			}
+		}
+
+		// Odeslání objednávky: tlačítko v šířce obsahu karet (dřív zúžené o 10 px padding), text i popisek na střed
+		.next-step--step-2 {
+			padding-inline: 0;
+
+			.btn-conversion {
+				justify-content: center;
+				text-align: center;
+			}
+
+			.order-button-text,
+			.order-button-suffix {
+				text-align: center;
+			}
+		}
+
+		.consents {
+			margin-block: 16px 20px;
+			padding-inline: 0;
 		}
 
 		.price-wrapper .price {

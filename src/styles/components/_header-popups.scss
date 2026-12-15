@@ -559,13 +559,38 @@ $remove-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
 		}
 	}
 
+	// Panel má výšku podle obsahu: Shoptet ho fixuje na celou obrazovku (top i bottom 0), vnitřek a seznam roztahuje
+	// na 100 % a 100 % - 122 px, takže pod třemi položkami zůstávalo prázdno a obsah se přesto scrolloval. Teď roste
+	// s obsahem a scrolluje se (s přilepeným součtem) až když se nevejde.
 	.user-action .popup-widget.cart-widget {
+		border-bottom: 1px solid var(--me-color-border);
+		bottom: auto;
+		box-shadow: 0 12px 24px -8px var(--me-color-shadow-primary); // panel nekončí u spodku obrazovky
+		height: auto;
+		max-height: 100%;
+
+		.cart-widget-inner {
+			height: auto;
+		}
+
+		.cart-widget-products {
+			height: auto;
+			max-height: none;
+			overflow: visible;
+		}
+
 		.cart-widget-products-inner {
 			padding-inline: var(--me-container-gutter);
 		}
 
+		// Doprava zdarma: text na střed, mezera nad a pod
 		.cart-free-shipping {
-			padding-inline: var(--me-container-gutter);
+			padding: 12px var(--me-container-gutter);
+			text-align: center;
+
+			> div {
+				text-align: center;
+			}
 		}
 
 		// Součet a tlačítko přilepené dole, seznam se posouvá pod nimi

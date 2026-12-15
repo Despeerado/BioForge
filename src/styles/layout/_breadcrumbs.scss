@@ -117,6 +117,7 @@ $breadcrumb-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 		display: flex; // Classic drobečky na mobilu skrývá úplně
 		flex-wrap: nowrap;
 		overflow: hidden;
+		padding-top: 4px; // pod hledáním je už 12 px (margin hlavičky), dohromady cca 16 px
 
 		> span:not(#navigation-first, :nth-last-child(-n + 2)) {
 			display: none;

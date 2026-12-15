@@ -1,6 +1,8 @@
 import './styles/main.scss';
 import { initCartConfirm } from './components/cart-confirm';
 import { initCartWidget } from './components/cart-widget';
+import { initCookieReserve } from './components/cookie-reserve';
+import { watchDiscountFlags } from './components/discount-flag';
 import { initFavoriteButtons } from './components/favorite-button';
 import { initHeaderActions } from './components/header-actions';
 import { initMainMenu } from './components/main-menu';
@@ -30,5 +32,7 @@ initModalA11y();
 initToast();
 initCartConfirm();
 initCartWidget();
+initCookieReserve();
 watchSampleLabels();
+watchDiscountFlags();
 void markReady(document.documentElement, initRouter());

@@ -175,14 +175,15 @@ html:has([data-testid='cookiesPopup']) {
 }
 
 // Mobil: lišta je nižší (viz výše), rezerva odpovídá její výšce (cca 121 px) a spodnímu odsazení. Konec stránky dostane
-// stejnou rezervu, aby lišta nezakrývala patičku (dokud lišta existuje, :has platí).
+// stejnou rezervu, aby lišta nezakrývala patičku (dokud lišta existuje, :has platí). Komponenta cookie-reserve zapisuje
+// skutečnou výšku viditelné lišty do --me-cookie-height (0 u skryté lišty), pevná rezerva platí jen bez JS.
 @media (width <= 767px) {
 	:root {
 		--me-cookie-reserve: 136px;
 	}
 
 	body:has([data-testid='cookiesPopup']) {
-		padding-bottom: var(--me-cookie-reserve);
+		padding-bottom: var(--me-cookie-height, var(--me-cookie-reserve));
 	}
 }
 
