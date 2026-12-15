@@ -1,0 +1,626 @@
+// Detail produktu (body.type-detail). Hlavička, obrázek, informační panel, záložky s popisem.
+// Třídy a skrývání variant (.choose-variant, .no-display) řídí Shoptet JS, display na nich se nemění.
+
+@use '../base/mixins' as *;
+
+// Hlavička: nadpis, štítky, kód
+.type-detail .p-detail-inner-header {
+	margin-bottom: var(--me-detail-gap-8);
+
+	h1 {
+		color: var(--me-color-primary);
+		font-family: var(--me-font-heading);
+		font-size: 24px;
+		font-weight: 700;
+		line-height: 1.2;
+		margin: 0 0 var(--me-detail-gap-4);
+		text-transform: none;
+	}
+
+	// Kód na vlastním řádku s popiskem; Classic ho staví inline za nadpis a popisek skrývá
+	.p-code {
+		color: var(--me-color-muted);
+		display: block;
+		font-size: 13px;
+		margin-bottom: var(--me-detail-gap-8);
+	}
+
+	.p-code-label {
+		display: inline;
+		margin-right: var(--me-detail-gap-4);
+	}
+
+	// Dokud není vybraná varianta, kód nemá hodnotu: popisek „Kód:“ bez obsahu se skryje
+	.p-code:has(> .default-variant:not(.no-display)) {
+		display: none;
+	}
+}
+
+.type-detail .p-detail .p-detail-info {
+	margin-bottom: var(--me-detail-gap-16);
+	padding: 0;
+
+	.flags {
+		margin: 0;
+		padding: 0;
+	}
+}
+
+// Sloupce řádku bez bočního paddingu Bootstrapu, odsazení dává kontejner, panel si nese vlastní
+.type-detail .p-detail .product-top {
+	margin-inline: 0;
+
+	> [class*='col-'] {
+		padding-inline: 0;
+	}
+}
+
+// Obrázek: plocha surface, placeholder se nemá tvářit jako díra
+.type-detail .p-detail .p-image {
+	align-items: center;
+	aspect-ratio: 4 / 3;
+	background-color: var(--me-color-surface);
+	border: 1px solid var(--me-color-border);
+	border-radius: var(--me-detail-radius);
+	display: flex;
+	justify-content: center;
+	margin: 0 0 var(--me-detail-gap-24);
+	overflow: hidden;
+	padding: 0;
+	width: 100%;
+
+	.p-main-image {
+		align-items: center;
+		display: flex;
+		height: 100%;
+		justify-content: center;
+		width: 100%;
+	}
+
+	&:has(.p-main-image img[src*='missing_images']) {
+		background-color: var(--me-card-surface); // stejná plocha jako prázdná karta výpisu
+	}
+
+	// Bez fotografie: Shoptet dává placeholder s ikonou fotoaparátu (src míří na missing_images), skryje se a plochu vyplní logo.
+	.p-main-image:has(img[src*='missing_images']) {
+		position: relative;
+
+		img {
+			opacity: 0;
+		}
+
+		&::before {
+			@include empty-image-icon;
+		}
+	}
+
+	img {
+		height: auto;
+		margin: 0 auto;
+		max-height: 100%;
+		max-width: 100%;
+		mix-blend-mode: multiply; // bílé pozadí fotky splyne s plochou
+		object-fit: contain;
+		width: auto;
+	}
+}
+
+// Informační panel
+.type-detail .p-detail .p-info-wrapper {
+	font-size: 16px;
+	padding-inline: 0;
+
+	// Cena
+	.p-final-price-wrapper {
+		margin: 0 0 var(--me-detail-gap-8);
+	}
+
+	.price-final,
+	.price-final-holder {
+		color: var(--me-color-primary);
+		font-family: var(--me-font-heading);
+		font-size: 32px;
+		font-weight: 700;
+		line-height: 1.15;
+	}
+
+	.pr-list-unit {
+		color: var(--me-color-muted);
+		font-family: var(--me-font-body);
+		font-size: 16px;
+		font-weight: 400;
+	}
+
+	// Dostupnost: zelená tečka před popiskem
+	.availability-value {
+		margin-bottom: var(--me-detail-gap-16);
+	}
+
+	.availability-label {
+		align-items: center;
+		color: var(--me-color-muted);
+		display: inline-flex;
+		font-size: 15px;
+		font-weight: 600;
+		gap: var(--me-detail-gap-8);
+	}
+
+	// Shoptet dává zelenou #3c840f inline (na surface 4,2:1), proto !important
+	.availability-label[style*='3c840f' i] {
+		color: var(--me-color-fresh-strong) !important;
+
+		&::before {
+			background-color: currentcolor;
+			border-radius: 50%;
+			content: '';
+			flex: none;
+			height: 8px;
+			width: 8px;
+		}
+	}
+
+	// Tabulka s variantou a doručením: blokové zobrazení, label nad polem
+	.detail-parameters {
+		display: block;
+		margin: 0 0 var(--me-detail-gap-8);
+		width: 100%;
+
+		tbody,
+		tr,
+		th,
+		td {
+			border: 0;
+			display: block;
+			padding: 0;
+			width: 100%;
+		}
+
+		th {
+			color: var(--me-color-text);
+			font-size: 14px;
+			font-weight: 600;
+			margin-bottom: var(--me-detail-gap-4);
+		}
+
+		label {
+			font-weight: 600;
+			margin: 0;
+		}
+
+		.variant-list {
+			margin-bottom: var(--me-detail-gap-8);
+		}
+	}
+
+	#simple-variants {
+		max-width: var(--me-detail-control-max);
+		width: 100%;
+	}
+
+	#simple-variants-select {
+		background-color: var(--me-color-white);
+		border: 1px solid var(--me-color-border);
+		border-radius: var(--me-detail-radius);
+		color: var(--me-color-text);
+		height: var(--me-detail-select);
+		max-width: var(--me-detail-control-max);
+		padding-inline: var(--me-detail-gap-16);
+		width: 100%;
+
+		&:focus,
+		&:focus-visible {
+			border-color: var(--me-color-fresh-strong);
+			box-shadow: 0 0 0 1px var(--me-color-fresh-strong); // s rámečkem 2 px plná linka (5,1:1)
+			outline: 2px solid transparent;
+		}
+	}
+
+	// Doručení
+	.delivery-time-label,
+	.delivery-time {
+		color: var(--me-color-muted);
+		display: inline;
+		font-size: 14px;
+	}
+
+	// Odkazy v textu: cíl min. 24 px na výšku (WCAG 2.5.8), záporný margin drží původní rozložení
+	.shipping-options {
+		color: var(--me-color-fresh-strong);
+		display: inline-block;
+		font-size: 14px;
+		font-weight: 600;
+		margin-block: -4px;
+		margin-left: var(--me-detail-gap-8);
+		padding-block: 4px;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+
+		&:hover,
+		&:focus-visible {
+			color: var(--me-color-primary);
+		}
+	}
+
+	a.chevron-down-after {
+		display: inline-block;
+		margin-block: -2px;
+		padding-block: 2px;
+	}
+
+	// Množství, Do košíku a srdce (src/components/favorite-button.ts) v jednom řádku, ovládací prvky se neroztahují přes celý sloupec
+	.add-to-cart {
+		align-items: stretch;
+		display: flex;
+		gap: var(--me-detail-gap-8);
+		margin: 0 0 var(--me-detail-gap-16);
+		max-width: var(--me-detail-control-max);
+		padding: 0;
+	}
+
+	.quantity {
+		@include quantity-box(var(--me-color-border), var(--me-detail-radius), flex, var(--me-detail-control));
+
+		flex: none;
+		padding: 0; // Classic dává vpravo 30 px pro vlastní rozložení
+
+		// Prázdné kotvy bublin (max a min množství) nesmí zabírat místo ve flexu, bublina se ukotví k okraji pole
+		.increase-tooltip,
+		.decrease-tooltip {
+			height: 100%;
+			pointer-events: none;
+			position: absolute;
+			top: 0;
+			width: 20px;
+		}
+
+		.increase-tooltip {
+			right: 0;
+		}
+
+		.decrease-tooltip {
+			left: 0;
+		}
+
+		label {
+			display: block;
+			margin: 0;
+			order: 2;
+		}
+
+		.amount {
+			@include quantity-amount(var(--me-detail-amount));
+		}
+
+		.increase,
+		.decrease {
+			@include quantity-step;
+
+			flex: none;
+			min-width: var(--me-detail-step);
+			width: var(--me-detail-step);
+		}
+
+		.increase__sign,
+		.decrease__sign {
+			@include quantity-sign;
+		}
+
+		.decrease {
+			order: 1;
+		}
+
+		.increase {
+			order: 3;
+		}
+	}
+
+	.add-to-cart-button {
+		background-color: var(--me-color-fresh-strong);
+		border: 0;
+		border-radius: var(--me-detail-radius);
+		color: var(--me-color-white);
+		flex: 1;
+		font-size: 16px;
+		font-weight: 700;
+		height: var(--me-detail-control);
+		margin: 0;
+		min-width: 0;
+		padding-block: 0;
+		padding-inline: var(--me-detail-gap-16);
+		transition: background-color 0.2s;
+		width: auto;
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--me-color-primary);
+			color: var(--me-color-white);
+		}
+
+		&:focus-visible {
+			outline: var(--me-focus-outline);
+			outline-offset: var(--me-focus-offset);
+		}
+	}
+
+	// Krátký popis
+	.p-short-description {
+		color: var(--me-color-text);
+		font-size: 16px;
+		line-height: 1.6;
+
+		p {
+			margin: 0 0 var(--me-detail-gap-8);
+		}
+	}
+
+	p[data-testid='productCardDescr'] {
+		margin: 0 0 var(--me-detail-gap-16);
+
+		a {
+			color: var(--me-color-fresh-strong);
+			font-weight: 600;
+
+			&:hover,
+			&:focus-visible {
+				color: var(--me-color-primary);
+			}
+		}
+	}
+
+	// Řádek akcí: Tisk je skrytý (CSS, bez JS), zůstává Zeptat se jako sekundární textové tlačítko s ikonou
+	.social-buttons-wrapper {
+		border-top: 1px solid var(--me-color-border);
+		margin: 0;
+		padding-top: var(--me-detail-gap-8);
+	}
+
+	.link-icons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--me-detail-gap-4) var(--me-detail-gap-24);
+		margin: 0;
+	}
+
+	.link-icon.print {
+		display: none;
+	}
+
+	.link-icon {
+		align-items: center;
+		color: var(--me-color-fresh-strong);
+		display: inline-flex;
+		flex-direction: row;
+		font-size: 15px;
+		font-weight: 600;
+		gap: var(--me-detail-gap-8);
+		margin: 0;
+		min-height: var(--me-detail-link-height);
+		padding: 0;
+		text-decoration: none;
+		text-transform: none;
+		transition: color 0.2s;
+
+		span {
+			text-decoration: underline;
+			text-underline-offset: 3px;
+		}
+
+		&:hover,
+		&:focus-visible {
+			color: var(--me-color-primary);
+		}
+	}
+}
+
+// Desktop: informační sloupec jako panel
+@media (width >= 992px) {
+	.type-detail .p-detail-inner-header h1 {
+		font-size: 32px;
+	}
+
+	// Řádek přechází na flex, sloupce bez bočního paddingu Bootstrapu (panel si nese vlastní)
+	.type-detail .p-detail .product-top {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+
+		&::before,
+		&::after {
+			content: none;
+		}
+	}
+
+	.type-detail .p-detail .p-image-wrapper,
+	.type-detail .p-detail .product-top .p-info-wrapper {
+		float: none;
+		padding-inline: 0;
+		width: calc(50% - var(--me-detail-gap-16));
+	}
+
+	.type-detail .p-detail .product-top .p-info-wrapper {
+		align-self: flex-start;
+		background-color: var(--me-color-white);
+		border: 1px solid var(--me-color-border);
+		border-radius: var(--me-detail-radius);
+		padding: var(--me-detail-panel-pad);
+	}
+}
+
+// Mobil
+@media (width <= 400px) {
+	.type-detail .p-detail .p-info-wrapper {
+		.quantity {
+			--me-detail-amount: 32px;
+			--me-detail-step: 36px;
+		}
+
+		.add-to-cart-button {
+			font-size: 15px;
+			padding-inline: var(--me-detail-gap-8);
+			white-space: normal; // text tlačítka se nesmí vylévat ven
+		}
+	}
+}
+
+@media (width <= 767px) {
+	.type-detail .p-detail .p-info-wrapper .price-final,
+	.type-detail .p-detail .p-info-wrapper .price-final-holder {
+		font-size: 28px;
+	}
+}
+
+// Záložky: podtržený styl
+.type-detail .p-detail-tabs-wrapper {
+	margin-top: var(--me-detail-gap-24);
+
+	.shp-tabs-holder,
+	.shp-tabs {
+		background: transparent;
+	}
+
+	.shp-tabs {
+		border-bottom: 1px solid var(--me-color-border);
+		margin: 0;
+		padding: 0;
+	}
+
+	.shp-tab {
+		background: transparent;
+		border: 0;
+		margin: 0;
+	}
+
+	.shp-tab-link {
+		background: transparent;
+		border: 0;
+		border-bottom: 3px solid transparent;
+		color: var(--me-color-muted);
+		font-family: var(--me-font-heading);
+		font-size: 16px;
+		font-weight: 700;
+		margin-bottom: -1px;
+		padding: var(--me-detail-gap-8) var(--me-detail-gap-16);
+		transition: color 0.2s;
+
+		&:hover,
+		&:focus-visible {
+			color: var(--me-color-primary);
+		}
+	}
+
+	.shp-tab.active .shp-tab-link {
+		background: transparent;
+		border-bottom-color: var(--me-color-fresh);
+		color: var(--me-color-primary);
+	}
+
+	.description-inner {
+		display: grid;
+		gap: var(--me-detail-gap-24);
+		grid-template-columns: minmax(0, 1fr);
+		padding: var(--me-detail-gap-24) 0;
+		width: 100%;
+	}
+
+	.basic-description,
+	.extended-description {
+		float: none;
+		margin: 0;
+		max-width: var(--me-detail-text-width);
+		padding: 0;
+		width: auto;
+	}
+
+	.basic-description {
+		font-size: 16px;
+		line-height: 1.65;
+
+		p {
+			line-height: 1.65;
+			margin-bottom: var(--me-detail-gap-16);
+		}
+
+		a {
+			color: var(--me-color-fresh-strong);
+		}
+
+		// Odkazy „Hodí se k:“ a „Přečtěte si:“ (odstavec začínající <strong> s odkazem) jako plocha bez bočního pruhu (odlišuje ji tučný úvod a podklad)
+		p:has(> strong:first-child + a) {
+			background-color: var(--me-color-surface);
+			border-radius: var(--me-detail-radius);
+			margin-bottom: var(--me-detail-gap-8);
+			padding: var(--me-detail-gap-8) var(--me-detail-gap-16);
+		}
+	}
+
+	h2,
+	h3 {
+		color: var(--me-color-primary);
+		font-family: var(--me-font-heading);
+		font-size: 20px;
+		font-weight: 700;
+		margin: 0 0 var(--me-detail-gap-16);
+		text-transform: none;
+	}
+
+	// Doplňkové parametry: karta
+	.extended-description {
+		background-color: var(--me-color-surface);
+		border: 1px solid var(--me-color-border);
+		border-radius: var(--me-detail-radius);
+		font-size: 16px; // stejný základ jako popis, ať se max-width v ch kryje
+		padding: var(--me-detail-gap-16) var(--me-detail-gap-24);
+
+		.detail-parameters {
+			margin: 0;
+			width: 100%;
+
+			tr {
+				border-bottom: 1px solid var(--me-color-border);
+
+				&:last-child {
+					border-bottom: 0;
+				}
+			}
+
+			th,
+			td {
+				background: transparent;
+				border: 0;
+				padding: var(--me-detail-gap-8) var(--me-detail-gap-8) var(--me-detail-gap-8) 0;
+				vertical-align: top;
+			}
+
+			th {
+				color: var(--me-color-muted);
+				font-weight: 400;
+				width: 40%;
+			}
+
+			td {
+				color: var(--me-color-text);
+				font-weight: 600;
+			}
+
+			a {
+				color: var(--me-color-fresh-strong);
+			}
+		}
+	}
+}
+
+// Tablet: obrázek přes celou šířku by v poměru 4/3 odsunul cenu a košík pod první obrazovku
+@media (width >= 576px) and (width < 992px) {
+	.type-detail .p-detail .p-image {
+		aspect-ratio: 16 / 9;
+	}
+}
+
+// Desktop: popis vlevo, doplňkové parametry vpravo (zarovnané s informačním panelem nad nimi)
+@media (width >= 992px) {
+	.type-detail .p-detail-tabs-wrapper .description-inner {
+		align-items: start;
+		grid-template-columns: minmax(0, var(--me-detail-text-width)) minmax(300px, 420px);
+		justify-content: space-between;
+	}
+}

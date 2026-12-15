@@ -1,0 +1,90 @@
+// Hodí se k tomuto produktu (src/components/similar-products.ts): karty výpisu pod záložkami detailu.
+// Mřížka jako výpis kategorie (tokeny karty), kostra drží výšku sekce (bez CLS).
+
+.me-similar {
+	margin-top: 40px;
+}
+
+.me-similar__title {
+	color: var(--me-color-primary);
+	font-family: var(--me-font-heading);
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.2;
+	margin: 0 0 var(--me-detail-gap-16);
+	text-transform: none;
+}
+
+.me-similar[data-me-similar-state='loading'] .me-similar__list {
+	min-height: var(--me-similar-height);
+}
+
+.me-similar .products-block {
+	display: grid;
+	gap: 0 var(--me-card-gap-x);
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	margin-inline: 0;
+
+	> .product {
+		float: none;
+		margin: 0;
+		padding: 0 0 var(--me-card-gap-y);
+		width: auto;
+	}
+}
+
+.me-similar__skeleton {
+	column-gap: var(--me-card-gap-x);
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.me-similar__skeleton-card {
+	align-self: start;
+	animation: me-similar-pulse 1.4s ease-in-out infinite;
+	padding-bottom: var(--me-card-gap-y);
+
+	// Plocha obrázku
+	&::before {
+		aspect-ratio: var(--me-card-image-ratio);
+		background-color: var(--me-card-surface);
+		border-radius: var(--me-card-radius);
+		content: '';
+		display: block;
+	}
+
+	// Řádky názvu a ceny
+	&::after {
+		background:
+			linear-gradient(var(--me-card-surface-hover), var(--me-card-surface-hover)) 0 0 / 88% 14px no-repeat,
+			linear-gradient(var(--me-card-surface-hover), var(--me-card-surface-hover)) 0 22px / 60% 14px no-repeat,
+			linear-gradient(var(--me-card-surface-hover), var(--me-card-surface-hover)) 0 70px / 38% 22px no-repeat;
+		content: '';
+		display: block;
+		height: 135px;
+		margin-top: 14px;
+	}
+}
+
+@media (width >= 768px) {
+	.me-similar .products-block,
+	.me-similar__skeleton {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.me-similar__title {
+		font-size: 28px;
+	}
+}
+
+@keyframes me-similar-pulse {
+	50% {
+		opacity: 0.55;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.me-similar__skeleton-card {
+		animation: none;
+	}
+}

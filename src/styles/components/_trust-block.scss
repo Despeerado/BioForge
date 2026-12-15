@@ -1,0 +1,45 @@
+// Dva řádky faktů pod tlačítkem Přidat do košíku (src/components/trust-block.ts): bez panelu, nadpisu a gradientu
+// (rozhodnutí 2026-12-14). Šířka jako ostatní ovládací prvky panelu. Ikona fresh-strong 4,3:1 (grafika), text 15:1.
+
+.me-trust {
+	box-sizing: border-box;
+	color: var(--me-color-text);
+	margin: 0 0 var(--me-detail-gap-16);
+	max-width: var(--me-detail-control-max);
+	min-height: var(--me-trust-height);
+	padding: 0;
+}
+
+.me-trust__list {
+	display: grid;
+	gap: var(--me-detail-gap-8);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.me-trust__item {
+	align-items: flex-start;
+	display: flex;
+	font-size: 15px;
+	gap: 12px;
+	line-height: 1.4;
+	margin: 0;
+	padding: 0;
+}
+
+.me-trust__icon {
+	color: var(--me-color-fresh-strong);
+	flex: none;
+	height: var(--me-trust-icon);
+	margin-top: 1px;
+	width: var(--me-trust-icon);
+}
+
+// Před vložením JS řádek za Do košíku rezervuje místo bloku (následující krátký popis se posune dolů o výšku bloku
+// a jeho okraj; po vložení bloku okraj zaniká). Bez JS nic nerezervuje.
+@media (scripting: enabled) {
+	.type-detail .p-detail .add-to-cart + :not(.me-trust) {
+		margin-top: calc(var(--me-trust-height) + 2 * var(--me-detail-gap-16));
+	}
+}
