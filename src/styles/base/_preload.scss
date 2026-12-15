@@ -1,0 +1,10 @@
+// Při načítání bez přechodů: náš styl i úpravy DOM z komponent nastupují až po stylech Shoptetu
+// a jeho transition (i na padding, výšku, font-size) by změnu viditelně animovaly. Rozhoduje
+// transition nového stylu, proto stačí, aby ji tento soubor při nástupu vypnul. Atribut
+// data-me-ready nastaví src/core/ready.ts po inicializaci. !important je nutné: pravidla Shoptetu
+// s ID (#navigation, #header) by univerzální selektor jinak přebila.
+html:not([data-me-ready]) *,
+html:not([data-me-ready]) *::before,
+html:not([data-me-ready]) *::after {
+	transition: none !important;
+}

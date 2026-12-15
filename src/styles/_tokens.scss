@@ -5,12 +5,12 @@
 	--me-color-white: #fff;
 	--me-color-surface: #f4f2ed;
 	--me-color-surface-fresh: #ebf5f0;
-	--me-color-text: #1a1d1a;
+	--me-color-text: #162420; // tmavá z loga
 	--me-color-muted: #5b7065;
 	--me-color-primary: #1e4638;
-	--me-color-fresh: #28b477;
-	--me-color-fresh-hover: #219a65;
-	--me-color-accent: #d96b27;
+	--me-color-fresh: #1b8a5a; // zelená z loga, s bílou 4,35:1 (jen velký text, ohraničení, ikony)
+	--me-color-fresh-hover: #167a4f;
+	--me-color-accent: #f26419; // oranžová z loga, jen dekorace (s bílou 3,2:1)
 	--me-color-accent-hover: #b95a1e;
 
 	// Tmavší varianty pro bílý text na štítcích (kontrast nad 4,5:1)
@@ -22,8 +22,25 @@
 	// Hlavička: ovládací prvky (min. cílová plocha 44 px), ikony 24 px, zaoblení a prstenec fokusu
 	--me-header-control: 44px;
 	--me-header-icon: 24px;
+	--me-header-fav-width: 72px;
+	--me-header-account-width: 48px;
+	--me-header-actions-reserve: calc(var(--me-header-fav-width) + var(--me-header-account-width) + 4px);
+
+	// Škála zaoblení (px, ostatní komponentové tokeny --me-*-radius zůstávají vedle)
 	--me-radius-pill: 999px;
-	--me-color-focus-ring: rgb(40 180 119 / 30%); // fresh na bílé; obrys prvku si drží kontrast sám (primary)
+	--me-radius-2xl: 18px; // spodní rohy mega panelu
+	--me-radius-xl: 16px;
+	--me-radius-lg: 14px;
+	--me-radius-md: 12px;
+	--me-radius-sm: 8px;
+	--me-radius-xs: 6px;
+	--me-radius-hairline: 4px; // drobné prvky: zvýraznění shody, odkazy, chipy
+	--me-radius-line: 2px; // tenké linky a podtržení
+	--me-color-on-dark-hover: rgb(255 255 255 / 12%); // světlý závoj pod hover a fokus prvků na tmavém pozadí (hlavička)
+	--me-color-highlight: rgb(27 138 90 / 30%); // zvýraznění hledaného textu (jen výplň, nikdy indikátor fokusu)
+	// Fokus: plný obrys (3 px primary na bílé 10,6:1, na tmavém podkladu se přepíše na bílou)
+	--me-focus-outline: 3px solid var(--me-color-primary);
+	--me-focus-offset: 2px;
 	--me-shadow-popup: 0 8px 24px rgb(30 70 56 / 14%);
 
 	// Karusel bannerů: šipky (primary na bílé 10,6:1) a tečky (muted na bílé 5,3:1 a na surface 4,8:1, aktivní primary 9,4:1)
@@ -40,9 +57,15 @@
 	--me-color-footer-bg: #1e4638;
 	--me-color-footer-text: #d8e4df;
 	--me-color-footer-muted: #b8ccc3;
+	--me-color-footer-brand: #3dc488; // zelená loga na tmavém pozadí (na footer-bg 4,75:1)
 	--me-color-footer-border: rgb(255 255 255 / 12%);
 	--me-color-footer-chip-bg: rgb(255 255 255 / 8%); // chipy dopravy a plateb
 	--me-color-footer-focus: #fff; // obrys fokusu na tmavém pozadí (kontrast 10,6:1)
+
+	// Zákaznická podpora: fotka a tečka zavřeno (šedá na bílé 3,4:1, nezávislé na textu)
+	--me-support-photo: 48px;
+	--me-support-header-width: 168px;
+	--me-color-support-closed: #7d8d85;
 
 	// Mezery
 	--me-space-1: 0.25rem;
@@ -61,6 +84,20 @@
 	--me-font-body: var(--template-font, 'Source Sans 3'), sans-serif;
 	--me-font-heading: var(--template-headings-font, 'Exo 2'), sans-serif;
 	--me-font-size-base: 1rem;
+
+	// Obsahové bloky: šířka akordeonu FAQ (sloupec článku na stránce Časté dotazy)
+	--me-faq-max: 800px;
+}
+
+// Rozbalovací okna v hlavičce: košík a přihlášení (src/styles/components/_header-popups.scss)
+:root {
+	--me-popup-width: 430px; // šířka okna na desktopu (pravá hrana zůstává jako u nativního okna)
+	--me-popup-radius: var(--me-radius-xl);
+	--me-popup-pad: 20px;
+	--me-popup-thumb: 64px; // miniatura produktu v košíku
+	--me-popup-step: 36px; // výška a šířka kroku množství (nad minimem 24 px z WCAG 2.5.8)
+	--me-popup-remove: 40px; // cílová plocha tlačítka Odebrat
+	--me-popup-list-max: 360px; // nejvyšší seznam položek na desktopu, dál se posouvá
 }
 
 // Breakpointy Bootstrapu: md 768, xl 1200
@@ -84,4 +121,245 @@
 	--me-nav-underline: 3px;
 	--me-shadow-drawer: -8px 0 24px rgb(30 70 56 / 18%);
 	--me-nav-transition: 0.2s ease-out;
+}
+
+// Detail produktu (src/styles/pages/_detail.scss)
+:root {
+	--me-detail-control: 52px; // výška množství a tlačítka Do košíku
+	--me-detail-select: 48px; // výška výběru varianty
+	--me-detail-amount: 44px; // šířka pole množství
+	--me-detail-step: 44px; // šířka tlačítek plus a mínus (cílová plocha 44 px)
+	--me-detail-radius: 10px;
+	--me-detail-panel-pad: 24px;
+	--me-detail-control-max: 440px; // nejširší ovládací prvky panelu (varianta, množství + košík + srdce)
+	--me-detail-link-height: 44px; // odkazy Možnosti doručení a Zeptat se (cílová plocha)
+
+	// Html má v Shoptetu 10 px, rem tokeny --me-space-* jsou tu proto malé, detail používá px
+	--me-detail-gap-4: 4px;
+	--me-detail-gap-8: 8px;
+	--me-detail-gap-16: 16px;
+	--me-detail-gap-24: 24px;
+	--me-detail-text-width: 70ch;
+}
+
+// Modaly Shoptetu přes colorbox (src/styles/components/_modal.scss): Zeptat se, Možnosti doručení
+:root {
+	--me-modal-overlay: var(--me-color-text); // tmavá z loga, průhlednost (65 %) nastavuje colorbox inline
+	--me-modal-radius: 16px;
+	--me-modal-pad: 32px;
+	--me-modal-pad-mobile: 20px;
+	--me-modal-logo-width: 72px; // sloupec s logem dopravce
+	--me-modal-logo-width-mobile: 56px;
+	--me-modal-logo-height: 28px;
+	--me-modal-edge: 12px; // minimální odsazení modalu od okraje okna na mobilu
+	--me-modal-close: 44px; // zavírací křížek (cílová plocha)
+	--me-modal-shadow: 0 16px 48px rgb(22 36 32 / 28%);
+	--me-modal-row-pad: 14px; // svislé odsazení řádku dopravy
+}
+
+// Karta, výhody, cookies (agent)
+:root {
+	--me-cookie-width: 420px; // šířka plovoucí cookie karty na desktopu
+	--me-cookie-control: 44px; // výška tlačítek cookie lišty (cílová plocha)
+	--me-cookie-reserve: 160px; // rezerva scroll-padding-bottom, dokud je cookie lišta otevřená (jedna řada textu a tlačítek)
+}
+
+// Produktová karta: měkká dlaždice (src/styles/components/_product-card.scss, rozhodnutí 2026-12-11)
+:root {
+	--me-card-surface: #eff4f1; // plocha obrázku, zelenošedá odvozená z primary (s tmavým textem 15:1)
+	--me-card-surface-hover: #e3ebe6; // plocha po najetí
+	--me-card-radius: 16px;
+	--me-card-image-ratio: 1; // plocha obrázku je čtverec (packshoty na bílém nebo průhledném pozadí)
+	--me-card-image-pad: 10%; // vnitřní odsazení obrázku (object-fit: contain)
+	--me-card-gap-x: 20px; // vodorovná mezera mezi kartami (vertikální je větší)
+	--me-card-gap-y: 36px;
+	--me-card-shadow-hover: 0 10px 24px rgb(30 70 56 / 14%);
+	--me-card-lift: -3px;
+	--me-card-zoom: 1.04;
+	--me-card-transition: 0.25s ease-out;
+	--me-card-name-size: 16px;
+	--me-card-name-line: 1.3; // název má vždy výšku 2 řádků
+	--me-card-control: 44px; // kruhové tlačítko Do košíku / Detail (cílová plocha)
+	--me-card-control-bg: var(--me-color-fresh-strong); // bílá ikona 5,1:1
+	--me-card-control-bg-hover: var(--me-color-primary);
+	--me-card-soft-bg: var(--me-color-surface-fresh); // tlačítko Detail: světlé, ikona primary 9,9:1
+	--me-card-soft-bg-hover: var(--me-color-primary);
+	--me-card-empty-fg: rgb(30 70 56 / 28%); // logo v prázdném stavu (bez obrázku)
+	--me-card-sample-pad: 16px; // odsazení textu štítku vzorku (karta bez fotografie)
+	--me-card-flag-gap: 6px;
+	--me-card-flag-inset: 12px; // odsazení štítků a srdíčka od okraje plochy
+	--me-card-flag-vegan-bg: #d9eee2; // světle zelená pilulka, text primary 8,6:1
+	--me-card-flag-discount-bg: var(--me-color-accent); // sleva: výrazná oranžová s tmavým textem (4,7:1)
+	--me-card-flag-discount-fg: var(--me-color-text);
+	--me-card-price-size: 20px;
+	--me-card-meta-size: 13px;
+}
+
+@media (width >= 768px) {
+	:root {
+		--me-fav-list-height: 410px; // jedna řada karet na desktopu
+	}
+}
+
+@media (width <= 767px) {
+	:root {
+		--me-card-radius: 14px;
+		--me-card-gap-x: 12px;
+		--me-card-gap-y: 28px;
+		--me-card-name-size: 15px;
+		--me-card-price-size: 18px;
+		--me-card-flag-inset: 8px;
+		--me-card-sample-pad: 12px;
+		--me-card-control: 44px;
+	}
+}
+
+// Kategorie (src/styles/pages/_category.scss)
+:root {
+	--me-cat-sidebar: 260px; // šířka levého sloupce s filtry (od 1200 px)
+	--me-cat-control: 44px; // výška pilulek podkategorií a řazení, stránkování (cílová plocha)
+	--me-cat-layout-gap: 24px; // mezera mezi sloupcem filtrů a výpisem
+	--me-cat-radius: 10px;
+	--me-cat-gap: 12px;
+	--me-cat-text-width: 70ch; // čitelná šířka perexu
+}
+
+// Košík a objednávka (src/styles/pages/_cart.scss)
+:root {
+	--me-cart-control: 48px; // výška polí, množství a tlačítek v košíku
+	--me-cart-radius: 10px;
+	--me-cart-card-radius: 14px;
+	--me-cart-card-pad: 28px;
+	--me-cart-gap: 16px;
+	--me-cart-field-border: #7d8d85; // ohraničení polí na bílé 3,4:1 (WCAG 1.4.11)
+	--me-cart-error: #b3261e; // chyba na bílé 6,5:1, na světle červené 5,9:1
+	--me-cart-error-bg: #fdf0ef;
+}
+
+// Blog a články (src/styles/pages/_blog.scss)
+:root {
+	--me-blog-gap: 24px; // mezera mezi kartami ve výpisu
+	--me-blog-radius: 10px;
+	--me-article-width: 720px; // sloupec textu článku a statické stránky (cca 75 znaků při 18 px)
+}
+
+// Stránky, hledání, účet (src/styles/pages/_page.scss)
+:root {
+	--me-color-error: #b3261e; // chyba formuláře (na bílé 6,5:1)
+	--me-color-error-ring: rgb(179 38 30 / 25%);
+	--me-form-control: 48px; // výška polí a tlačítek formulářů
+	--me-form-radius: 10px;
+	--me-form-card-width: 480px; // přihlášení, zapomenuté heslo
+	--me-form-card-width-wide: 600px; // registrace
+}
+
+// Střední bannery a rozšířené texty bannerů (src/styles/components/_middle-banners.scss, sdílí karusel bannerů)
+:root {
+	--me-banner-radius: 10px; // stejné zaoblení jako karty karuselu a produktů
+	--me-banner-ratio: 7 / 3; // obrázky 2400 x 1028
+	--me-banner-gap: 12px;
+	--me-banner-pad: 16px; // odsazení textu od okraje banneru
+	--me-banner-transition: 0.35s ease-out;
+
+	// Přechod pod text: tmavá z loga (#162420), dole 92 %, ve výšce textu aspoň 72 %. Bílý text na nejsvětlejším
+	// možném obrázku (čistě bílém) má pod přechodem 6,2:1 (nad 4,5:1), nad 72 % je kontrast jen vyšší
+	--me-banner-scrim: linear-gradient(to top, rgb(22 36 32 / 92%) 0%, rgb(22 36 32 / 72%) 60%, rgb(22 36 32 / 0%) 100%);
+}
+
+@media (width >= 768px) {
+	:root {
+		--me-banner-gap: 20px;
+		--me-banner-pad: 20px;
+	}
+}
+
+@media (width >= 1024px) {
+	:root {
+		--me-banner-pad: 28px;
+	}
+}
+
+// Layout: patička, hlavička (agent layout)
+:root {
+	// Gradient patičky: jen zelené (rozhodnutí 2026-12-10). Konec #145c3c drží nejhorší kontrast: bílá 8,0:1,
+	// text #d8e4df 6,1:1, tlumený text #b8ccc3 4,75:1 (nad 4,5:1), logo #3dc488 3,6:1 (grafika, nad 3:1)
+	--me-color-footer-gradient-end: #145c3c;
+	--me-footer-gradient: linear-gradient(135deg, var(--me-color-footer-bg) 0%, var(--me-color-footer-gradient-end) 100%);
+
+	// Podpisový gradient značky (stejný jako patička): prodejní prvky (košík, hlavička kategorie, mega menu, prázdné stavy).
+	// Text na něm: bílá 8,0:1 a víc, tlumený --me-color-footer-muted 4,75:1. Mixin brand-gradient v base/_mixins.scss.
+	--me-brand-gradient: var(--me-footer-gradient);
+	--me-brand-gradient-fallback: var(--me-color-footer-bg);
+	--me-brand-gradient-text: var(--me-color-white);
+	--me-brand-gradient-muted: var(--me-color-footer-muted);
+	--me-brand-gradient-accent: var(--me-color-footer-brand); // zvýraznění na gradientu (grafika, 3,6:1)
+	// Jemná varianta pro světlé plochy (blok důvěry, prázdné stavy): tmavý text primary 9,4:1 a víc
+	--me-brand-gradient-soft: linear-gradient(135deg, var(--me-color-surface-fresh) 0%, var(--me-color-surface) 100%);
+}
+
+// Oblíbené (src/styles/components/_favorites.scss)
+:root {
+	--me-fav-size: 40px; // srdíčko na kartě (cílová plocha)
+	--me-fav-inset: var(--me-card-flag-inset); // odsazení od okraje plochy obrázku
+	--me-fav-bg: var(--me-color-white); // kruh pod srdíčkem na ploše obrázku
+	--me-fav-shadow: 0 2px 8px rgb(22 36 32 / 18%);
+	--me-fav-active: var(--me-color-accent); // vyplněné srdce (3,2:1 na bílé, grafický prvek)
+	--me-fav-active-stroke: var(--me-color-accent-strong);
+	--me-fav-detail-icon: 24px; // ikona ve čtvercovém tlačítku na detailu (rozměr tlačítka je --me-detail-control)
+	--me-fav-list-height: 330px; // rezerva výšky seznamu Oblíbené před vložením karet (jedna řada, mobil)
+}
+
+// Odezva akcí: toast a nativní hlášky Shoptetu (src/styles/components/_toast.scss, _messages.scss)
+:root {
+	--me-toast-offset-bottom: 0px; // posun toastu nahoru; toast.ts ho při zobrazení nastaví podle cookie lišty a lišty košíku
+	--me-toast-gap: 16px; // odsazení od okraje okna
+	--me-toast-width: 380px;
+	--me-toast-radius: 12px;
+	--me-toast-bg: var(--me-color-primary); // bílý text 10,4:1
+	--me-toast-fg: var(--me-color-white);
+	--me-toast-action: var(--me-color-footer-brand); // odkaz na tmavém pozadí 4,75:1
+	--me-toast-shadow: 0 8px 24px rgb(22 36 32 / 28%);
+	--me-toast-z: 100000002; // nad cookie lištou (z-index 100000001), jinak by ji na mobilu překryla
+	--me-msg-top: 16px; // odsazení nativní hlášky od horního okraje okna (od 768 px pod řádkem hlavičky s košíkem)
+	--me-msg-info-bg: var(--me-color-surface);
+	--me-msg-warning-bg: #fdf3e7; // tmavý text 15:1
+	--me-msg-warning-border: var(--me-color-accent-strong);
+}
+
+/* Hlavička kategorie (gradientový pruh) */
+:root {
+	--me-cat-hero-pad: 20px;
+	--me-cat-hero-radius: 16px;
+}
+
+// Detail produktu: blok Proč u nás, Hodí se k, plovoucí lišta košíku (src/styles/components/_trust-block.scss, _similar-products.scss, _sticky-cart.scss)
+:root {
+	--me-trust-height: 84px; // rezerva výšky bloku před vložením JS (dva řádky, každý až na dvě řádky textu)
+	--me-trust-icon: 22px;
+	--me-similar-height: 735px; // rezerva výšky sekce Hodí se k (mobil, 2 řady karet)
+	--me-sticky-cart-height: 68px; // výška lišty bez safe-area (odsazení patičky)
+	--me-sticky-cart-z: 60;
+	--me-sticky-cart-shadow: 0 -4px 16px rgb(30 70 56 / 14%);
+}
+
+@media (width >= 768px) {
+	:root {
+		--me-similar-height: 555px; // jedna řada čtyř karet
+	}
+}
+
+// Článek blogu: Související produkty (src/styles/pages/_blog.scss)
+:root {
+	--me-related-height: 1040px; // rezerva výšky bloku před vložením karet (2 řady, mobil)
+}
+
+/* Košík: lišta dopravy zdarma má pevnou výšku (bez CLS při vložení JS) */
+:root {
+	--me-free-shipping-h: 92px;
+}
+
+@media (width >= 768px) {
+	:root {
+		--me-free-shipping-h: 76px;
+	}
 }

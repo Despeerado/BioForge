@@ -3,6 +3,7 @@ import { initHeaderActions } from './components/header-actions';
 import { initMainMenu } from './components/main-menu';
 import { initSiteFooter } from './components/site-footer';
 import { initRouter } from './core/router';
+import { markReady } from './core/ready';
 
 const version = __APP_VERSION__;
 
@@ -14,4 +15,4 @@ console.info(`[my-eshop] v${version}`);
 initHeaderActions();
 initMainMenu();
 initSiteFooter();
-initRouter();
+void markReady(document.documentElement, initRouter());
