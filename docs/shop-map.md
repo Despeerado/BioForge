@@ -50,7 +50,7 @@ Zdroj pravdy o stromu: hlavní menu `#navigation` [curl]. Pořadí v menu (tří
 
 ## 3. Produkty [curl] (10 kusů, limit tarifu Free)
 
-Pořadí v `/sortiment/` (fixní). ID z `data-micro-product-id` a dataLayer `product.id`. Výchozí kategorie z `in-<slug>` na detailu. Výpis nemá fotky: všechny produkty mají placeholder Shoptetu (`missing_images`), `imageCount` 1.
+Pořadí v `/sortiment/` (fixní). ID z `data-micro-product-id` a dataLayer `product.id`. Výchozí kategorie z `in-<slug>` na detailu. Fotky: od 2026-12-14 má každý produkt jeden hlavní obrázek (mockup z `tools/product-images/`, alt s názvem a variantou), varianty vlastní obrázky nemají.
 
 | Slug                | ID  | Název                          | Výchozí kategorie (ID)     | Cena Kč                        | Varianty                                                             | Štítky                                      | Popisné parametry                               |
 | ------------------- | --- | ------------------------------ | -------------------------- | ------------------------------ | -------------------------------------------------------------------- | ------------------------------------------- | ----------------------------------------------- |

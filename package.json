@@ -20,6 +20,9 @@
 		"loader": "node scripts/loader.mjs",
 		"backup": "node scripts/backup.mjs",
 		"backup:import": "node scripts/backup-to-import.mjs",
+		"images:labels": "node tools/product-images/labels.mjs",
+		"images:render": "node tools/product-images/photopea.mjs",
+		"images:upload": "node tools/product-images/upload.mjs",
 		"version": "npm run build && git add dist",
 		"prepare": "simple-git-hooks"
 	},
@@ -39,6 +42,7 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
+		"@napi-rs/canvas": "^1.2.1",
 		"@playwright/test": "^1.65.2",
 		"@types/node": "^26.6.12",
 		"@vitejs/plugin-basic-ssl": "^2.3.0",

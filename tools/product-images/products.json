@@ -1,0 +1,134 @@
+{
+	"tokens": {
+		"surface": "#eff4f1",
+		"pine": "#1e4638"
+	},
+	"products": [
+		{
+			"slug": "whey-80",
+			"pack": "jar",
+			"variant": "Čokoláda, 1 000 g (první příchuť, nejmenší gramáž)",
+			"eyebrow": "Syrovátkový protein",
+			"title": "Whey 80",
+			"line1": "80 % bílkovin v sušině",
+			"line2": "Potravina pro sportovce",
+			"band": [
+				["Příchuť", "Čokoláda"],
+				["Hmotnost", "1 000 g"]
+			],
+			"ring": ["BioForge", "Whey 80", "1 000 g"],
+			"source": "whey-80: 80 % bílkovin v sušině, balení 1 000 g, příchuť čokoláda"
+		},
+		{
+			"slug": "vegan-blend",
+			"pack": "jar",
+			"variant": "Kakao, 750 g (první příchuť, jediná gramáž)",
+			"eyebrow": "Rostlinný protein",
+			"title": "Vegan Protein Blend",
+			"line1": "22 g bílkovin v porci 30 g",
+			"line2": "Potravina pro sportovce",
+			"band": [
+				["Příchuť", "Kakao"],
+				["Hmotnost", "750 g"]
+			],
+			"ring": ["BioForge", "Vegan Blend", "750 g"],
+			"source": "vegan-blend: balení 750 g, bílkoviny 22 g na porci (30 g), příchuť kakao"
+		},
+		{
+			"slug": "kreatin-mono",
+			"pack": "jar",
+			"variant": "Bez příchutě, 300 g (nejmenší gramáž)",
+			"eyebrow": "Jednosložkový prášek",
+			"title": "Kreatin monohydrát",
+			"line1": "3 g kreatinu v jedné odměrce",
+			"line2": "Doplněk stravy",
+			"band": [
+				["Příchuť", "Bez příchutě"],
+				["Hmotnost", "300 g"]
+			],
+			"ring": ["BioForge", "Kreatin", "300 g"],
+			"source": "kreatin-mono: balení 300 g, 3 g denní dávka (jedna odměrka), bez příchutě"
+		},
+		{
+			"slug": "ignite",
+			"pack": "jar",
+			"variant": "Citron a limetka, 300 g (první příchuť)",
+			"eyebrow": "Nápojový prášek",
+			"title": "Pre-Workout Ignite",
+			"line1": "150 mg kofeinu v porci 10 g",
+			"line2": "Doplněk stravy",
+			"band": [
+				["Příchuť", "Citron a limetka"],
+				["Hmotnost", "300 g"]
+			],
+			"ring": ["BioForge", "Ignite", "300 g"],
+			"source": "ignite: balení 300 g, kofein 150 mg na porci (10 g), příchuť citron a limetka"
+		},
+		{
+			"slug": "arasidove-maslo",
+			"pack": "jar",
+			"variant": "Jemné, 500 g (první textura, nejmenší gramáž)",
+			"eyebrow": "Potravina",
+			"title": "Arašídové máslo 100 %",
+			"line1": "Ze 100 % pražených arašídů",
+			"line2": "Bez přidaného cukru a soli",
+			"band": [
+				["Textura", "Jemné"],
+				["Hmotnost", "500 g"]
+			],
+			"ring": ["BioForge", "Máslo 100 %", "500 g"],
+			"source": "arasidove-maslo: 100 % pražených arašídů, bez přidaného cukru a soli, 500 g, jemné"
+		},
+		{
+			"slug": "d3-k2",
+			"pack": "bottle",
+			"variant": "bez variant",
+			"tag": "Doplněk stravy",
+			"title": "Vitamín<br>D3 + K2",
+			"chip": "60 kapslí",
+			"bullets": ["D3 50 µg a K2 (MK-7) 75 µg v 1 kapsli", "1 kapsle denně během jídla"],
+			"source": "d3-k2: 60 kapslí, D3 50 µg, K2 75 µg na kapsli, 1 kapsle denně"
+		},
+		{
+			"slug": "horcik",
+			"pack": "bottle",
+			"variant": "bez variant",
+			"tag": "Doplněk stravy",
+			"title": "Hořčík<br>bisglycinát",
+			"chip": "120 kapslí",
+			"bullets": ["Hořčík 300 mg v denní dávce (3 kapsle)", "3 kapsle denně, rozdělené do více dávek"],
+			"source": "horcik: 120 kapslí, hořčík 300 mg na denní dávku (3 kapsle), dávkování 3 kapsle denně"
+		},
+		{
+			"slug": "asvaganda",
+			"pack": "bottle",
+			"variant": "bez variant",
+			"tag": "Doplněk stravy",
+			"title": "Ašvaganda<br>extrakt",
+			"chip": "90 kapslí",
+			"bullets": ["Extrakt z kořene 450 mg v 1 kapsli", "1 kapsle denně během jídla"],
+			"source": "asvaganda: 90 kapslí, extrakt 450 mg na kapsli, 1 kapsle denně"
+		},
+		{
+			"slug": "omega-3-ultra",
+			"pack": "bottle",
+			"variant": "bez variant",
+			"tag": "Doplněk stravy",
+			"title": "Omega 3<br>Ultra",
+			"chip": "120 kapslí",
+			"bullets": ["EPA 360 mg a DHA 240 mg v denní dávce", "2 kapsle denně během jídla"],
+			"source": "omega-3-ultra: 120 kapslí, EPA 360 mg a DHA 240 mg na denní dávku (2 kapsle), 2 kapsle denně"
+		},
+		{
+			"slug": "tycinka-crunch",
+			"pack": "sachet",
+			"variant": "Arašídy a karamel, 1 ks 60 g (první příchuť, 1 ks)",
+			"title": "Crunch",
+			"sub": "Proteinová tyčinka",
+			"flavor": "Arašídy a karamel",
+			"weight": "60 g",
+			"fact": "20 g bílkovin v tyčince",
+			"source": "tycinka-crunch: 60 g, bílkoviny 20 g na tyčinku, příchuť arašídy a karamel"
+		}
+	]
+}

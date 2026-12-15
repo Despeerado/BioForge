@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+	<body>
+		<iframe id="pp" src="https://www.photopea.com#%7B%22files%22%3A%5B%5D%7D" style="width: 1400px; height: 900px; border: 0"></iframe>
+		<script>
+			window.msgs = [];
+			window.addEventListener('message', (e) => {
+				if (e.source !== document.getElementById('pp').contentWindow) return;
+				window.msgs.push(e.data instanceof ArrayBuffer ? { buf: e.data.byteLength } : e.data);
+				if (e.data instanceof ArrayBuffer) window.lastBuf = e.data;
+			});
+			window.send = (x) => document.getElementById('pp').contentWindow.postMessage(x, '*');
+			window.sendBuf = (b64) => {
+				const bin = atob(b64);
+				const u = new Uint8Array(bin.length);
+				for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+				document.getElementById('pp').contentWindow.postMessage(u.buffer, '*');
+			};
+		</script>
+	</body>
+</html>

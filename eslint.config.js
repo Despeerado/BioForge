@@ -11,7 +11,7 @@ export default tseslint.config(
 		languageOptions: { globals: globals.browser },
 	},
 	{
-		files: ['tools/**/*.ts', 'tests/**/*.ts', '*.config.ts', 'scripts/**/*.mjs'],
+		files: ['tools/**/*.ts', 'tests/**/*.ts', '*.config.ts', 'scripts/**/*.mjs', 'tools/**/*.mjs'],
 		languageOptions: { globals: { ...globals.node, ...globals.browser } },
 	},
 );
