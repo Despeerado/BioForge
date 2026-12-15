@@ -41,13 +41,23 @@ describe('getSupportStatus', () => {
 
 describe('buildSupportContact', () => {
 	it('placeholder bez fotky, tel: odkaz, tečka s title a skrytým textem', () => {
-		const block = buildSupportContact({ phone: '123 456 789', phoneHref: 'tel:123456789', now: at('2026-12-09T09:00:00Z') });
+		const block = buildSupportContact({
+			phone: '123 456 789',
+			phoneHref: 'tel:123456789',
+			photo: '',
+			now: at('2026-12-09T09:00:00Z'),
+		});
 		expect(block.querySelector('img')).toBeNull();
 		expect(block.querySelector('.me-support__placeholder svg')).not.toBeNull();
 		expect(block.querySelector<HTMLAnchorElement>('a.me-support__phone')?.getAttribute('href')).toBe('tel:123456789');
 		expect(block.querySelector('.me-support__dot--open')?.getAttribute('title')).toBe('Nyní máme otevřeno');
 		expect(block.querySelector('.me-support__status')?.textContent).toBe('Nyní máme otevřeno');
 		expect(block.querySelector('.me-support__hours')?.textContent).toBe('Po–Pá: 8:00–16:00');
+	});
+
+	it('bez zadané fotky použije výchozí avatar jako SVG data URI', () => {
+		const block = buildSupportContact({ phone: '1', phoneHref: 'tel:1', now: at('2026-12-09T09:00:00Z') });
+		expect(block.querySelector('img')?.getAttribute('src')).toMatch(/^data:image\/svg\+xml,%3Csvg/);
 	});
 
 	it('s fotkou má img s alt', () => {

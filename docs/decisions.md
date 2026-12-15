@@ -2,6 +2,13 @@
 
 Zapisuj nová rozhodnutí nahoru s datem. Před změnou souvisejících věcí je přečti.
 
+## 2026-12-15
+
+| Téma                             | Rozhodnutí                                                                                                                                                                                         | Poznámka                                                                                                                                                |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Homepage: fotka v bloku Průvodci | Blok „Průvodci suplementací“ má obrázek `hp-pruvodci.jpg` (produkty BioForge, `me-media--reverse`), nahrazuje `me-media--plain`. Obrázky článků z produktových fotek (`~/Desktop/BioForge/clanky`) | Mění řádek „Homepage bez fotek“ z 2026-12-14: fotky produktů jsou skutečné rendery obalů. Modifikátor `me-media--plain` odstraněn (nikde se nepoužíval) |
+| Fotka zákaznické podpory         | Ilustrovaný avatar operátora (`src/assets/support-avatar.svg`), ne fotka člověka                                                                                                                   | Demo; po nafocení skutečné podpory nahradit URL v `SUPPORT_PHOTO`                                                                                       |
+
 ## 2026-12-14
 
 | Téma                              | Rozhodnutí                                                                                                                                                                                                                                                                                             | Poznámka                                                                                                                            |

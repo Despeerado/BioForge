@@ -1,3 +1,5 @@
+import supportAvatar from '../assets/support-avatar.svg?raw';
+
 // Kontakty a sítě v patičce. Údaje jsou UKÁZKOVÉ (demo e-shop): před ostrým provozem je nahraďte skutečnými.
 // Telefon a e-mail se nejdřív čtou z nativních prvků Shoptetu (a.project-phone, a.project-email nebo
 // libovolný mailto: odkaz mimo patičku, tj. z nastavení obchodu); tyto hodnoty se použijí, jen když tam chybí.
@@ -20,8 +22,12 @@ export interface SupportHours {
 // Otevírací doba zákaznické podpory (časové pásmo Europe/Prague); text CONTACT_FALLBACK.hours musí s ní souhlasit
 export const SUPPORT_HOURS: SupportHours = { days: [1, 2, 3, 4, 5], openMinutes: 8 * 60, closeMinutes: 16 * 60 };
 
-// Fotka podpory: URL obrázku (např. nahraný soubor v administraci); prázdné = placeholder s ikonou
-export const SUPPORT_PHOTO = '';
+// Ilustrovaný avatar podpory (src/assets/support-avatar.svg) jako data URI v bundlu, bez nahrávání do administrace
+export const SUPPORT_AVATAR = `data:image/svg+xml,${encodeURIComponent(supportAvatar.trim())}`;
+
+// Fotka podpory: URL obrázku (např. nahraný soubor v administraci), SUPPORT_AVATAR, nebo '' = placeholder s ikonou.
+// Zatím ilustrovaný avatar; po nafocení skutečné podpory nahradit URL fotky.
+export const SUPPORT_PHOTO: string = SUPPORT_AVATAR;
 
 export const CONTACT_FALLBACK = {
 	phone: '123 456 789',
