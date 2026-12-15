@@ -1,0 +1,468 @@
+/* stylelint-disable selector-class-pattern, selector-id-pattern -- třídy a ID Shoptetu jsou camelCase (pageArticleDetail, newsWrapper, formContact) */
+// Blog: výpis článků (body.type-posts-listing) a detail článku (body.type-post).
+// Obsahová typografie detailu (h2, seznamy, tabulky, odkazy) je společná se statickými stránkami v pages/_page.scss.
+// Specificita: Classic má pravidla typu .news-item .text .title (0,3,0), proto začínáme body třídou a #content.
+
+// ---------------------------------------------------------------- Výpis
+// Kontejner pro @container: Classic omezuje .content-inner na 800 px, výpis kartami potřebuje celou šířku
+.type-posts-listing #content .content-inner {
+	container-type: inline-size;
+	max-width: none;
+	padding-top: 24px;
+}
+
+.type-posts-listing #content .sectionDescription h1 {
+	color: var(--me-color-primary);
+	font-family: var(--me-font-heading);
+	font-size: 32px;
+	font-weight: 700;
+	line-height: 1.2;
+	margin: 0 0 24px;
+	text-transform: none;
+}
+
+// Mřížka karet: 1 / 2 / 3 sloupce podle šířky sloupce obsahu
+.type-posts-listing #content #newsWrapper {
+	display: grid;
+	gap: var(--me-blog-gap);
+	grid-template-columns: minmax(0, 1fr);
+	margin-bottom: 32px;
+
+	@container (width >= 640px) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	@container (width >= 1000px) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+// Karta: rám, zaoblení a hover jako u blogového karuselu na titulní straně
+.type-posts-listing #content .news-item {
+	background-color: var(--me-color-surface);
+	border: 1px solid var(--me-color-border);
+	border-radius: var(--me-blog-radius);
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: auto 1fr;
+	margin: 0;
+	overflow: hidden;
+	padding: 0;
+	position: relative;
+	transition:
+		border-color 0.2s,
+		box-shadow 0.2s;
+
+	&:hover,
+	&:focus-within {
+		border-color: var(--me-color-fresh-strong);
+		box-shadow: 0 4px 14px var(--me-color-shadow-primary);
+	}
+
+	// Placeholder bez obrázku: plocha 4:3 na surface-fresh a ikona knihy (maska, jako me-glyph--book)
+	&:not(:has(.image))::before {
+		aspect-ratio: 4 / 3;
+		background-color: var(--me-color-surface-fresh);
+		content: '';
+		grid-area: 1 / 1;
+	}
+
+	&:not(:has(.image))::after {
+		background-color: var(--me-color-fresh-strong);
+		content: '';
+		grid-area: 1 / 1;
+		height: 48px;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z'/%3E%3C/svg%3E")
+			center / contain no-repeat;
+		place-self: center;
+		width: 48px;
+	}
+
+	// Obrázek článku (pokud existuje) má stejný poměr jako placeholder
+	.image {
+		aspect-ratio: 4 / 3;
+		grid-area: 1 / 1;
+		margin: 0;
+		overflow: hidden;
+		width: 100%;
+
+		img {
+			display: block;
+			height: 100%;
+			object-fit: cover;
+			width: 100%;
+		}
+	}
+
+	.text {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		grid-area: 2 / 1;
+		padding: 16px 20px 20px;
+	}
+
+	// Datum nad nadpisem
+	time {
+		color: var(--me-color-muted);
+		font-size: 14px;
+		line-height: 1.2;
+		order: -1;
+	}
+
+	// Odkaz je jen v nadpisu, ::after ho roztáhne přes celou kartu
+	.title {
+		color: var(--me-color-primary);
+		font-family: var(--me-font-heading);
+		font-size: 20px;
+		font-weight: 700;
+		line-height: 1.3;
+		margin: 0;
+		text-decoration: none;
+
+		&::after {
+			content: '';
+			inset: 0;
+			position: absolute;
+		}
+
+		&:hover {
+			color: var(--me-color-fresh-strong);
+		}
+
+		&:focus-visible {
+			outline: none;
+
+			&::after {
+				border-radius: var(--me-blog-radius);
+				box-shadow:
+					0 0 0 3px var(--me-carousel-focus-inner),
+					0 0 0 6px var(--me-carousel-focus-outer);
+			}
+		}
+	}
+
+	// Výpis obsahuje celý článek: jen první odstavec, zkrácený na 3 řádky
+	.description {
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+		color: var(--me-color-text);
+		display: -webkit-box;
+		font-size: 16px;
+		line-height: 1.55;
+		overflow: hidden;
+
+		> :not(:first-child) {
+			display: none;
+		}
+
+		p,
+		strong {
+			font-weight: 400;
+			margin: 0;
+		}
+	}
+
+	// „Číst dál“ je jen vizuální, odkaz řeší nadpis
+	.text::after {
+		color: var(--me-color-fresh-strong);
+		content: 'Číst dál \2192';
+		font-size: 16px;
+		font-weight: 600;
+		margin-top: auto;
+		padding-top: 8px;
+	}
+
+	&:hover .text::after {
+		color: var(--me-color-primary);
+	}
+}
+
+// Počet položek a stránkování
+.type-posts-listing #content .listingControls {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 24px;
+	justify-content: space-between;
+	margin-bottom: 40px;
+}
+
+.type-posts-listing #content .itemsTotal {
+	color: var(--me-color-muted);
+	flex: 0 1 auto;
+	font-size: 15px;
+
+	strong {
+		color: var(--me-color-text);
+	}
+}
+
+.type-posts-listing #content .pagination {
+	flex: 0 1 auto;
+	justify-content: flex-end;
+	margin: 0;
+
+	.pagination__list {
+		gap: 8px;
+	}
+
+	.pagination__link,
+	.pagination__currentPage {
+		border-radius: var(--me-blog-radius);
+		font-size: 16px;
+		font-weight: 600;
+		height: 44px;
+		min-height: 44px;
+		min-width: 44px;
+	}
+
+	.pagination__link {
+		border: 1px solid var(--me-color-border);
+
+		&:hover,
+		&:focus-visible {
+			border-color: var(--me-color-primary);
+		}
+	}
+
+	.pagination__currentPage {
+		background-color: var(--me-color-primary);
+		border: 1px solid var(--me-color-primary);
+		color: var(--me-color-white);
+	}
+}
+
+// ---------------------------------------------------------------- Detail článku
+.type-post #content .content-inner {
+	container-type: inline-size;
+	max-width: var(--me-article-width);
+	padding-top: 24px;
+}
+
+.type-post #content .news-item-detail {
+	h1 {
+		color: var(--me-color-primary);
+		font-family: var(--me-font-heading);
+		font-size: 32px;
+		font-weight: 700;
+		line-height: 1.2;
+		margin: 0 0 8px;
+		text-transform: none;
+
+		@container (width < 500px) {
+			font-size: 28px;
+		}
+	}
+
+	time {
+		color: var(--me-color-muted);
+		display: block;
+		font-size: 15px;
+		margin-bottom: 24px;
+	}
+
+	// Úvodní shrnutí (první odstavec tučně) jako perex
+	.text {
+		margin-bottom: 40px;
+	}
+
+	.text > p:first-child > strong:only-child {
+		color: var(--me-color-primary);
+		font-size: 20px;
+		font-weight: 600;
+		line-height: 1.5;
+	}
+}
+
+// Předchozí / další článek jako dvě karty
+.type-post #content .next-prev {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	justify-content: space-between;
+	margin: 0 0 40px;
+	text-align: start;
+
+	.btn {
+		align-items: center;
+		background-color: var(--me-color-surface);
+		border: 1px solid var(--me-color-border);
+		border-radius: var(--me-blog-radius);
+		box-sizing: border-box;
+		color: var(--me-color-primary);
+		display: inline-flex;
+		flex: 1 1 220px;
+		font-family: var(--me-font-heading);
+		font-size: 16px;
+		font-weight: 700;
+		gap: 8px;
+		line-height: 1.3;
+		min-height: 56px;
+		padding: 12px 20px;
+		text-decoration: none;
+		text-transform: none;
+		transition:
+			background-color 0.2s,
+			border-color 0.2s;
+
+		&::before,
+		&::after {
+			color: var(--me-color-fresh-strong);
+			font-family: var(--me-font-body);
+		}
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--me-color-surface-fresh);
+			border-color: var(--me-color-fresh-strong);
+			color: var(--me-color-primary);
+		}
+
+		&:focus-visible {
+			outline: 3px solid var(--me-color-primary);
+			outline-offset: 2px;
+		}
+	}
+
+	[data-testid='buttonPreviousArticle']::before {
+		content: '\2190';
+	}
+
+	[data-testid='buttonNextArticle'] {
+		justify-content: flex-end;
+		margin-inline-start: auto;
+		text-align: end;
+
+		&::after {
+			content: '\2192';
+		}
+	}
+}
+
+// ---------------------------------------------------------------- Detail článku: doplňky (src/components/article.ts)
+// Datum a čas čtení v jednom řádku. Nativní <time> bez JS zůstává blokový (viz výše).
+.type-post #content .news-item-detail .me-article__meta {
+	align-items: center;
+	color: var(--me-color-muted);
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 15px;
+	gap: 4px 12px;
+	margin: 0 0 24px;
+
+	time {
+		display: inline;
+		margin: 0;
+	}
+}
+
+// Oddělovač: tečka před časem čtení (dekorace)
+.type-post #content .news-item-detail .me-article__read::before {
+	content: '\00b7';
+	margin-inline-end: 12px;
+}
+
+// Úvodní obrázek: poměr 16:9, zaoblení, bez posunu obsahu (rozměr dává poměr, ne načtení souboru)
+.type-post #content .news-item-detail .me-article__cover {
+	margin: 0 0 32px;
+
+	.me-article__cover-img {
+		aspect-ratio: 16 / 9;
+		border-radius: var(--me-blog-radius);
+		display: block;
+		height: auto;
+		object-fit: cover;
+		width: 100%;
+	}
+}
+
+// Čitelná typografie obsahu: řádek max. 70 znaků, tabulky a obrázky jdou přes celý sloupec
+.type-post #content .news-item-detail .text {
+	> p,
+	> ul,
+	> ol,
+	> blockquote,
+	> h2,
+	> h3,
+	> h4 {
+		max-width: 70ch;
+	}
+
+	h4 {
+		color: var(--me-color-primary);
+		font-family: var(--me-font-heading);
+		font-size: 18px;
+		font-weight: 700;
+		line-height: 1.3;
+		margin: 24px 0 8px;
+		text-transform: none;
+	}
+
+	hr {
+		border: 0;
+		border-top: 1px solid var(--me-color-border);
+		margin: 32px 0;
+	}
+
+	figure {
+		margin: 0 0 24px;
+	}
+
+	figcaption {
+		color: var(--me-color-muted);
+		font-size: 14px;
+		margin-top: 8px;
+	}
+
+	blockquote {
+		font-family: var(--me-font-heading);
+		font-size: 20px;
+		line-height: 1.5;
+	}
+
+	blockquote p {
+		font-size: inherit;
+		line-height: inherit;
+	}
+}
+
+// Související produkty: karty ve dvou sloupcích (sloupec článku je úzký), svislá mezera z tokenů karty
+.type-post #content .me-related {
+	border-top: 1px solid var(--me-color-border);
+	margin: 8px 0 48px;
+	padding-top: 32px;
+
+	// Rezerva výšky do načtení karet (2 řady), obsah pod ní se pak neposune
+	&[aria-busy='true'] {
+		min-height: var(--me-related-height);
+	}
+}
+
+.type-post #content .me-related__title {
+	color: var(--me-color-primary);
+	font-family: var(--me-font-heading);
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.25;
+	margin: 0 0 20px;
+	text-transform: none;
+}
+
+.me-related .products-block {
+	display: grid;
+	gap: 0 var(--me-card-gap-x);
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	margin-inline: 0;
+
+	> .product {
+		float: none;
+		margin: 0;
+		padding: 0 0 var(--me-card-gap-y);
+		width: auto;
+	}
+}
+
+.type-post #content .me-related__all.me-btn {
+	margin-top: 8px;
+}

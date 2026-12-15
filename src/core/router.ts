@@ -1,4 +1,4 @@
-export type PageType = 'index' | 'category' | 'detail' | 'cart' | 'favorites' | 'notfound' | 'search' | 'unknown';
+export type PageType = 'index' | 'category' | 'detail' | 'cart' | 'favorites' | 'notfound' | 'search' | 'post' | 'unknown';
 
 const BODY_CLASS_TO_PAGE: ReadonlyArray<readonly [string, PageType]> = [
 	['in-404', 'notfound'],
@@ -7,6 +7,7 @@ const BODY_CLASS_TO_PAGE: ReadonlyArray<readonly [string, PageType]> = [
 	['type-category', 'category'],
 	['type-detail', 'detail'],
 	['type-search', 'search'],
+	['type-post', 'post'],
 	['ordering-process', 'cart'],
 ];
 
@@ -26,6 +27,7 @@ const loaders: Record<Exclude<PageType, 'unknown'>, () => Promise<{ init: () => 
 	favorites: () => import('../pages/favorites'),
 	notfound: () => import('../pages/not-found'),
 	search: () => import('../pages/search'),
+	post: () => import('../pages/post'),
 };
 
 export async function initRouter(): Promise<void> {
