@@ -9,6 +9,20 @@ export interface FooterSocial {
 	ariaLabel: string;
 }
 
+export interface SupportHours {
+	/** Dny v týdnu podle Date.getDay() převedeného na ISO: 1 = pondělí ... 7 = neděle */
+	days: readonly number[];
+	/** Začátek a konec v minutách od půlnoci (pražský čas) */
+	openMinutes: number;
+	closeMinutes: number;
+}
+
+// Otevírací doba zákaznické podpory (časové pásmo Europe/Prague); text CONTACT_FALLBACK.hours musí s ní souhlasit
+export const SUPPORT_HOURS: SupportHours = { days: [1, 2, 3, 4, 5], openMinutes: 8 * 60, closeMinutes: 16 * 60 };
+
+// Fotka podpory: URL obrázku (např. nahraný soubor v administraci); prázdné = placeholder s ikonou
+export const SUPPORT_PHOTO = '';
+
 export const CONTACT_FALLBACK = {
 	phone: '123 456 789',
 	email: 'info@bioforge.cz',
@@ -23,5 +37,5 @@ export const SOCIALS: readonly FooterSocial[] = [
 ];
 
 // Způsoby doručení a platby podle stránky /doprava-a-platba/ (stav 2026-12). Při změně v administraci upravte i zde.
-export const SHIPPING_METHODS: readonly string[] = ['Balíkovna', 'PPL', 'Zásilkovna', 'GLS', 'AlzaBox'];
-export const PAYMENT_METHODS: readonly string[] = ['Bankovní převod předem'];
+export const SHIPPING_METHODS: readonly string[] = ['Zásilkovna', 'Balíkovna', 'PPL', 'DPD', 'GLS', 'AlzaBox'];
+export const PAYMENT_METHODS: readonly string[] = ['Dobírka', 'Bankovní převod předem'];

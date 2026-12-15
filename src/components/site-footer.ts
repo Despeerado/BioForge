@@ -1,3 +1,5 @@
+import { readPhone } from '../core/contact';
+import { buildSupportContact } from './support-contact';
 import { CONTACT_FALLBACK, PAYMENT_METHODS, SHIPPING_METHODS, SOCIALS } from '../data/contact';
 
 // Patička: brand + sítě, kategorie, dva sloupce odkazů, zákaznická podpora, řádek dopravy a plateb.
@@ -107,6 +109,30 @@ export function createFooterIcon(name: FooterIconName): SVGSVGElement {
 	return svg;
 }
 
+// Ikona loga (šestiúhelník, list, jiskra), zdroj ~/Desktop/BioForge/logo/bioforge-icon.svg. Barvy dává CSS.
+const LOGO_ICON_LINES =
+	'M5.46 148V218.75L128 289.5L250.54 218.75V77.25L128 6.5C70 40 5.46 70 5.46 148M128 6.5V82C128 128 70 148 5.46 148' +
+	'M13.46 140C45 105 70 70 98 52M70.84 148V181L128 214L185.16 181V115L128 82M185.16 115L250.54 77.25' +
+	'M185.16 181L250.54 218.75M128 214V289.5M70.84 181L5.46 218.75M156.58 98.5L189.27 41.88M185.16 148H250.54' +
+	'M156.58 197.5L189.27 254.12M99.42 197.5L66.73 254.13M70.84 148H5.46';
+const LOGO_ICON_STAR = 'M128 106C131.52 135.92 142.08 146.48 172 150C142.08 153.52 131.52 164.08 128 194' + 'C124.48 164.08 113.92 153.52 84 150C113.92 146.48 124.48 135.92 128 106Z';
+
+export function createLogoIcon(): SVGSVGElement {
+	const svg = document.createElementNS(SVG_NS, 'svg');
+	svg.setAttribute('viewBox', '0 0 256 296');
+	svg.setAttribute('aria-hidden', 'true');
+	svg.setAttribute('focusable', 'false');
+	svg.classList.add('me-footer__logo-icon');
+	const lines = document.createElementNS(SVG_NS, 'path');
+	lines.setAttribute('d', LOGO_ICON_LINES);
+	lines.classList.add('me-footer__logo-lines');
+	const star = document.createElementNS(SVG_NS, 'path');
+	star.setAttribute('d', LOGO_ICON_STAR);
+	star.classList.add('me-footer__logo-star');
+	svg.append(lines, star);
+	return svg;
+}
+
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: string): HTMLElementTagNameMap[K] {
 	const node = document.createElement(tag);
 	if (className) node.className = className;
@@ -184,10 +210,7 @@ export interface FooterContact {
 
 /** Telefon a e-mail z nativních prvků Shoptetu (nastavení obchodu), jinak ukázkové údaje z data/contact.ts. */
 export function readContact(root: ParentNode): FooterContact {
-	const phoneEl = root.querySelector<HTMLAnchorElement>('a.project-phone');
-	const phone = phoneEl?.textContent?.replace(/\s+/g, ' ').trim() || CONTACT_FALLBACK.phone;
-	const telHref = phoneEl?.getAttribute('href') ?? '';
-	const phoneHref = telHref.startsWith('tel:') ? telHref : `tel:${phone.replace(/[^\d+]/g, '')}`;
+	const { phone, phoneHref } = readPhone(root);
 
 	const mailEl = root.querySelector<HTMLAnchorElement>('a.project-email, #header a[href^="mailto:"], .top-navigation-bar a[href^="mailto:"]');
 	const mailHref = mailEl?.getAttribute('href') ?? '';
@@ -208,8 +231,10 @@ function buildBrand(): HTMLElement {
 	const logo = el('a', 'me-footer__logo');
 	logo.href = '/';
 	logo.setAttribute('aria-label', 'BioForge, domů');
-	logo.append(el('span', 'me-footer__logo-text', 'BioForge'));
-	const tagline = el('p', 'me-footer__tagline', 'Funkční doplňky stravy v přesných, laboratorně ověřených dávkách.');
+	const text = el('span', 'me-footer__logo-text');
+	text.append(el('span', 'me-footer__logo-bio', 'Bio'), 'Forge');
+	logo.append(createLogoIcon(), text);
+	const tagline = el('p', 'me-footer__tagline', 'Funkční doplňky stravy pro sport a každodenní zdraví.');
 
 	const socialTitle = el('h3', 'me-footer__subheading', 'Sledujte nás');
 	const list = el('ul', 'me-footer__socials');
@@ -241,12 +266,11 @@ export function buildContact(contact: FooterContact): HTMLElement {
 	block.append(el('h3', 'me-footer__heading', 'Zákaznická podpora'));
 	const list = el('ul', 'me-footer__contact-list');
 
-	const phone = el('a', 'me-footer__link me-footer__link--contact', contact.phone);
-	phone.href = contact.phoneHref;
 	const mail = el('a', 'me-footer__link me-footer__link--contact', contact.email);
 	mail.href = `mailto:${contact.email}`;
-	list.append(buildContactRow('phone', phone), buildContactRow('mail', mail), buildContactRow('clock', el('span', 'me-footer__hours', contact.hours)));
-	block.append(list);
+	list.append(buildContactRow('mail', mail));
+	// Telefon a hodiny nese blok podpory s fotkou a stavem otevřeno (varianta pro tmavé pozadí)
+	block.append(buildSupportContact({ phone: contact.phone, phoneHref: contact.phoneHref, variant: 'footer' }), list);
 	return block;
 }
 

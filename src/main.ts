@@ -5,6 +5,7 @@ import { initMainMenu } from './components/main-menu';
 import { watchSampleLabels } from './components/sample-label';
 import { initSearchWhisperer } from './components/search-whisperer';
 import { initSiteFooter } from './components/site-footer';
+import { initSupportContact } from './components/support-contact';
 import { initRouter } from './core/router';
 import { markReady } from './core/ready';
 
@@ -19,6 +20,7 @@ initHeaderActions();
 initMainMenu();
 initSearchWhisperer();
 initSiteFooter();
+initSupportContact();
 initFavoriteButtons();
 watchSampleLabels();
 void markReady(document.documentElement, initRouter());

@@ -107,6 +107,13 @@ describe('initSiteFooter', () => {
 			expect(a.rel).toContain('noopener');
 			expect(a.getAttribute('aria-label')).toMatch(/^BioForge na /);
 		}
+		// Logo: ikona skrytá čtečkám, název odkazu z aria-label, nápis Bio + Forge
+		const logo = footer?.querySelector<HTMLAnchorElement>('.me-footer__logo');
+		expect(logo?.getAttribute('aria-label')).toBe('BioForge, domů');
+		expect(logo?.querySelector('svg.me-footer__logo-icon')?.getAttribute('aria-hidden')).toBe('true');
+		expect(logo?.querySelectorAll('.me-footer__logo-icon path').length).toBe(2);
+		expect(logo?.querySelector('.me-footer__logo-text')?.textContent).toBe('BioForge');
+		expect(logo?.querySelector('.me-footer__logo-bio')?.textContent).toBe('Bio');
 		expect(footer?.querySelectorAll('.me-footer__chip').length).toBeGreaterThan(1);
 		expect(document.querySelector('#footer .footer-rows')?.classList.contains('me-footer-ready')).toBe(true);
 		// Nativní bloky zůstávají v DOM
