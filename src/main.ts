@@ -1,4 +1,6 @@
 import './styles/main.scss';
+import { initCartConfirm } from './components/cart-confirm';
+import { initCartWidget } from './components/cart-widget';
 import { initFavoriteButtons } from './components/favorite-button';
 import { initHeaderActions } from './components/header-actions';
 import { initMainMenu } from './components/main-menu';
@@ -26,5 +28,7 @@ initSupportContact();
 initFavoriteButtons();
 initModalA11y();
 initToast();
+initCartConfirm();
+initCartWidget();
 watchSampleLabels();
 void markReady(document.documentElement, initRouter());
