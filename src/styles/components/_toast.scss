@@ -1,0 +1,115 @@
+// Toast (src/components/toast.ts): živá oblast ukotvená dole. Spodní okraj = safe-area + --me-toast-gap
+// + --me-toast-offset-bottom (plovoucí lišta košíku na detailu ho může zvětšit). Na desktopu vpravo, na mobilu přes šířku.
+// Oblast sama nechytá kliky (pointer-events), jen toasty.
+
+.me-toast-region {
+	bottom: calc(var(--me-toast-gap) + var(--me-toast-offset-bottom) + env(safe-area-inset-bottom, 0px));
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	left: var(--me-toast-gap);
+	pointer-events: none;
+	position: fixed;
+	right: var(--me-toast-gap);
+	z-index: var(--me-toast-z);
+
+	@media (width >= 768px) {
+		align-items: flex-end;
+		left: auto;
+		width: min(var(--me-toast-width), calc(100vw - 2 * var(--me-toast-gap)));
+	}
+}
+
+.me-toast {
+	align-items: center;
+	background-color: var(--me-toast-bg);
+	border-radius: var(--me-toast-radius);
+	box-shadow: var(--me-toast-shadow);
+	box-sizing: border-box;
+	color: var(--me-toast-fg);
+	display: flex;
+	font-family: var(--me-font-body);
+	font-size: 16px;
+	gap: 12px;
+	line-height: 1.35;
+	padding: 6px 6px 6px 18px;
+	pointer-events: auto;
+	width: 100%;
+
+	@media (prefers-reduced-motion: no-preference) {
+		animation: me-toast-in 0.25s ease-out;
+
+		&[data-me-state='leaving'] {
+			animation: me-toast-out 0.25s ease-in forwards;
+		}
+	}
+}
+
+.me-toast__text {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding-block: 8px;
+}
+
+.me-toast__action {
+	align-items: center;
+	color: var(--me-toast-action);
+	display: inline-flex;
+	flex: none;
+	font-weight: 600;
+	min-height: 44px;
+	padding-inline: 6px;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+
+	&:hover {
+		color: var(--me-toast-fg);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--me-toast-fg);
+		outline-offset: 2px;
+	}
+}
+
+// Zavírací křížek (cílová plocha 44 px), křížek kreslí gradienty
+.me-toast__close {
+	background:
+		linear-gradient(currentcolor, currentcolor) center / 14px 2px no-repeat,
+		linear-gradient(currentcolor, currentcolor) center / 2px 14px no-repeat;
+	border: 0;
+	border-radius: var(--me-radius-pill);
+	color: var(--me-toast-fg);
+	cursor: pointer;
+	flex: none;
+	height: 44px;
+	margin: 0;
+	opacity: 0.8;
+	padding: 0;
+	rotate: 45deg;
+	width: 44px;
+
+	&:hover {
+		opacity: 1;
+	}
+
+	&:focus-visible {
+		opacity: 1;
+		outline: 2px solid var(--me-toast-fg);
+		outline-offset: -2px;
+	}
+}
+
+@keyframes me-toast-in {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+}
+
+@keyframes me-toast-out {
+	to {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+}

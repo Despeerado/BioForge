@@ -22,6 +22,182 @@
 
 	// Tlačítka Odmítnout, Souhlasím a Nastavení: sjednocené zaoblení s kartami a tlačítky e-shopu
 	button {
-		border-radius: 6px;
+		border-radius: var(--me-radius-xs);
+	}
+}
+
+/* stylelint-disable selector-class-pattern -- třídy Shoptetu jsou camelCase (siteCookies__button) */
+
+// Kompaktní rozložení. Desktop: plovoucí karta vpravo dole. Mobil: nízký spodní panel přes šířku.
+// Souhlasím je plné bílé tlačítko, Odmítnout obrys stejné velikosti a barvy (bílá na primary 10,6:1, odmítnutí
+// zůstává stejně velké a čitelné), Nastavení je textový odkaz. Pořadí Odmítnout, Nastavení, Souhlasím zůstává.
+[data-testid='cookiesPopup'] {
+	bottom: 12px;
+	left: 12px;
+	right: 12px;
+	width: auto;
+
+	> div {
+		border-radius: var(--me-radius-md);
+		box-sizing: border-box;
+		display: grid;
+		gap: 8px;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		max-width: none;
+		padding: 12px;
+		width: 100%;
+	}
+
+	// Obaly se rozpustí, aby šly tlačítka seřadit do jedné řady
+	.siteCookies__content,
+	.siteCookies__buttonWrap {
+		display: contents;
+	}
+
+	.siteCookies__text {
+		font-size: 14px;
+		grid-column: 1 / -1;
+		line-height: 1.4;
+		margin: 0 0 4px;
+	}
+
+	.siteCookies__links {
+		grid-column: 2;
+		grid-row: 2;
+		margin: 0;
+	}
+
+	.siteCookies__button {
+		align-items: center;
+		background-color: var(--me-color-white);
+		border: 2px solid var(--me-color-white);
+		box-sizing: border-box;
+		color: var(--me-color-primary);
+		display: flex;
+		font-size: 14px;
+		font-weight: 700;
+		height: var(--me-cookie-control);
+		justify-content: center;
+		min-width: 0;
+		padding: 0 6px;
+		width: 100%;
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--me-color-surface-fresh);
+			border-color: var(--me-color-surface-fresh);
+			color: var(--me-color-primary);
+		}
+	}
+
+	.siteCookies__button[value='reject'] {
+		background-color: transparent;
+		border-color: var(--me-color-white);
+		color: var(--me-color-white);
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--me-color-on-dark-hover);
+			border-color: var(--me-color-white);
+			color: var(--me-color-white);
+		}
+	}
+
+	.siteCookies__links button {
+		align-items: center;
+		background: none;
+		border: 0;
+		color: var(--me-color-white);
+		display: flex;
+		font-size: 14px;
+		font-weight: 600;
+		height: var(--me-cookie-control);
+		justify-content: center;
+		padding: 0 6px;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		width: 100%;
+
+		&:hover,
+		&:focus-visible {
+			background: none;
+			color: var(--me-color-surface-fresh);
+		}
+	}
+
+	.siteCookies__button:focus-visible,
+	.siteCookies__links button:focus-visible {
+		outline: 2px solid var(--me-color-white);
+		outline-offset: 2px;
+	}
+
+	.siteCookies__button {
+		grid-row: 2;
+
+		&[value='reject'] {
+			grid-column: 1;
+		}
+
+		&[value='all'] {
+			grid-column: 3;
+		}
+	}
+}
+
+@media (width >= 768px) {
+	[data-testid='cookiesPopup'] {
+		bottom: 16px;
+		left: auto;
+		right: 16px;
+		width: min(var(--me-cookie-width), calc(100% - 32px));
+
+		> div {
+			padding: 16px;
+		}
+
+		.siteCookies__text {
+			font-size: 15px;
+			margin-bottom: 8px;
+		}
+	}
+}
+
+// Lišta zakrývá spodek stránky: dokud existuje, focus a scrollIntoView ji nesmí podjet (WCAG 2.4.11).
+// Shoptet lištu po volbě odstraní z DOM, takže :has přestane platit samo.
+html:has([data-testid='cookiesPopup']) {
+	scroll-padding-bottom: var(--me-cookie-reserve);
+}
+
+// Nízké okno (telefon na šířku, 320 x 256): lišta zabere nejvýš 40 % výšky, delší text se posouvá uvnitř
+@media (height <= 480px) {
+	:root {
+		--me-cookie-reserve: calc(40vh + 8px);
+	}
+
+	[data-testid='cookiesPopup'] {
+		--me-cookie-control: 32px;
+
+		bottom: 8px;
+		left: 8px;
+		max-height: 40vh;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		right: 8px;
+
+		> div {
+			gap: 4px;
+			padding: 6px 8px;
+		}
+
+		.siteCookies__text {
+			font-size: 12px;
+			line-height: 1.25;
+			margin: 0;
+		}
+
+		.siteCookies__links button,
+		.siteCookies__button {
+			font-size: 13px;
+		}
 	}
 }

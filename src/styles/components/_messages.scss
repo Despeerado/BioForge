@@ -1,0 +1,115 @@
+// Nativní hlášky Shoptetu: `.messages > .msg.msg-{success,error,info,warning} > .container > span`, např. "Produkt byl
+// přidán do nákupního košíku" po Do košíku z karty nebo detailu. Classic je roztáhne přes celou šířku okna nahoře
+// (zelený pruh přes hlavičku), tady se z nich stane plovoucí karta v rohu. Shoptet hlášku po několika sekundách
+// vyprázdní, DOM a texty zůstávají jeho. Kontejner nechytá kliky, jen karta.
+
+.messages {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	left: var(--me-toast-gap);
+	padding: 0;
+	pointer-events: none;
+	right: var(--me-toast-gap);
+	top: calc(var(--me-msg-top) + env(safe-area-inset-top, 0px));
+
+	@media (width >= 768px) {
+		align-items: flex-end;
+		left: auto;
+		top: calc(var(--me-msg-top) + 100px);
+		width: min(var(--me-toast-width), calc(100vw - 2 * var(--me-toast-gap)));
+	}
+}
+
+.messages .msg {
+	background-color: var(--me-msg-info-bg);
+	border: 1px solid var(--me-color-border);
+	border-inline-start: 5px solid var(--me-color-primary);
+	border-radius: var(--me-toast-radius);
+	box-shadow: var(--me-shadow-popup);
+	box-sizing: border-box;
+	color: var(--me-color-text);
+	font-family: var(--me-font-body);
+	font-size: 16px;
+	line-height: 1.4;
+	margin: 0;
+	padding: 14px 18px;
+	pointer-events: auto;
+	text-align: start;
+	width: 100%;
+
+	@media (prefers-reduced-motion: no-preference) {
+		animation: me-msg-in 0.25s ease-out;
+	}
+
+	// Classic obaluje text v .container (šířka a okraje stránky), v kartě je zbytečný
+	.container {
+		margin: 0;
+		max-width: none;
+		padding: 0;
+		width: auto;
+	}
+
+	a {
+		color: var(--me-color-fresh-strong);
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+
+		&:hover {
+			color: var(--me-color-primary);
+		}
+	}
+}
+
+.messages .msg-success {
+	background-color: var(--me-color-surface-fresh);
+	border-inline-start-color: var(--me-color-fresh-strong);
+}
+
+.messages .msg-error {
+	background-color: var(--me-cart-error-bg);
+	border-inline-start-color: var(--me-color-error);
+	color: var(--me-color-error);
+
+	a {
+		color: inherit;
+	}
+}
+
+.messages .msg-warning {
+	background-color: var(--me-msg-warning-bg);
+	border-inline-start-color: var(--me-msg-warning-border);
+}
+
+@keyframes me-msg-in {
+	from {
+		opacity: 0;
+		transform: translateY(-12px);
+	}
+}
+
+// Náhled přidaného produktu (components/cart-confirm.ts): miniatura a název pod nativním textem hlášky
+.messages .msg .me-msg-preview {
+	align-items: center;
+	border-top: 1px solid var(--me-color-border);
+	display: flex;
+	gap: 12px;
+	margin-top: 10px;
+	padding-top: 10px;
+}
+
+.messages .msg .me-msg-preview__image {
+	background-color: var(--me-color-white);
+	border-radius: var(--me-radius-sm);
+	flex: none;
+	height: 48px;
+	object-fit: contain;
+	width: 48px;
+}
+
+.messages .msg .me-msg-preview__name {
+	font-family: var(--me-font-heading);
+	font-weight: 600;
+	min-width: 0;
+}

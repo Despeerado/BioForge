@@ -20,6 +20,9 @@
 @use 'components/support-contact';
 @use 'pages/not-found';
 @use 'components/favorites';
+@use 'components/modal';
+@use 'components/toast';
+@use 'components/messages';
 
 // Harmless marker used to verify that the stylesheet is loaded
 html[data-my-eshop] {

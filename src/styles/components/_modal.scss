@@ -1,0 +1,354 @@
+/* stylelint-disable selector-id-pattern -- ID colorboxu (cboxLoadedContent apod.) jsou camelCase */
+@use '../base/mixins' as *;
+
+// Modaly Shoptetu (colorbox): Zeptat se na produkt (`.product-question-form`), Možnosti doručení (`.shipping-options-popup`).
+// DOM: #cboxOverlay + #colorbox > #cboxWrapper > řádky s rohy (#cbox{Top,Middle,Bottom}{Left,Center,Right}) a #cboxContent >
+// #cboxLoadedContent > .content-modal. Colorbox nastavuje inline width, height a top/left i na vnitřních prvcích, proto
+// se velikost drží přes max-width a overflow, ne přepisem inline hodnot. Rohy a okraje jsou prázdné prvky (ořez dělá
+// #colorbox s border-radius a overflow: hidden). Selektory jsou obecné: platí pro každý colorbox modal webu.
+
+#cboxOverlay {
+	background: var(--me-modal-overlay); // průhlednost řídí inline opacity colorboxu
+}
+
+// Colorbox měří výšku obsahu dřív, než se uplatní naše písmo a zalamování, takže inline výška bývá o desítky px
+// vedle (oříznuté tlačítko Odeslat na mobilu, prázdné místo dole u dopravy). Výšku proto určuje obsah (height: auto)
+// a modal se středí v CSS (position: fixed + translate). Přepis inline stylů je jediná cesta, proto `!important`.
+// Šířka zůstává inline (colorbox ji počítá z nastavení Shoptetu) a jen se omezí na šířku okna.
+/* stylelint-disable declaration-no-important -- přepis inline stylů colorboxu, viz komentář výše */
+#colorbox {
+	background-color: var(--me-color-white);
+	border-radius: var(--me-modal-radius);
+	box-shadow: var(--me-modal-shadow);
+	height: auto !important;
+	left: 50% !important;
+	max-width: calc(100vw - 2 * var(--me-modal-edge));
+	overflow: hidden;
+	position: fixed !important;
+	top: 50% !important;
+	transform: translate(-50%, -50%);
+}
+
+#colorbox :is(#cboxWrapper, #cboxContent, #cboxMiddleLeft, #cboxMiddleRight) {
+	height: auto !important;
+}
+
+// Colorbox dává #cboxLoadedContent inline šířku pro content-box (obsah bez paddingu), my máme border-box s paddingem,
+// proto by pole zůstala o dvojnásobek paddingu užší než modal. Šířku proto plní rodič.
+#colorbox #cboxLoadedContent {
+	height: auto !important;
+	max-height: calc(100dvh - 2 * var(--me-modal-edge));
+	overflow-y: auto !important;
+	width: auto !important;
+}
+/* stylelint-enable declaration-no-important */
+
+// Řádky wrapperu obsahují jen floaty, bez výšky z inline stylů by se zhroutily
+#colorbox #cboxWrapper {
+	max-width: 100%;
+	position: static; // colorbox ho staví absolutně, rodič by pak neměl výšku z obsahu
+
+	> div {
+		display: flow-root;
+	}
+}
+
+#colorbox :is(#cboxTopLeft, #cboxTopCenter, #cboxTopRight, #cboxBottomLeft, #cboxBottomCenter, #cboxBottomRight, #cboxMiddleLeft, #cboxMiddleRight) {
+	background: none;
+	border: 0;
+}
+
+#colorbox #cboxContent {
+	background-color: var(--me-color-white);
+	border: 0;
+	box-sizing: border-box;
+	margin: 0; // Shoptet nechává nahoře 32 px pro křížek, ten je u nás v rohu nad obsahem
+	max-width: 100%;
+	position: relative;
+}
+
+#colorbox #cboxLoadedContent {
+	box-sizing: border-box;
+	color: var(--me-color-text);
+	font-family: var(--me-font-body);
+	font-size: 16px;
+	margin: 0;
+	max-width: 100%;
+	padding: var(--me-modal-pad);
+}
+
+// Zavírací křížek vpravo nahoře, 44 px; původní text a ikonu nahrazuje CSS křížek
+#colorbox #cboxClose {
+	align-items: center;
+	background: transparent;
+	border: 0;
+	border-radius: 50%;
+	color: var(--me-color-primary);
+	cursor: pointer;
+	display: flex;
+	font-size: 0;
+	height: var(--me-modal-close);
+	justify-content: center;
+	line-height: 0;
+	margin: 0;
+	padding: 0;
+	position: absolute;
+	right: 8px;
+	top: 8px;
+	transition: background-color 0.2s;
+	width: var(--me-modal-close);
+	z-index: 2;
+
+	&::before,
+	&::after {
+		background-color: currentcolor;
+		border-radius: var(--me-radius-line);
+		content: '';
+		height: 2px;
+		inset: auto;
+		position: absolute;
+		transform: rotate(45deg);
+		width: 20px;
+	}
+
+	&::after {
+		transform: rotate(-45deg);
+	}
+
+	&:hover {
+		background-color: var(--me-color-surface);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--me-color-primary);
+	}
+}
+
+// ---------------------------------------------------------------- Obsah
+#cboxLoadedContent .content-modal {
+	padding: 0; // odsazení dává #cboxLoadedContent
+
+	h1 {
+		color: var(--me-color-primary);
+		font-family: var(--me-font-heading);
+		font-size: 24px;
+		font-weight: 700;
+		line-height: 1.2;
+		margin: 0 var(--me-modal-close) 16px 0; // vpravo místo pro křížek
+		text-transform: none;
+	}
+
+	p {
+		color: var(--me-color-muted);
+		font-size: 15px;
+		line-height: 1.5;
+		margin: 0 0 16px;
+	}
+}
+
+// Formulář dotazu: stejný vzhled jako formuláře webu (_page.scss), tokeny --me-form-*
+#cboxLoadedContent .product-question-form {
+	fieldset {
+		background: none;
+		border: 0;
+		margin: 0;
+		min-width: 0;
+		padding: 0;
+	}
+
+	.form-legend {
+		font-size: 14px;
+		margin: 0 0 12px;
+		text-align: left;
+	}
+
+	.form-group {
+		margin: 0 0 16px;
+	}
+
+	label {
+		color: var(--me-color-text);
+		display: block;
+		font-size: 15px;
+		font-weight: 600;
+		line-height: 1.3;
+		margin: 0 0 6px;
+	}
+
+	.required-asterisk::after,
+	.required-asterisk--before::before {
+		color: var(--me-color-error);
+	}
+
+	.form-control {
+		background-color: var(--me-color-white);
+		border: 1px solid var(--me-color-muted);
+		border-radius: var(--me-form-radius);
+		box-shadow: none;
+		box-sizing: border-box;
+		color: var(--me-color-text);
+		font-family: var(--me-font-body);
+		font-size: 16px;
+		height: auto;
+		line-height: 1.4;
+		min-height: var(--me-form-control);
+		padding: 10px 14px;
+		transition:
+			border-color 0.2s,
+			box-shadow 0.2s;
+		width: 100%;
+
+		&:focus {
+			border-color: var(--me-color-fresh-strong);
+			box-shadow: 0 0 0 1px var(--me-color-fresh-strong); // s rámečkem 2 px plná linka (5,1:1)
+			outline: 2px solid transparent;
+		}
+	}
+
+	textarea.form-control {
+		min-height: 120px;
+		resize: vertical;
+	}
+
+	.form-control.error-field,
+	.form-control.js-error-field {
+		border-color: var(--me-color-error);
+		box-shadow: 0 0 0 1px var(--me-color-error);
+	}
+
+	.msg-error,
+	.js-validator-msg {
+		color: var(--me-color-error);
+		font-size: 14px;
+		margin-top: 6px;
+	}
+
+	.consents .label,
+	.consents p {
+		color: var(--me-color-muted);
+		font-size: 14px;
+		font-weight: 400;
+		line-height: 1.5;
+		margin: 0;
+	}
+
+	.consents a {
+		color: var(--me-color-fresh-strong);
+		text-underline-offset: 3px;
+	}
+
+	.submit-wrapper {
+		margin: 20px 0 0;
+	}
+
+	.submit-wrapper .btn {
+		@include pill-button(var(--me-form-control), 32px);
+
+		background-color: var(--me-color-fresh-strong);
+		box-shadow: none;
+		color: var(--me-color-white);
+		letter-spacing: 0;
+		text-transform: none;
+		transition: background-color 0.2s;
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--me-color-primary);
+			color: var(--me-color-white);
+		}
+
+		&:focus-visible {
+			outline: var(--me-focus-outline);
+			outline-offset: var(--me-focus-offset);
+		}
+	}
+}
+
+// Možnosti doručení: řádek = logo dopravce | název | cena (zarovnaná vpravo), oddělovač mezi řádky.
+// Řádek bez loga (Osobní odběr) nechá název od levého okraje.
+#cboxLoadedContent .shipping-options-popup {
+	.shipping-row {
+		align-items: center;
+		border-top: 1px solid var(--me-color-border);
+		column-gap: 16px;
+		display: grid;
+		grid-template-columns: var(--me-modal-logo-width) minmax(0, 1fr) auto;
+		padding: var(--me-modal-row-pad) 0;
+
+		&:last-of-type {
+			border-bottom: 1px solid var(--me-color-border);
+		}
+
+		&:not(:has(.payment-logo)) .payment-info {
+			grid-column: 1 / 3;
+		}
+	}
+
+	.payment-logo {
+		display: flex;
+		grid-column: 1;
+		grid-row: 1;
+
+		img {
+			height: var(--me-modal-logo-height);
+			max-width: 100%;
+			object-fit: contain;
+			object-position: left center;
+			width: var(--me-modal-logo-width);
+		}
+	}
+
+	.payment-info {
+		display: block;
+		grid-column: 2;
+		grid-row: 1;
+		max-width: none; // Classic omezuje na calc(100% - 125px) pro vlastní rozložení řádku
+		min-width: 0;
+		width: auto;
+	}
+
+	.shipping-billing-name {
+		color: var(--me-color-text);
+		font-weight: 600;
+		text-transform: none;
+	}
+
+	.payment-shipping-price {
+		color: var(--me-color-primary);
+		grid-column: 3;
+		grid-row: 1;
+		font-variant-numeric: tabular-nums;
+		font-weight: 700;
+		text-align: right;
+		white-space: nowrap;
+	}
+
+	.payment-shipping-price.for-free {
+		color: var(--me-color-fresh-strong);
+	}
+
+	.extra {
+		color: var(--me-color-muted);
+		font-size: 14px;
+		margin-top: 12px;
+
+		strong {
+			color: var(--me-color-fresh-strong);
+		}
+	}
+}
+
+@media (width <= 575px) {
+	#colorbox #cboxLoadedContent {
+		padding: var(--me-modal-pad-mobile);
+	}
+
+	#cboxLoadedContent .content-modal h1 {
+		font-size: 22px;
+	}
+
+	#cboxLoadedContent .shipping-options-popup .shipping-row {
+		column-gap: 12px;
+		grid-template-columns: var(--me-modal-logo-width-mobile) minmax(0, 1fr) auto;
+	}
+}
