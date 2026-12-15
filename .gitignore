@@ -20,3 +20,7 @@ tests/reports/
 # Generátor produktových fotek: pracovní soubory a kopie pro nahrání do adminu
 tools/product-images/.work/
 tools/product-images/upload/
+
+# Pracovní poznámky (lokální, do veřejného repa nepatří)
+TODO.md
+docs/shop-map.md

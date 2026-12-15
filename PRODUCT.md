@@ -33,7 +33,7 @@ Positioning fiktivní značky (laboratorně testované šarže, přesné dávky,
 - Živý e-shop: https://832694.myshoptet.com. Kód: GitHub Despeerado/BioForge.
 - Obsah se spravuje v adminu Shoptetu (WYSIWYG TinyMCE 4.6); obsahové bloky `me-*` jsou v `content/`.
 - Vývoj přes proxy živého e-shopu (`npm run dev`), testy Vitest a Playwright, release tagem a přepnutím verze loaderu v HTML slotu.
-- Mapa e-shopu: `docs/shop-map.md`, rozhodnutí: `docs/decisions.md`, úkoly: `TODO.md`.
+- DOM šablony a platformní pasti: `docs/shoptet-dom.md`, rozhodnutí: `docs/decisions.md`.
 
 ## Capabilities and Constraints
 

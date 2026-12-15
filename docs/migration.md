@@ -19,4 +19,4 @@ Postup obnovy krok za krokem: `~/Desktop/BioForge/backup/2026-12-11/RESTORE.md`.
 - Loader: `scripts/loader.mjs` (verze z `package.json`, cesty písem šablony), tag a `dist/` musí být na GitHubu.
 - Testy: `tests/sweep.config.json` (cesty, produkty `whey-80`, `d3-k2`, `arasidove-maslo`), `tests/e2e/prod.spec.ts` (verze loaderu na živém webu).
 - Obsah: odkazy a práh dopravy v `content/*.html`.
-- Dokumentace: `docs/shop-map.md` (ID, projectId 832694).
+- Dokumentace: `docs/shoptet-dom.md` (DOM šablony, třídy body).

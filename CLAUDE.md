@@ -1,6 +1,6 @@
 # BioForge (my_eshop): instrukce pro Claude
 
-Vlastní frontend vrstva (TypeScript, SCSS, vanilla, Embla) nad Shoptet e-shopem, tarif Free, šablona Classic 11, téma doplňky stravy. Živě: https://832694.myshoptet.com. Repo: GitHub Despeerado/BioForge (loader z jsDelivr, na živém e-shopu je zatím v0.1.0). Mapa e-shopu: `docs/shop-map.md`. Rozhodnutí: `docs/decisions.md`. Otevřené úkoly: `TODO.md`. Bloky pro admin: `content/README.md`. Odpovídej česky, bez em dash.
+Vlastní frontend vrstva (TypeScript, SCSS, vanilla, Embla) nad Shoptet e-shopem, tarif Free, šablona Classic 11, téma doplňky stravy. Živě: https://832694.myshoptet.com. Repo: GitHub Despeerado/BioForge (loader z jsDelivr, na živém e-shopu je zatím v0.1.0). DOM šablony a platformní pasti: `docs/shoptet-dom.md`. Mapa e-shopu a admin: `docs/shop-map.md` (lokální, neverzováno). Rozhodnutí: `docs/decisions.md`. Otevřené úkoly: `TODO.md` (lokální, neverzováno). Bloky pro admin: `content/README.md`. Odpovídej česky, bez em dash.
 
 ## Příkazy
 
