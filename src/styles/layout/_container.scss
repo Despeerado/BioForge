@@ -35,3 +35,17 @@
 		margin-inline: 0;
 	}
 }
+
+// Patička vždy dole: na krátké stránce (např. prázdná stránka bez obsahu) by jinak pod ní zůstal bílý pruh.
+// #footer je poslední potomek .overall-wrapper, sloupcový flex ho okrajem auto dorazí ke spodku viewportu.
+// border-box kvůli mobilnímu padding-top (50 px pod fixní lištou), jinak by stránka přetekla o tuto výšku.
+.overall-wrapper {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	min-block-size: 100dvh;
+}
+
+.overall-wrapper > #footer {
+	margin-block-start: auto;
+}

@@ -1,3 +1,22 @@
+@use '../base/mixins' as *;
+
+// Lupa pro stav před JS (maska ze stejné cesty jako createIcon('search') v header-actions.ts)
+$folder-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linejoin='round'%3E%3Cpath d='M3 6.5A1.5 1.5 0 0 1 4.5 5h4.2l2 2.2h8.8A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z'/%3E%3C/svg%3E");
+
+@mixin whisperer-heading {
+	color: var(--me-color-muted);
+	font-size: 12px;
+	font-weight: 700;
+	left: 12px;
+	letter-spacing: 0.08em;
+	pointer-events: none;
+	position: absolute;
+	text-transform: uppercase;
+	top: -22px;
+}
+
+$search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13z'/%3E%3Cpath d='M15.3 15.3 20 20'/%3E%3C/svg%3E");
+
 // Vyhledávání v hlavičce: pilulka s jemným okrajem a pozadím surface, kulaté tlačítko s lupou uvnitř.
 // Fokus bere fieldset přes :focus-within (obrys inputu je vypnutý, jeho roli přebírá prstenec ve fresh).
 // Našeptávač Shoptetu (.search-whisperer) se vkládá do .search-form a zůstává nedotčený, jen dostane
@@ -27,7 +46,7 @@
 		&:focus-within {
 			background-color: var(--me-color-white);
 			border-color: var(--me-color-fresh);
-			box-shadow: 0 0 0 4px var(--me-color-focus-ring);
+			box-shadow: 0 0 0 1px var(--me-color-fresh); // s rámečkem 2 px plná linka (4,35:1)
 		}
 	}
 
@@ -39,7 +58,7 @@
 		color: var(--me-color-text);
 		flex: 1 1 auto;
 		font-size: 16px; // pod 16 px by iOS Safari při fokusu přiblížil stránku
-		height: 44px;
+		height: var(--me-header-control);
 		min-width: 0;
 		outline: 0;
 		padding: 0 8px 0 20px;
@@ -83,25 +102,273 @@
 		.me-icon {
 			display: block;
 		}
+
+		// Před JS (a bez něj): text tlačítka zůstává pro čtečky, vizuálně ho nahrazuje lupa jako po JS
+		&:not(:has(.me-icon)) {
+			font-size: 0;
+
+			&::before {
+				background-color: currentcolor;
+				content: '';
+				display: block;
+				height: var(--me-header-icon);
+				mask: $search-icon center / contain no-repeat;
+				width: var(--me-header-icon);
+			}
+		}
 	}
 
 	// Text tlačítka zůstává pro čtečky a SEO, vizuálně se nahrazuje lupou
 	.me-search-submit-text {
-		block-size: 1px;
-		clip-path: inset(50%);
-		inline-size: 1px;
-		overflow: hidden;
-		position: absolute;
-		white-space: nowrap;
+		@include visually-hidden(true);
 	}
 
+	// Našeptávač (nativní Ajax Shoptetu): panel pod polem, sekce Kategorie / Články / Produkty s nadpisy z CSS,
+	// řádky s hover a klávesovým stavem, zvýraznění shody (mark) a odkaz na všechny výsledky doplňuje
+	// src/components/search-whisperer.ts. Data (cena, dostupnost) jsou jen nativní, nic se nedoplňuje.
 	.search-whisperer {
-		border-radius: 16px;
-		border-width: 1px;
+		background-color: var(--me-color-white);
+		border: 1px solid var(--me-color-border);
+		border-radius: var(--me-radius-xl);
 		box-shadow: var(--me-shadow-popup);
+		box-sizing: border-box;
 		left: 0; // leží ve fieldsetu (static), bez left by se posunul o jeho okraj a odsazení
 		margin-top: 8px;
-		overflow: hidden;
+		max-height: min(70vh, 640px);
+		overflow: hidden auto;
+		padding: 8px;
 		top: 100%;
+
+		&[data-me-closed] {
+			display: none;
+		}
+	}
+
+	.search-whisperer-documents {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+
+	.search-whisperer-document {
+		align-items: center;
+		border-radius: var(--me-form-radius);
+		color: var(--me-color-text);
+		display: flex;
+		font-size: 15px;
+		gap: 12px;
+		line-height: 1.3;
+		min-height: 44px;
+		padding: 8px 12px;
+		position: relative;
+		text-decoration: none;
+		transition: background-color 0.15s;
+
+		> span {
+			font-weight: 500;
+			min-width: 0;
+		}
+
+		// Štítek "Článek" (nativní em), u kategorií prázdná ikona složky
+		em {
+			background: none;
+			color: var(--me-color-muted);
+			flex: 0 0 auto;
+			font-size: 12px;
+			font-style: normal;
+			font-weight: 600;
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+		}
+
+		em:empty {
+			background-color: var(--me-color-fresh-strong);
+			height: 18px;
+			mask: $folder-icon center / contain no-repeat;
+			width: 18px;
+
+			&::before,
+			&::after {
+				content: none;
+			}
+		}
+	}
+
+	// Nadpisy sekcí: pseudoprvek před první položkou sekce, mimo klikací plochu odkazu
+	.search-whisperer-category:first-child,
+	.search-whisperer-category + .search-whisperer-document:not(.search-whisperer-category),
+	.search-whisperer-document:first-child:not(.search-whisperer-category) {
+		margin-top: 30px;
+
+		&::before {
+			@include whisperer-heading;
+		}
+	}
+
+	.search-whisperer-category:first-child::before {
+		content: 'Kategorie' / '';
+	}
+
+	.search-whisperer-category + .search-whisperer-document:not(.search-whisperer-category)::before,
+	.search-whisperer-document:first-child:not(.search-whisperer-category)::before {
+		content: 'Články' / '';
+	}
+
+	.search-whisperer-products {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		position: relative;
+
+		&::before {
+			@include whisperer-heading;
+
+			content: 'Produkty' / '';
+			display: block;
+			padding: 14px 12px 4px;
+			position: static;
+		}
+
+		li {
+			border: 0;
+			margin: 0;
+			padding: 0;
+		}
+
+		li a {
+			align-items: center;
+			border-radius: var(--me-form-radius);
+			color: var(--me-color-text);
+			display: flex;
+			gap: 14px;
+			padding: 8px 12px;
+			text-decoration: none;
+			transition: background-color 0.15s;
+		}
+	}
+
+	.search-whisperer-image {
+		background-color: var(--me-color-surface);
+		border-radius: var(--me-form-radius);
+		flex: 0 0 56px;
+		height: 56px;
+		overflow: hidden;
+		padding: 0;
+		width: 56px;
+
+		img {
+			display: block;
+			height: 100%;
+			object-fit: contain;
+			width: 100%;
+		}
+	}
+
+	.search-whisperer .p-info {
+		flex: 1 1 auto;
+		min-width: 0;
+		padding: 0;
+	}
+
+	.search-whisperer .p-name {
+		color: var(--me-color-text);
+		display: block;
+		font-size: 15px;
+		font-weight: 600;
+		line-height: 1.3;
+	}
+
+	.search-whisperer .p-availability {
+		display: block;
+		font-size: 13px;
+		margin-top: 2px;
+	}
+
+	.search-whisperer .price {
+		color: var(--me-color-primary);
+		flex: 0 0 auto;
+		font-family: var(--me-font-heading);
+		font-size: 16px;
+		font-weight: 700;
+		margin: 0;
+		padding: 0;
+		position: static;
+		white-space: nowrap;
+		width: auto;
+	}
+
+	// Hover a klávesnice: stejný stav
+	.search-whisperer-document:hover,
+	.search-whisperer-products li a:hover,
+	.search-whisperer-document:focus-visible,
+	.search-whisperer-products li a:focus-visible,
+	.me-whisperer__all:hover,
+	.me-whisperer__all:focus-visible {
+		background-color: var(--me-color-surface-fresh);
+		outline: 0;
+	}
+
+	.search-whisperer-document:focus-visible,
+	.search-whisperer-products li a:focus-visible,
+	.me-whisperer__all:focus-visible {
+		box-shadow: inset 0 0 0 2px var(--me-color-primary);
+	}
+
+	.me-whisperer__mark {
+		background-color: var(--me-color-highlight);
+		border-radius: var(--me-radius-hairline);
+		color: inherit;
+		padding: 0 1px;
+	}
+
+	.me-whisperer__all {
+		align-items: center;
+		border-radius: var(--me-form-radius);
+		border-top: 1px solid var(--me-color-border);
+		color: var(--me-color-primary);
+		display: flex;
+		font-size: 15px;
+		font-weight: 700;
+		justify-content: center;
+		margin-top: 6px;
+		min-height: 48px;
+		text-decoration: none;
+
+		&::after {
+			content: '→';
+			margin-inline-start: 8px;
+		}
+	}
+}
+
+// Mobil: našeptávač přes šířku obrazovky pod hlavičkou, menší miniatury
+@media (width <= 767px) {
+	#header .search-form .search-whisperer {
+		border-radius: var(--me-radius-lg);
+		max-height: 60vh;
+	}
+
+	#header .search-form .search-whisperer-image {
+		flex-basis: 48px;
+		height: 48px;
+		width: 48px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#header .search-form .search-whisperer-document,
+	#header .search-form .search-whisperer-products li a {
+		transition: none;
+	}
+}
+
+// Před JS placeholder nahradí komponenta jiným textem, do té doby je neviditelný (po JS nese html data-my-eshop).
+// Bez JS se pravidlo neuplatní (scripting: none).
+@media (scripting: enabled) {
+	html:not([data-my-eshop]) #header .search-form .search-input::placeholder {
+		color: transparent;
 	}
 }

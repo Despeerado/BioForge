@@ -2,6 +2,7 @@
 // (odkaz, poslední úroveň bez odkazu, jen span[itemprop=name]), mezi nimi skrytý .navigation-bullet. Odsazení dává
 // kontejner (.breadcrumbs-wrapper je .container), proto se ruší záporný okraj a boční padding odkazů.
 $breadcrumb-icon-size: 16px;
+$breadcrumb-target-size: 24px;
 $breadcrumb-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E");
 $breadcrumb-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11.5L12 4l9 7.5'/%3E%3Cpath d='M5.5 10v10h13V10'/%3E%3Cpath d='M10 20v-6h4v6'/%3E%3C/svg%3E");
 
@@ -54,7 +55,7 @@ $breadcrumb-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 	}
 
 	a {
-		border-radius: 4px;
+		border-radius: var(--me-radius-hairline);
 		height: auto;
 		line-height: inherit;
 		min-height: 0;
@@ -83,20 +84,24 @@ $breadcrumb-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 // Domovská ikona: nativní ikona z ::before/::after se nahradí maskou, text "Domů" zůstává pro čtečky (.sr-only)
 // #navigation-first: Classic nastavuje odkazu domů odsazení pravidlem s vyšší specificitou
 .breadcrumbs-wrapper #navigation-first a.navigation-home-icon {
-	height: $breadcrumb-icon-size;
+	// Klikací plocha 24 px (WCAG 2.5.8): odkaz je větší než ikona, záporný okraj drží původní velikost v layoutu
+	// (účaří a odsazení drobečků se nemění), ikona 16 px je uvnitř vycentrovaná
+	flex: none;
+	height: $breadcrumb-target-size;
+	margin: calc(($breadcrumb-icon-size - $breadcrumb-target-size) / 2);
 	padding: 0;
 	position: relative;
-	width: $breadcrumb-icon-size;
+	width: $breadcrumb-target-size;
 
 	&::before {
 		background-color: currentcolor;
 		border: 0;
 		content: '';
 		height: $breadcrumb-icon-size;
-		left: 0;
+		left: calc(($breadcrumb-target-size - $breadcrumb-icon-size) / 2);
 		mask: $breadcrumb-home center / contain no-repeat;
 		position: absolute;
-		top: 0;
+		top: calc(($breadcrumb-target-size - $breadcrumb-icon-size) / 2);
 		transform: none;
 		width: $breadcrumb-icon-size;
 	}

@@ -1,3 +1,5 @@
+@use '../base/mixins' as *;
+
 // Hlavní menu kategorií (Classic 11): `nav#navigation > .navigation-in > ul.menu-level-1`, podmenu `ul.menu-level-2`.
 // Desktop (od 768 px): bílý pruh s linkami, odkazy s podtržením při hover/fokusu/aktivní kategorii, podmenu jako
 // bílý panel pod položkou. Mobil (do 767 px): off-canvas panel z pravé strany, otevírá ho burger v hlavičce.
@@ -23,8 +25,20 @@
 		background-color: var(--me-color-white);
 	}
 
+	// Zavřený drawer nesmí být v pořadí Tabu: visibility se přepne až po dojetí zavírací animace Classicu (0,3 s)
+	#navigation {
+		transition:
+			all 0.3s ease-out,
+			visibility 0s linear 0.3s;
+		visibility: hidden;
+	}
+
 	.navigation-window-visible #navigation {
 		box-shadow: var(--me-shadow-drawer);
+		transition:
+			all 0.3s ease-out,
+			visibility 0s;
+		visibility: visible;
 	}
 
 	#navigation .navigation-in {
@@ -201,7 +215,7 @@
 	// Podtržení: animované roztažení zleva
 	#navigation .navigation-in > ul > li > a b::after {
 		background-color: var(--me-color-fresh);
-		border-radius: 2px 2px 0 0;
+		border-radius: var(--me-radius-line) var(--me-radius-line) 0 0;
 		bottom: 0;
 		content: '';
 		height: var(--me-nav-underline);
@@ -224,7 +238,7 @@
 	#navigation .navigation-in > ul > li > a:focus-visible {
 		outline: 2px solid var(--me-color-primary);
 		outline-offset: -6px;
-		border-radius: 8px;
+		border-radius: var(--me-radius-sm);
 	}
 
 	// "Veškerý sortiment": ikona mřížky před textem (maska, barva z currentcolor)
@@ -251,7 +265,7 @@
 	#navigation .navigation-in ul.menu-level-2 {
 		background-color: var(--me-color-white);
 		border: 1px solid var(--me-color-border);
-		border-radius: 14px;
+		border-radius: var(--me-radius-lg);
 		box-shadow: var(--me-shadow-popup);
 		box-sizing: border-box;
 		left: 0;
@@ -301,7 +315,7 @@
 
 	#navigation .navigation-in > ul > li.ext > ul > li > div > a,
 	#navigation .navigation-in > ul > li.ext > ul > li > a:not([aria-hidden='true']) {
-		border-radius: 8px;
+		border-radius: var(--me-radius-sm);
 		box-sizing: border-box;
 		color: var(--me-color-text);
 		display: block;
@@ -341,14 +355,19 @@
 // Tlačítko "Více" (burger vpravo): Shoptet ho zobrazí jen tehdy, když se položky nevejdou (`.visible`).
 // Obsahuje kopie přetékajících položek, proto dostane stejný vzhled panelu jako podmenu.
 @media (width >= 768px) {
+	// Shoptet kotví tlačítko na pravý okraj .navigation-wrapper (right: 0), tedy do bočního odsazení kontejneru,
+	// a nad hranu obsahu přesahovalo o gutter. Odsazení ho vrací na hranu obsahu.
 	.navigation-wrapper .menu-helper {
 		color: var(--me-color-primary);
 		font-family: var(--me-font-body);
 		height: var(--me-nav-height);
+		right: var(--me-container-gutter);
 	}
 
 	.navigation-wrapper .menu-helper::after {
-		border-radius: 10px;
+		background-color: transparent; // šablona dává tlačítku tmavé pozadí, ikona v primary by na něm zanikla
+		border: 1px solid var(--me-color-border);
+		border-radius: var(--me-form-radius);
 		color: var(--me-color-primary);
 		font-size: 20px;
 		height: 40px;
@@ -375,7 +394,7 @@
 	.navigation-wrapper .menu-helper > ul {
 		background-color: var(--me-color-white);
 		border: 1px solid var(--me-color-border);
-		border-radius: 14px;
+		border-radius: var(--me-radius-lg);
 		box-shadow: var(--me-shadow-popup);
 		box-sizing: border-box;
 		padding: 8px;
@@ -388,12 +407,15 @@
 
 	.navigation-wrapper .menu-helper > ul > li > a,
 	.navigation-wrapper .menu-helper .menu-level-2 a {
-		border-radius: 8px;
-		color: var(--me-color-primary);
+		border-radius: var(--me-radius-sm);
 		font-size: 15px;
-		font-weight: 600;
 		padding: 11px 14px;
 		text-decoration: none;
+	}
+
+	.navigation-wrapper .menu-helper > ul > li > a {
+		color: var(--me-color-primary);
+		font-weight: 600;
 	}
 
 	.navigation-wrapper .menu-helper .menu-level-2 a {
@@ -430,6 +452,133 @@
 @media (prefers-reduced-motion: reduce) {
 	#navigation .navigation-in > ul > li > a b::after,
 	#navigation .submenu-arrow::after {
+		transition: none;
+	}
+}
+
+// Promo dlaždice se přidává JS (main-menu.ts) do všech podmenu; mimo mega menu a v "Více" je skrytá.
+#navigation .navigation-in > ul > li.ext > ul > li.me-mega-promo,
+.navigation-wrapper .menu-helper .me-mega-promo {
+	display: none;
+}
+
+// Mega menu (desktop od 1200 px): panel přes celou šířku obsahu, vlevo podkategorie ve sloupcích, vpravo promo
+// dlaždice na plné barvě značky (bez gradientu). Od 768 do 1199 px zůstává jednoduchý sloupcový panel pod položkou.
+// Položka li.ext přestává být kotvou (static), panel se kotví k .navigation-in (absolute, šířka obsahu).
+@media (width >= 1200px) {
+	#navigation .navigation-in > ul > li.ext {
+		position: static;
+	}
+
+	#navigation .navigation-in ul.menu-level-2 {
+		border-radius: 0 0 var(--me-radius-2xl) var(--me-radius-2xl);
+		border-top: 0;
+		box-sizing: border-box;
+		column-gap: 32px;
+		grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(280px, 380px);
+		grid-auto-rows: min-content;
+		left: 0;
+		min-width: 0;
+		padding: 28px 32px 32px;
+		width: 100%;
+	}
+
+	.submenu-visible #navigation .navigation-in > ul > li.ext.exp > ul,
+	#navigation .navigation-in > ul > li.ext:focus-within:not([data-me-closed]) > ul {
+		display: grid;
+	}
+
+	#navigation .navigation-in > ul > li.ext > ul > li:not(.me-mega-promo) {
+		grid-column: auto;
+	}
+
+	// Lichý počet podkategorií: poslední zabere celý řádek, v mřížce nezůstane prázdná buňka (promo je poslední li)
+	#navigation .navigation-in > ul > li.ext > ul > li:not(.me-mega-promo):nth-last-child(2):nth-child(odd) {
+		grid-column: 1 / 3;
+	}
+
+	// Podkategorie: větší typografie, šipka se odsune při hoveru
+	#navigation .navigation-in > ul > li.ext > ul > li > div > a,
+	#navigation .navigation-in > ul > li.ext > ul > li > a:not([aria-hidden='true']) {
+		font-family: var(--me-font-heading);
+		font-size: 18px;
+		font-weight: 600;
+		padding: 14px;
+	}
+
+	#navigation .navigation-in > ul > li.ext > ul > li > div > a span::after {
+		content: '→';
+		display: inline-block;
+		margin-inline-start: 8px;
+		opacity: 0;
+		transform: translateX(-4px);
+		transition:
+			opacity 0.15s,
+			transform 0.15s;
+	}
+
+	#navigation .navigation-in > ul > li.ext > ul > li > div > a:hover span::after,
+	#navigation .navigation-in > ul > li.ext > ul > li > div > a:focus-visible span::after {
+		opacity: 1;
+		transform: none;
+	}
+
+	// Promo dlaždice
+	#navigation .navigation-in > ul > li.ext > ul > li.me-mega-promo {
+		@include brand-flat;
+
+		align-content: end;
+		border-radius: var(--me-radius-lg);
+		display: grid;
+		gap: 10px;
+		grid-column: 3;
+		grid-row: 1 / span 6;
+		min-height: 200px;
+		padding: 24px;
+	}
+
+	.me-mega-promo__title {
+		font-family: var(--me-font-heading);
+		font-size: 24px;
+		font-weight: 700;
+		line-height: 1.15;
+	}
+
+	.me-mega-promo__text {
+		color: var(--me-brand-gradient-muted);
+		font-size: 15px;
+		line-height: 1.4;
+	}
+
+	#navigation .navigation-in > ul > li.ext > ul > li.me-mega-promo > a.me-mega-promo__link {
+		align-items: center;
+		background-color: var(--me-color-white);
+		border-radius: var(--me-radius-pill);
+		color: var(--me-color-primary);
+		display: inline-flex;
+		font-size: 15px;
+		font-weight: 700;
+		justify-self: start;
+		margin-top: 6px;
+		min-height: 44px;
+		padding: 0 22px;
+		transition: background-color 0.15s;
+		width: auto;
+	}
+
+	#navigation .navigation-in > ul > li.ext > ul > li.me-mega-promo > a.me-mega-promo__link:hover {
+		background-color: var(--me-color-surface-fresh);
+	}
+
+	#navigation .navigation-in > ul > li.ext > ul > li.me-mega-promo > a.me-mega-promo__link:focus-visible {
+		outline: 2px solid var(--me-color-white);
+		outline-offset: 3px;
+	}
+}
+
+@media (width >= 1200px) and (prefers-reduced-motion: reduce) {
+	#navigation .navigation-in > ul > li.ext > ul > li > div > a span::after,
+	#navigation .navigation-in > ul > li.ext > ul > li.me-mega-promo > a.me-mega-promo__link {
 		transition: none;
 	}
 }

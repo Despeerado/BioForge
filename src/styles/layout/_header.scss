@@ -2,7 +2,8 @@
 // Selektory kopírují řetězec Shoptetu (#header .site-name a.text-logo ...), aby přepis vyhrál pořadím
 // a ne !important. Mobilní pravidla Shoptetu jsou v :where(), takže je vyhrajeme i bez ní.
 
-// Logo: textový název, Exo 2 v primary, výrazně větší než původních 27 px
+// Logo: obrázek z administrace (Editor vzhledu > Záhlaví), níže jen mobilní úprava. Textový název
+// (a.text-logo) zůstává jako záloha bez obrázku: Exo 2 v primary, výrazně větší než původních 27 px
 #header .site-name a.text-logo {
 	color: var(--me-color-primary);
 	padding-block: 0;
@@ -28,7 +29,7 @@
 	}
 
 	#header .site-name a.text-logo .header__title {
-		font-size: 34px; // na tabletu by logo 40 px ukrojilo místo vyhledávání
+		font-size: 32px; // na tabletu by logo 40 px ukrojilo místo vyhledávání
 	}
 
 	#header .site-name-wrapper {
@@ -78,6 +79,23 @@
 	}
 
 	#header .site-name a.text-logo .header__title {
-		font-size: 30px;
+		font-size: 28px;
+	}
+
+	// Obrázkové logo z administrace (tmavý nápis) by na zelené liště zaniklo: bílá jednobarevná verze.
+	// Shoptet dává obrázku max-height 60 px, na mobilu se vejde do lišty 42 px.
+	#header .site-name a img {
+		filter: brightness(0) invert(1);
+	}
+}
+
+// Úzké telefony: logo by se přes ikonu Oblíbené překrylo, zmenší se tak, aby zbyla mezera aspoň 8 px
+@media (width < 360px) {
+	#header .site-name a.text-logo .header__title {
+		font-size: 22px;
+	}
+
+	#header .site-name a img {
+		max-width: 96px;
 	}
 }

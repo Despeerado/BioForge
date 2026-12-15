@@ -1,0 +1,603 @@
+@use '../base/mixins' as *;
+
+// Křížek tlačítka Odebrat: maska z SVG místo ikonového písma Shoptetu (ikona se tam v okně nevykreslí spolehlivě)
+$remove-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
+
+// Rozbalovací okna v hlavičce: košík (#cart-widget) a přihlášení (#login). Nativní DOM Shoptetu zůstává,
+// komponenta src/components/cart-widget.ts jen doplní součet a v prázdném košíku přepne tlačítko.
+// Okna leží v `.user-action` (mimo #header), proto selektory začínají `.user-action`: přebijí pravidla Classicu
+// bez !important. Plocha je bílá s rámečkem a stínem --me-shadow-popup, bez gradientu a karet v kartách.
+// Html má v Shoptetu 10 px, proto px. Polohu a šipku přihlášení nastavuje layout/_header-actions.scss.
+
+// ---------------------------------------------------------------- Společné: plocha a šipka
+// Přihlášení: kartu tvoří vnitřek (okno samo nese jen odsazení pro šipku), košík je karta sám.
+.user-action .popup-widget.cart-widget,
+.user-action .popup-widget.login-widget .popup-widget-inner {
+	background-color: var(--me-color-white);
+	border: 1px solid var(--me-color-border);
+	border-radius: var(--me-popup-radius);
+	box-shadow: var(--me-shadow-popup);
+	box-sizing: border-box;
+	color: var(--me-color-text);
+	font-family: var(--me-font-body);
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.user-action .popup-widget {
+	@media (width >= 768px) {
+		width: var(--me-popup-width);
+	}
+
+	// Šipka míří na ikonu v hlavičce: otočený čtverec s rámečkem jen na vnější hraně
+	&::before {
+		background-color: var(--me-color-white);
+		border-left: 1px solid var(--me-color-border);
+		border-top: 1px solid var(--me-color-border);
+		box-sizing: border-box;
+		height: 16px;
+		transform: rotate(45deg);
+		width: 16px;
+	}
+}
+
+.user-action .popup-widget.cart-widget::before {
+	right: 52px;
+	top: -9px;
+}
+
+.user-action .popup-widget.login-widget::before {
+	top: 10px;
+}
+
+// ---------------------------------------------------------------- Košík
+.user-action .popup-widget.cart-widget {
+	// Hlavní plocha: seznam se posouvá, součet a tlačítko zůstávají vidět
+	.cart-widget-inner {
+		background: transparent;
+		border: 0;
+		padding: 0;
+	}
+
+	.loader-overlay {
+		border-radius: var(--me-popup-radius);
+	}
+
+	.cart-widget-products {
+		@media (width >= 768px) {
+			max-height: var(--me-popup-list-max);
+			overflow-y: auto;
+		}
+	}
+
+	.cart-widget-products-inner {
+		padding: 4px var(--me-popup-pad);
+	}
+
+	// Položka: miniatura vlevo, vpravo název s variantou a cenou, pod ním množství. Shoptet dává buňky tabulky.
+	.cart-widget-product[data-micro='cartItem'] {
+		align-items: start;
+		border: 0;
+		border-bottom: 1px solid var(--me-color-border);
+		display: grid;
+		gap: 8px 12px;
+		grid-template-areas:
+			'image name name delete'
+			'image amount unit delete';
+		grid-template-columns: var(--me-popup-thumb) max-content 1fr var(--me-popup-remove);
+		padding: 14px 0;
+		width: auto;
+
+		&:last-child {
+			border-bottom: 0;
+		}
+	}
+
+	.cart-widget-product-image,
+	.cart-widget-product-amount,
+	.cart-widget-product-unit,
+	.cart-widget-product-name,
+	.cart-widget-product-delete {
+		height: auto;
+		padding: 0;
+		vertical-align: top;
+		width: auto;
+	}
+
+	.cart-widget-product-image {
+		grid-area: image;
+
+		a {
+			align-items: center;
+			background-color: var(--me-card-surface);
+			border-radius: var(--me-radius-sm);
+			display: flex;
+			height: var(--me-popup-thumb);
+			justify-content: center;
+			width: var(--me-popup-thumb);
+		}
+
+		img {
+			display: block;
+			height: 100%;
+			object-fit: contain;
+			padding: 8px;
+			width: 100%;
+		}
+	}
+
+	.cart-widget-product-name {
+		grid-area: name;
+		min-width: 0;
+
+		strong {
+			display: block;
+			font-size: 15px;
+			font-weight: 600;
+			line-height: 1.3;
+		}
+
+		a {
+			color: var(--me-color-text);
+			font-size: inherit;
+			font-weight: inherit;
+			text-decoration: none;
+
+			&:hover {
+				color: var(--me-color-fresh-strong);
+				text-decoration: underline;
+				text-underline-offset: 3px;
+			}
+
+			&:focus-visible {
+				outline: 2px solid var(--me-color-primary);
+				outline-offset: 2px;
+			}
+		}
+
+		// Cena řádku (Shoptet ji dává jako holý span za název)
+		> span:not(.cart-widget-product-variant) {
+			color: var(--me-color-primary);
+			display: block;
+			font-size: 16px;
+			font-weight: 600;
+			line-height: 1.2;
+			margin-top: 6px;
+		}
+	}
+
+	.cart-widget-product-variant {
+		color: var(--me-color-muted);
+		display: block;
+		font-size: 14px;
+		font-weight: 400;
+		line-height: 1.4;
+		margin-top: 2px;
+	}
+
+	.cart-widget-product-amount {
+		grid-area: amount;
+		padding: 0;
+	}
+
+	.cart-widget-product-amount .quantity {
+		@include quantity-box(var(--me-cart-field-border), var(--me-radius-sm), inline-flex, var(--me-popup-step));
+
+		padding: 0;
+
+		// Prázdné kotvy bublin Shoptetu nesmí zabírat místo
+		.increase-tooltip,
+		.decrease-tooltip {
+			height: 100%;
+			pointer-events: none;
+			position: absolute;
+			top: 0;
+			width: 20px;
+		}
+
+		.increase-tooltip {
+			right: 0;
+		}
+
+		.decrease-tooltip {
+			left: 0;
+		}
+
+		label {
+			display: block;
+			margin: 0;
+			order: 2;
+		}
+
+		.amount {
+			@include quantity-amount(36px);
+
+			font-family: var(--me-font-body);
+			font-size: 15px;
+		}
+
+		.increase,
+		.decrease {
+			@include quantity-step;
+
+			flex: none;
+			font-size: 18px;
+			min-width: var(--me-popup-step);
+			width: var(--me-popup-step);
+		}
+
+		.increase__sign,
+		.decrease__sign {
+			@include quantity-sign;
+
+			font-size: 18px;
+		}
+
+		.decrease {
+			order: 1;
+		}
+
+		.increase {
+			order: 3;
+		}
+	}
+
+	.cart-widget-product-unit {
+		align-self: center;
+		color: var(--me-color-muted);
+		font-size: 14px;
+		grid-area: unit;
+	}
+
+	.cart-widget-product-delete {
+		grid-area: delete;
+		justify-self: end;
+
+		.inline {
+			display: block;
+		}
+	}
+
+	.remove-item {
+		align-items: center;
+		background: transparent;
+		border: 0;
+		border-radius: var(--me-radius-sm);
+		color: var(--me-color-muted);
+		cursor: pointer;
+		display: inline-flex;
+		height: var(--me-popup-remove);
+		justify-content: center;
+		padding: 0;
+		transition:
+			background-color 0.2s,
+			color 0.2s;
+		visibility: visible; // Classic ho na desktopu skrývá, bez najetí by ho nenašla klávesnice ani dotyk
+		width: var(--me-popup-remove);
+
+		&::before {
+			background-color: currentcolor;
+			content: '';
+			display: block;
+			height: 16px;
+			mask: $remove-icon center / contain no-repeat;
+			width: 16px;
+		}
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--me-cart-error-bg);
+			color: var(--me-cart-error);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--me-color-primary);
+		}
+	}
+
+	// Doprava zdarma: Shoptet ji kotví absolutně pod seznam a barví oranžově (nízký kontrast, One Spark)
+	.cart-free-shipping {
+		color: var(--me-color-muted);
+		display: block;
+		font-size: 14px;
+		height: auto;
+		line-height: 1.4;
+		padding: 4px var(--me-popup-pad) 0;
+		position: static;
+		text-align: left;
+		width: auto;
+
+		> div {
+			display: block;
+			padding: 0;
+			text-align: left;
+		}
+
+		strong {
+			color: var(--me-color-primary);
+			font-weight: 700;
+			text-transform: none;
+		}
+	}
+
+	// Součet a tlačítko (nativní blok tlačítka nese i vložený řádek Celkem)
+	.cart-widget-button {
+		background: transparent;
+		border-top: 1px solid var(--me-color-border);
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		height: auto;
+		margin-top: 12px;
+		padding: 16px var(--me-popup-pad) var(--me-popup-pad);
+		position: relative;
+		top: auto;
+	}
+
+	.me-cart-widget__total {
+		align-items: baseline;
+		display: flex;
+		gap: 12px;
+		justify-content: space-between;
+	}
+
+	.me-cart-widget__total-label {
+		color: var(--me-color-muted);
+		font-size: 15px;
+		font-weight: 600;
+	}
+
+	.me-cart-widget__total-value {
+		color: var(--me-color-text);
+		font-family: var(--me-font-heading);
+		font-size: 20px;
+		font-weight: 700;
+		line-height: 1.2;
+	}
+
+	.cart-widget-button .btn {
+		@include pill-button(var(--me-form-control), 26px);
+
+		background-color: var(--me-color-fresh-strong);
+		box-shadow: none;
+		color: var(--me-color-white);
+		height: auto;
+		letter-spacing: 0;
+		padding-block: 10px;
+		text-transform: none;
+		transition: background-color 0.2s;
+		width: 100%;
+
+		// Šipku Classicu kreslí písmo, tlačítko se čte bez ní
+		&::before,
+		&::after {
+			content: none;
+		}
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--me-color-primary);
+			color: var(--me-color-white);
+		}
+
+		&:focus-visible {
+			outline: var(--me-focus-outline);
+			outline-offset: var(--me-focus-offset);
+		}
+	}
+
+	// Prázdný košík: krátká hláška a odkaz do sortimentu, bez oddělovací linky a prázdné plochy
+	&.me-cart-widget--empty {
+		.cart-widget-products-inner {
+			padding: var(--me-popup-pad) var(--me-popup-pad) 0;
+		}
+
+		.cart-widget-product[data-testid='cartTitle'] {
+			color: var(--me-color-text);
+			display: block;
+			font-size: 16px;
+			padding: 0;
+			width: auto;
+		}
+
+		.cart-widget-button {
+			border-top: 0;
+			margin-top: 0;
+			padding-top: 16px;
+		}
+	}
+}
+
+// ---------------------------------------------------------------- Přihlášení
+.user-action .popup-widget.login-widget {
+	.popup-widget-inner {
+		padding: var(--me-popup-pad) 24px 24px;
+	}
+
+	h2 {
+		color: var(--me-color-primary);
+		font-family: var(--me-font-heading);
+		font-size: 18px;
+		font-weight: 700;
+		line-height: 1.3;
+		margin: 0 0 16px;
+		text-transform: none;
+	}
+
+	.form-group {
+		margin: 0 0 16px;
+	}
+
+	label {
+		color: var(--me-color-text);
+		display: block;
+		font-size: 15px;
+		font-weight: 600;
+		line-height: 1.3;
+		margin: 0 0 6px;
+	}
+
+	.required-asterisk::after {
+		color: var(--me-color-error);
+	}
+
+	.form-control {
+		background-color: var(--me-color-white);
+		border: 1px solid var(--me-color-muted);
+		border-radius: var(--me-form-radius);
+		box-shadow: none;
+		box-sizing: border-box;
+		color: var(--me-color-text);
+		font-family: var(--me-font-body);
+		font-size: 16px;
+		height: auto;
+		line-height: 1.4;
+		min-height: var(--me-form-control);
+		padding: 10px 14px;
+		transition:
+			border-color 0.2s,
+			box-shadow 0.2s;
+		width: 100%;
+
+		&:focus {
+			border-color: var(--me-color-fresh-strong);
+			box-shadow: 0 0 0 1px var(--me-color-fresh-strong);
+			outline: 2px solid transparent;
+		}
+	}
+
+	.form-control.error-field,
+	.form-control.js-error-field {
+		border-color: var(--me-color-error);
+		box-shadow: 0 0 0 1px var(--me-color-error);
+	}
+
+	.msg-error,
+	.js-validator-msg {
+		color: var(--me-color-error);
+		font-size: 14px;
+		margin-top: 6px;
+	}
+
+	.submit-wrapper {
+		margin: 20px 0 0;
+	}
+
+	.submit-wrapper .btn {
+		@include pill-button(var(--me-form-control), 32px);
+
+		background-color: var(--me-color-fresh-strong);
+		box-shadow: none;
+		color: var(--me-color-white);
+		letter-spacing: 0;
+		text-transform: none;
+		transition: background-color 0.2s;
+		width: 100%;
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--me-color-primary);
+			color: var(--me-color-white);
+		}
+
+		&:focus-visible {
+			outline: var(--me-focus-outline);
+			outline-offset: var(--me-focus-offset);
+		}
+	}
+
+	// Registrace a zapomenuté heslo: textové odkazy, cílová plocha aspoň 44 px na výšku
+	.alternative-links {
+		display: flex;
+		flex-flow: row wrap; // Classic skládá odkazy pod sebe (column)
+		font-size: 15px;
+		gap: 0 24px;
+		margin: 8px 0 -8px;
+
+		a {
+			align-items: center;
+			color: var(--me-color-fresh-strong);
+			display: inline-flex;
+			min-height: 44px;
+			text-underline-offset: 3px;
+
+			&:hover {
+				color: var(--me-color-primary);
+			}
+
+			&:focus-visible {
+				outline: 2px solid var(--me-color-primary);
+				outline-offset: 2px;
+			}
+		}
+	}
+}
+
+// ---------------------------------------------------------------- Mobil: okno přes celou plochu pod horní lištou
+// Shoptet okno fixuje na celou obrazovku s odsazením 50 px (výška lišty), obsah se posouvá v okně.
+@media (width <= 767px) {
+	.user-action .popup-widget.cart-widget,
+	.user-action .popup-widget.login-widget {
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+		overflow-y: auto;
+
+		&::before {
+			content: none;
+		}
+	}
+
+	.user-action .popup-widget.login-widget {
+		background-color: var(--me-color-white);
+
+		.popup-widget-inner {
+			border: 0;
+			border-radius: 0;
+			box-shadow: none;
+			padding: var(--me-popup-pad) var(--me-container-gutter) 24px;
+		}
+	}
+
+	.user-action .popup-widget.cart-widget {
+		.cart-widget-products-inner {
+			padding-inline: var(--me-container-gutter);
+		}
+
+		.cart-free-shipping {
+			padding-inline: var(--me-container-gutter);
+		}
+
+		// Součet a tlačítko přilepené dole, seznam se posouvá pod nimi
+		.cart-widget-button {
+			background-color: var(--me-color-white);
+			bottom: 0;
+			padding-inline: var(--me-container-gutter);
+			position: sticky;
+		}
+
+		// Prázdný košík: tlačítko hned pod hláškou, ne u spodní hrany obrazovky
+		&.me-cart-widget--empty {
+			.cart-widget-inner {
+				height: auto; // Classic ho roztahuje na výšku okna
+			}
+
+			.cart-widget-button {
+				bottom: auto;
+				position: relative;
+			}
+		}
+	}
+
+	// Hlavička s řádkem hledání leží ve stejné vrstvě jako okno a je v DOM za ním: s otevřeným oknem by ho překrývala
+	// bílou plochou. Plocha a hledání se skryjí, logo a ikony na liště zůstávají.
+	body.cart-window-visible:not(.ordering-process) #header,
+	body.login-window-visible:not(.ordering-process) #header {
+		background-color: transparent;
+	}
+
+	body.cart-window-visible:not(.ordering-process) #header .search,
+	body.login-window-visible:not(.ordering-process) #header .search {
+		visibility: hidden;
+	}
+}

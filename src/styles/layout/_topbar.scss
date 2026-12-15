@@ -34,11 +34,103 @@
 	}
 }
 
-.site-msg.information {
-	background-color: var(--me-color-primary);
-	color: var(--me-color-white);
+// Lišta "Doprava zdarma": Classic ji od 992 px kreslí jako plovoucí (fixed vlevo dole, opacity .9) a na mobilu
+// překrývá obsah. Tady leží ve toku dokumentu úplně nahoře (je první v .overall-wrapper, před #topNavigationBar),
+// přes celou šířku. Accent s tmavým textem: text na accent 5,1:1 (bílá by dala 3,2:1, pod WCAG AA).
+// Shoptet za ni nepřidává padding body (ověřeno), není co kompenzovat.
+.overall-wrapper .site-msg.information {
+	background-color: var(--me-color-accent);
+	bottom: auto;
+	box-shadow: none;
+	color: var(--me-color-text);
+	font-family: var(--me-font-body);
+	font-size: 14px;
+	font-weight: 700;
+	left: auto;
+	line-height: 1.3;
+	max-width: none;
+	opacity: 1;
+	padding: 0;
+	position: relative; // static by zrušilo z-index, relative drží křížek uvnitř a lištu ve toku
+	text-align: center;
+	z-index: auto;
 
-	.close::before {
-		color: var(--me-color-white);
+	.container {
+		align-items: center;
+		display: flex;
+		justify-content: center;
+		max-width: none;
+		min-height: 38px;
+		padding-inline: calc(var(--me-container-gutter) + 32px); // místo pro křížek vpravo i symetricky vlevo
+		position: relative;
+		width: 100%;
+	}
+
+	.text {
+		align-items: center;
+		display: inline-flex;
+		gap: 8px;
+		padding-right: 0;
+		white-space: nowrap;
+
+		// Ikona dodávky: maska, barvu řídí color
+		&::before {
+			background-color: currentcolor;
+			content: '';
+			flex: none;
+			height: 20px;
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6h11v11H2zM13 9h4l4 4v4h-8'/%3E%3Ccircle cx='6.5' cy='18' r='2'/%3E%3Ccircle cx='17.5' cy='18' r='2'/%3E%3C/svg%3E")
+				center / contain no-repeat;
+			width: 20px;
+		}
+	}
+
+	// Zavírací křížek: cíl 24 px, tmavý, vpravo na úrovni gutteru
+	.close {
+		align-items: center;
+		display: flex;
+		height: 24px;
+		justify-content: center;
+		margin-top: -12px;
+		right: var(--me-container-gutter);
+		width: 24px;
+
+		&::before {
+			color: var(--me-color-text);
+			font-size: 14px;
+		}
+
+		&:hover::before {
+			color: var(--me-color-primary);
+		}
+	}
+}
+
+// Mobil: nahoře je pevný zelený pruh 50 px (padding-top .overall-wrapper ho rezervuje) a logo s ikonami jsou
+// v hlavičce absolutně nad ní (top: -50px). Lišta ve toku leží pod pruhem a posouvá hlavičku o svou výšku
+// (--me-msg-h), proto se logo a ikony posunou o stejnou hodnotu nahoru zpět do pruhu. Po zavření Shoptet
+// lištu odstraní z DOM a :has přestane platit.
+@media (width <= 767px) {
+	.overall-wrapper:has(> .site-msg.information) {
+		--me-msg-h: 36px;
+
+		#header .site-name,
+		#header .navigation-buttons {
+			top: calc(-50px - var(--me-msg-h));
+		}
+
+		#header .cart-count {
+			top: calc(-39px - var(--me-msg-h));
+		}
+	}
+
+	.overall-wrapper .site-msg.information {
+		font-size: 13px;
+
+		.container {
+			height: var(--me-msg-h, 36px);
+			min-height: 0;
+			padding-inline: calc(var(--me-container-gutter) + 28px);
+		}
 	}
 }

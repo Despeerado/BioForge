@@ -1,13 +1,20 @@
+@use '../base/mixins' as *;
+
+// Ikona košíku pro stav před JS (maska ze stejné cesty jako createIcon('cart') v header-actions.ts)
+$burger-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E");
+$cart-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4h2.4l2.1 11.2h9.9L19.5 8H6.2'/%3E%3Cpath d='M9 19.6a.9.9 0 1 0 0 .1'/%3E%3Cpath d='M17 19.6a.9.9 0 1 0 0 .1'/%3E%3C/svg%3E");
+
 // Akce v hlavičce: Oblíbené, Účet, Košík. Společný základ `.me-header-action` nese i nativní odkaz
 // košíku Shoptetu (a.cart-count), třídu mu přidá src/components/header-actions.ts.
-// Specificita: Shoptet stylí `.header-top .btn.cart-count` (0,3,0) a `#header .cart-count`, proto selektory
-// začínají #header a přepis vyhrává bez !important. Výjimka je jen to, co Shoptet skrývá přes !important (viz cena).
+// Specificita: Shoptet stylí `.header-top .btn.cart-count` (0,3,0), `#header .cart-count` a na mobilu `top: -75px`,
+// proto selektory košíku jsou `#header .navigation-buttons a.btn.cart-count`
+// a přepis vyhrává bez !important. Výjimka je jen to, co Shoptet skrývá přes !important (viz cena).
 .me-header-action,
-#header .navigation-buttons a.cart-count.me-header-action {
+#header .navigation-buttons a.btn.cart-count {
 	align-items: center;
 	background: transparent;
 	border: 0;
-	border-radius: 12px;
+	border-radius: var(--me-radius-md);
 	color: var(--me-color-primary);
 	cursor: pointer;
 	display: inline-flex;
@@ -46,6 +53,17 @@
 	}
 }
 
+// Šablona skrývá odkazy v .navigation-buttons kromě košíku (`:where(.ums_mobile_header_v1--on) .navigation-buttons > a:not(.cart-count)`,
+// specificita 0,2,1) a kreslí jim ikonu písmem na ::before. Oblíbené je odkaz: zobrazíme ho a ikonu nahradí inline SVG.
+#header .navigation-buttons > a.me-header-action {
+	display: inline-flex;
+
+	&::before {
+		content: none;
+		display: none;
+	}
+}
+
 #header .navigation-buttons {
 	align-items: center;
 	display: flex;
@@ -74,14 +92,14 @@
 
 // Odznak: počet kusů v košíku (nativní <i>) a počet oblíbených
 .me-header-action__badge,
-#header .navigation-buttons a.cart-count.me-header-action > i {
+#header .navigation-buttons a.btn.cart-count > i {
 	align-items: center;
 	background-color: var(--me-color-accent-strong);
 	border-radius: var(--me-radius-pill);
 	box-sizing: border-box;
 	color: var(--me-color-white);
 	display: inline-flex;
-	font-size: 11px;
+	font-size: 12px;
 	font-style: normal;
 	font-weight: 700;
 	height: 18px;
@@ -108,7 +126,7 @@
 
 // Cena v košíku nahrazuje popisek "Košík" (od 1200 px; níže Shoptet cenu skrývá přes !important).
 // Prázdný košík: nativní text "Prázdný košík" zůstává jen pro čtečky.
-#header .navigation-buttons a.cart-count.me-header-action {
+#header .navigation-buttons a.btn.cart-count {
 	.cart-price {
 		font-family: inherit;
 		font-size: 13px;
@@ -120,11 +138,7 @@
 	}
 
 	&:not(.full) .cart-price {
-		block-size: 1px;
-		clip-path: inset(50%);
-		inline-size: 1px;
-		overflow: hidden;
-		position: absolute;
+		@include visually-hidden;
 	}
 
 	.me-header-action__icon {
@@ -137,8 +151,61 @@
 }
 
 @media (width >= 1200px) {
-	#header .navigation-buttons a.cart-count.me-header-action.full .me-header-action__label {
+	#header .navigation-buttons a.btn.cart-count.full .me-header-action__label {
 		display: none;
+	}
+}
+
+// Stav před JS: nativní košík vypadá jako po JS (ikona maskou a popisek Košík místo textu "Prázdný košík"),
+// aby se při doplnění ikon nic neposouvalo. Po JS (třída me-header-action) pravidla končí.
+// Popisek nese alternativní text za lomítkem (prázdný), čtečka čte jen nativní "Nákupní košík".
+#header .navigation-buttons a.btn.cart-count:not(.me-header-action) {
+	&::before {
+		background-color: currentcolor;
+		content: '';
+		display: block;
+		flex: none;
+		height: var(--me-header-icon);
+		margin: 0;
+		mask: $cart-icon center / contain no-repeat;
+		order: 1;
+		width: var(--me-header-icon);
+	}
+
+	&::after {
+		content: 'Košík';
+		content: 'Košík' / '';
+		display: block;
+		order: 2;
+		text-transform: none;
+		white-space: nowrap;
+	}
+}
+
+@media (width >= 1200px) {
+	#header .navigation-buttons a.btn.cart-count.full:not(.me-header-action)::after {
+		display: none;
+	}
+}
+
+// Rezerva místa pro Oblíbené a Účet (jejich tlačítka se vkládají z JS vlevo od košíku). Šířka = min-width
+// tlačítek + mezera, na mobilu dvě ikony po 44 px. Po vložení (data-me-actions) rezerva mizí.
+@media (scripting: enabled) {
+	body:not(.ordering-process) #header .navigation-buttons:not([data-me-actions])::before {
+		content: '';
+		flex: none;
+		width: var(--me-header-actions-reserve);
+	}
+}
+
+// Šířky popisků Oblíbené a Účet jako minimum: rezerva výše se s tlačítky rozchází nejvýš o pár px
+@media (width >= 768px) {
+	.me-header-action--favorites {
+		min-width: var(--me-header-fav-width);
+	}
+
+	.me-header-action--account {
+		min-width: var(--me-header-account-width);
 	}
 }
 
@@ -170,6 +237,40 @@ html[data-me-header-actions] .top-navigation-bar .top-nav-button-login {
 			width: var(--me-header-control);
 		}
 
+		// Burger v stylu ostatních ikon hlavičky: bílé linky 24 px bez šedého kruhu Classicu (cíl kliku zůstává odkaz .toggle-window)
+		.top-navigation-bar .responsive-tools > a[data-target='navigation'] {
+			border-radius: var(--me-radius-md);
+			transition: background-color 0.15s;
+
+			&:hover,
+			&:focus-visible {
+				background-color: var(--me-color-on-dark-hover);
+			}
+
+			&:focus-visible {
+				outline: 2px solid var(--me-color-white);
+				outline-offset: 2px;
+			}
+
+			&::before {
+				background-color: var(--me-color-white);
+				border-radius: 0;
+				height: var(--me-header-icon);
+				left: 50%;
+				margin: 0;
+				mask: $burger-icon center / contain no-repeat;
+				pointer-events: none;
+				position: absolute;
+				top: 50%;
+				transform: translate(-50%, -50%);
+				width: var(--me-header-icon);
+			}
+		}
+
+		#header .navigation-buttons:not([data-me-actions])::before {
+			width: calc(2 * var(--me-header-control));
+		}
+
 		#header .navigation-buttons {
 			gap: 0;
 			height: 50px;
@@ -181,7 +282,7 @@ html[data-me-header-actions] .top-navigation-bar .top-nav-button-login {
 		}
 
 		.me-header-action,
-		#header .navigation-buttons a.cart-count.me-header-action {
+		#header .navigation-buttons a.btn.cart-count {
 			color: var(--me-color-white);
 			height: var(--me-header-control);
 			padding: 0;
@@ -191,27 +292,24 @@ html[data-me-header-actions] .top-navigation-bar .top-nav-button-login {
 			width: var(--me-header-control);
 
 			&:hover {
-				background-color: rgb(255 255 255 / 12%);
+				background-color: var(--me-color-on-dark-hover);
 				color: var(--me-color-white);
 			}
 
 			&:focus-visible {
-				background-color: rgb(255 255 255 / 12%);
+				background-color: var(--me-color-on-dark-hover);
 				outline-color: var(--me-color-white);
 			}
 		}
 
 		.me-header-action__label,
-		#header .navigation-buttons a.cart-count.me-header-action .cart-price {
-			block-size: 1px;
-			clip-path: inset(50%);
-			inline-size: 1px;
-			overflow: hidden;
-			position: absolute;
+		#header .navigation-buttons a.btn.cart-count:not(.me-header-action)::after,
+		#header .navigation-buttons a.btn.cart-count .cart-price {
+			@include visually-hidden;
 		}
 
 		.me-header-action__icon > .me-header-action__badge,
-		#header .navigation-buttons a.cart-count.me-header-action > i {
+		#header .navigation-buttons a.btn.cart-count > i {
 			border: 2px solid var(--me-color-primary);
 			top: 4px;
 		}

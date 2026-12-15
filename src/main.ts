@@ -3,6 +3,7 @@ import { initFavoriteButtons } from './components/favorite-button';
 import { initHeaderActions } from './components/header-actions';
 import { initMainMenu } from './components/main-menu';
 import { watchSampleLabels } from './components/sample-label';
+import { initSearchWhisperer } from './components/search-whisperer';
 import { initSiteFooter } from './components/site-footer';
 import { initRouter } from './core/router';
 import { markReady } from './core/ready';
@@ -16,6 +17,7 @@ console.info(`[my-eshop] v${version}`);
 // Hlavička a patička jsou na všech stránkách, proto mimo router
 initHeaderActions();
 initMainMenu();
+initSearchWhisperer();
 initSiteFooter();
 initFavoriteButtons();
 watchSampleLabels();
