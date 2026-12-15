@@ -1,6 +1,7 @@
 import './styles/main.scss';
 import { initHeaderActions } from './components/header-actions';
 import { initMainMenu } from './components/main-menu';
+import { watchSampleLabels } from './components/sample-label';
 import { initSiteFooter } from './components/site-footer';
 import { initRouter } from './core/router';
 import { markReady } from './core/ready';
@@ -15,4 +16,5 @@ console.info(`[my-eshop] v${version}`);
 initHeaderActions();
 initMainMenu();
 initSiteFooter();
+watchSampleLabels();
 void markReady(document.documentElement, initRouter());

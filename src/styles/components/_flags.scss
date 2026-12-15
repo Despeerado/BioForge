@@ -26,3 +26,80 @@
 .flags-extra .price-standard {
 	color: var(--me-color-white);
 }
+
+// Štítky v kartě: malé štítky s ostrým zaoblením (4 px, rozhodnutí 2026-12-14) vlevo nahoře na ploše obrázku v řadě s mezerou (zalamují se, vpravo zůstává místo
+// pro srdíčko). Sleva (flags-extra) je pilulka vlevo dole. Barvy podle typu: novinka zelená, tip primary,
+// akce tmavá oranžová, sleva jasná oranžová s tmavým textem, vegan světle zelená, výprodej oranžová.
+// Specificita 0,5,0 přebíjí mobilní pravidla Shoptetu (.columns-mobile-2 .products-block > div .flags-extra .flag)
+.products-block > .product > .p .flags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--me-card-flag-gap);
+	margin: 0;
+	padding: 0;
+	position: absolute;
+	z-index: 1;
+
+	.flag {
+		border-radius: var(--me-radius-hairline);
+		font-family: var(--me-font-body);
+		font-size: 12px;
+		font-weight: 700;
+		height: auto;
+		letter-spacing: 0;
+		line-height: 1.2;
+		margin: 0;
+		padding: 4px 10px;
+		position: static;
+		text-transform: none;
+		white-space: nowrap;
+		width: auto;
+	}
+
+	// Vegan: Shoptet dává barvu štítku inline (style="background-color"), proto !important
+	.flag.flag-custom2 {
+		background-color: var(--me-card-flag-vegan-bg) !important;
+		color: var(--me-color-primary);
+	}
+}
+
+.products-block > .product > .p .flags.flags-default {
+	inset: var(--me-card-flag-inset) calc(var(--me-fav-size) + 2 * var(--me-card-flag-inset)) auto var(--me-card-flag-inset);
+}
+
+// Štítek slevy ("od 149 Kč až -13 %"): šablona dělá z něj kruh 75 px, do kterého se text nevejde.
+// Přestavuji na pilulku vlevo dole na ploše obrázku: přeškrtnutá cena a procenta.
+// Slova "od" a "až" (textové uzly) musí zůstat vidět: bez nich by sleva u variant vypadala jako pevná (zavádějící cena).
+.products-block > .product > .p .flags.flags-extra {
+	display: flex;
+	inset: auto var(--me-card-flag-inset) var(--me-card-flag-inset) var(--me-card-flag-inset);
+	width: auto;
+
+	.flag.flag-discount {
+		align-items: baseline;
+		background-color: var(--me-card-flag-discount-bg);
+		color: var(--me-card-flag-discount-fg);
+		display: inline-flex;
+		flex-flow: row wrap;
+		gap: 0 4px;
+		justify-content: center;
+		max-width: 100%;
+		min-width: 0;
+		white-space: normal;
+		width: auto;
+	}
+
+	.price-standard,
+	.price-save {
+		color: inherit;
+		font-size: 12px;
+		font-weight: 700;
+		margin: 0;
+		white-space: nowrap;
+	}
+
+	.price-standard {
+		font-weight: 400;
+		text-decoration: line-through;
+	}
+}

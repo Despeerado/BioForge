@@ -1,16 +1,21 @@
-// Karty produktů ve výpisu (kategorie, úvodní stránka, související).
-// Shoptet dělí buňky mřížky čarami a mezera 20 px vzniká z paddingu .product (10 + 10).
-// Kartou se proto stává vnitřní .p: ruším čáry buňky a rámeček s pozadím dávám na .p.
+@use '../base/mixins' as *;
+
+// Produktová karta: měkká dlaždice (rozhodnutí 2026-12-11). Jediná definice pro výpis kategorie, hledání,
+// karusely na úvodní stránce (_product-carousel.scss) i stránku Oblíbené (_favorites.scss), ty mění jen rozložení.
+// Karta nemá rámeček ani pozadí: světlá plocha se zaoblením je jen obrázek, pod ním název, dostupnost a řádek
+// s cenou a kulatým tlačítkem. Celá karta je klikací (odkaz na název se roztáhne přes kartu).
+// Shoptet dělí buňky mřížky čarami a mezera vzniká z paddingu .product. Čáry buňky ruším, kartou je vnitřní .p.
 // Specificita .products.products-block > .product (0,3,0) přebije Shoptet nth-child pravidla
 // pro border-width bez !important.
 .products.products-block > .product {
 	border-width: 0;
+	padding: 0 calc(var(--me-card-gap-x) / 2) var(--me-card-gap-y);
 }
 
-// Mezera mezi kartami vzniká z paddingu .product (10 + 10). Záporný okraj mřížky vrací první kartu
-// na levou hranu obsahu (stejnou jako logo nebo postranní panel) a poslední na pravou.
+// Mezera mezi kartami vzniká z paddingu .product (polovina na každé straně, vertikálně jen dole). Záporný okraj
+// mřížky vrací první kartu na levou hranu obsahu (stejnou jako logo nebo postranní panel) a poslední na pravou.
 .products-block {
-	margin-inline: -10px;
+	margin-inline: calc(var(--me-card-gap-x) / -2);
 }
 
 // Počet karet v řadě v kategorii a ve výsledcích hledání od 1400 px. Shoptet řeší sloupce šířkou buňky
@@ -23,114 +28,413 @@
 	}
 }
 
-.products-block .p {
-	background-color: var(--me-color-surface);
-	border: 1px solid var(--me-color-border);
-	border-radius: 10px;
-	padding: 20px;
-	transition:
-		border-color 0.2s,
-		box-shadow 0.2s;
+// Ikony tlačítek jsou CSS masky (bez zásahu do DOM, bez CLS, fungují bez JS), cesty jsou stejné jako SVG ikony
+// hlavičky (createIcon v header-actions.ts).
+$icon-cart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4h2.4l2.1 11.2h9.9L19.5 8H6.2'/%3E%3Cpath d='M9 19.6a.9.9 0 1 0 0 .1'/%3E%3Cpath d='M17 19.6a.9.9 0 1 0 0 .1'/%3E%3C/svg%3E");
+$icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
 
-	&:hover,
-	&:focus-within {
-		border-color: var(--me-color-fresh-strong);
-		box-shadow: 0 4px 14px var(--me-color-shadow-primary);
-	}
+.products-block > .product > .p {
+	background-color: transparent;
+	border: 0;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	padding: 0;
+	position: relative;
+	width: 100%;
 
-	// Obrázek na bílé dlaždici (koncept: .thumb se zaoblením 6 px)
+	// Plocha obrázku: čtverec na světlé zelenošedé ploše, obrázek vcelku (contain) s odsazením
 	a.image {
-		background-color: var(--me-color-white);
-		border-radius: 6px;
-		margin-bottom: 14px;
+		aspect-ratio: var(--me-card-image-ratio);
+		background-color: var(--me-card-surface);
+		border-radius: var(--me-card-radius);
+		display: block;
+		margin: 0 0 14px;
+		overflow: hidden;
+		position: relative;
+		width: 100%;
 
 		img {
-			border-radius: 6px;
+			border-radius: 0;
+			box-sizing: border-box;
+			height: 100%;
+			inset: 0;
+			object-fit: contain;
+			padding: var(--me-card-image-pad);
+			position: absolute;
+			width: 100%;
 		}
 	}
 
-	// Kód produktu: pozadí bylo bílé na hraně karty, přesouvám ho dovnitř karty
-	.p-code {
-		background-color: transparent;
-		color: var(--me-color-muted);
-		font-size: 12px;
-		right: 28px;
-		top: 28px;
+	// Bez fotografie: Shoptet dává placeholder s ikonou fotoaparátu (data-micro-image míří na missing_images).
+	// Obrázek se skryje a plochu vyplní tlumené logo.
+	a.image:has(img[data-micro-image*='missing_images']) {
+		img {
+			opacity: 0;
+		}
+
+		&::before {
+			@include empty-image-icon;
+		}
 	}
 
-	// Spodní blok (cena + tlačítko) oddělit čárou jako .card-foot v konceptu. Bez margin-top: auto,
-	// aby ceny a tlačítka v jedné řadě karet ležely na stejné výšce (název má pevnou výšku).
-	.p-bottom {
-		border-top: 1px solid var(--me-color-border);
-		padding-top: 12px;
+	// Se štítkem vzorku (components/sample-label.ts) logo odpadá: bílá plocha s linkou, text zleva dole jako štítek na obalu
+	a.image:has(img[data-micro-image*='missing_images']):has(> .me-sample) {
+		background-color: var(--me-color-white);
+		box-shadow: inset 0 0 0 1px var(--me-color-border);
+
+		&::before {
+			content: none;
+		}
 	}
 
-	.name {
+	.me-sample {
+		box-sizing: border-box;
 		color: var(--me-color-primary);
-		font-weight: 700;
-		line-height: 1.3;
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		inset: 0;
+		justify-content: flex-end;
+		overflow: hidden;
+		padding: var(--me-card-sample-pad);
+		position: absolute;
+		text-align: left;
+	}
 
-		&:hover,
+	.me-sample__title {
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+		display: -webkit-box;
+		font-family: var(--me-font-heading);
+		font-size: 16px;
+		font-weight: 600;
+		line-height: 1.25;
+		overflow: hidden;
+	}
+
+	.me-sample__pack {
+		border-top: 1px solid var(--me-color-primary);
+		font-family: var(--me-font-heading);
+		font-size: 24px;
+		font-weight: 800;
+		line-height: 1.2;
+		padding-top: 8px;
+	}
+
+	.me-sample__value {
+		color: var(--me-color-muted);
+		font-size: 14px;
+		line-height: 1.3;
+	}
+
+	// Kód produktu je v kartě šum (zůstává v DOM pro Shoptet)
+	.p-code {
+		display: none;
+	}
+
+	.p-in {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		padding: 0;
+		position: static;
+	}
+
+	.p-in-in {
+		flex: 1 1 auto;
+		margin: 0;
+		padding: 0;
+		position: static;
+	}
+
+	// Název: nadpisové písmo, vždy výška dvou řádků, aby cena a tlačítko v řadě ležely na stejné úrovni.
+	// Odkaz se přes ::after roztáhne přes celou kartu (ovládací prvky mají vyšší z-index).
+	.name {
+		color: var(--me-color-text);
+		display: block;
+		font-family: var(--me-font-heading);
+		font-size: var(--me-card-name-size);
+		font-weight: 600;
+		line-height: var(--me-card-name-line);
+		margin: 0;
+		min-height: calc(2em * var(--me-card-name-line));
+		position: static;
+		text-decoration: none;
+
+		[data-testid='productCardName'] {
+			-webkit-box-orient: vertical;
+			-webkit-line-clamp: 2;
+			display: -webkit-box;
+			overflow: hidden;
+		}
+
+		&::after {
+			content: '';
+			inset: 0;
+			position: absolute;
+			z-index: 1;
+		}
+
+		&:hover {
+			color: var(--me-color-primary);
+		}
+
+		// Obrys kolem celé karty (obrázek i text)
 		&:focus-visible {
-			color: var(--me-color-fresh-strong);
+			outline: 0;
+
+			&::after {
+				border-radius: var(--me-card-radius);
+				outline: 2px solid var(--me-color-primary);
+				outline-offset: 4px;
+			}
 		}
 	}
 
-	.price-final,
-	.price-final strong {
-		color: var(--me-color-text);
-		font-weight: 700;
+	.ratings-wrapper {
+		margin: 6px 0 0;
+		min-height: 20px;
+		padding: 0;
 	}
 
-	.p-desc {
-		color: var(--me-color-muted);
+	// Dostupnost jako tečka a text, barva podle stavu (inline style Shoptetu)
+	.availability {
+		font-size: var(--me-card-meta-size);
+		line-height: 20px;
+		margin: 0;
+		text-align: left;
+
+		> span {
+			align-items: center;
+			display: inline-flex;
+			font-weight: 600;
+			gap: 6px;
+		}
+
+		> span::before {
+			background-color: currentcolor;
+			border-radius: 50%;
+			content: '';
+			flex: none;
+			height: 8px;
+			width: 8px;
+		}
 	}
 
-	// Dostupnost: Shoptet dává zelenou #3c840f inline (kontrast na surface jen 4,2:1),
+	// Dostupnost: Shoptet dává zelenou #3c840f inline (kontrast na bílé jen 4,2:1),
 	// proto !important. Přepisuji jen tuto zelenou, ostatní stavy (např. červená) zůstanou.
 	.availability [style*='3c840f' i] {
 		color: var(--me-color-fresh-strong) !important;
 	}
 
-	// Tlačítka v kartě (barvy Do košíku jsou níže, platí i pro detail produktu)
-	.p-tools .btn {
-		border-radius: 5px;
-		font-weight: 700;
-		transition:
-			background-color 0.2s,
-			border-color 0.2s;
+	.p-desc {
+		display: none;
 	}
 
-	// Detail (u produktů s variantami): primary, hover fresh-strong, jako .btn-sm v konceptu
-	.p-tools .btn-primary {
-		background-color: var(--me-color-primary);
-		border-color: var(--me-color-primary);
-		color: var(--me-color-white);
+	// Spodní řádek: cena vlevo, kulaté tlačítko vpravo. Název má pevnou výšku, takže řádek leží v řadě stejně.
+	.p-bottom {
+		border: 0;
+		margin: 12px 0 0;
+		padding: 0;
 
-		&:hover,
-		&:focus-visible {
-			background-color: var(--me-color-fresh-strong);
-			border-color: var(--me-color-fresh-strong);
+		// Shoptet dává řádku flex-wrap a prvkům flex-basis 50 %, na mobilu display a zarovnání (.columns-mobile-2)
+		> div {
+			align-items: center;
+			display: flex;
+			flex-wrap: nowrap;
+			gap: 8px;
+			justify-content: space-between;
+		}
+	}
+
+	.prices {
+		align-content: center;
+		align-items: baseline;
+		display: flex;
+		flex: 1 1 0;
+		flex-wrap: wrap;
+		gap: 0 6px;
+		margin: 0;
+		min-height: var(--me-card-control);
+		min-width: 0;
+		padding: 0;
+	}
+
+	.price-final,
+	.price-final strong {
+		color: var(--me-color-text);
+		font-family: var(--me-font-heading);
+		font-size: var(--me-card-price-size);
+		font-weight: 700;
+		line-height: 1.2;
+		white-space: nowrap;
+	}
+
+	.price-final small {
+		color: var(--me-color-muted);
+		font-family: var(--me-font-body);
+		font-size: 12px;
+		font-weight: 600;
+		margin-right: 2px;
+	}
+
+	// Původní cena, jen pokud ji Shoptet v kartě vypíše
+	.prices .price-standard {
+		color: var(--me-color-muted);
+		font-size: 13px;
+		text-decoration: line-through;
+	}
+
+	// Měrná cena, jen pokud ji Shoptet v kartě vypíše
+	.price-measure,
+	.price-additional {
+		color: var(--me-color-muted);
+		flex-basis: 100%;
+		font-size: 12px;
+	}
+
+	.p-tools {
+		flex: none;
+		margin: 0;
+		padding: 0;
+		position: relative;
+		text-align: left;
+		z-index: 2;
+
+		form {
+			display: block;
+			margin: 0;
+		}
+
+		// Kruhové tlačítko: Do košíku (formulář) i Detail (odkaz u variant). Text zůstává v DOM pro čtečky,
+		// vizuálně ho skrývá nulová velikost písma, ikonu kreslí maska na ::before.
+		.btn {
+			align-items: center;
+			background-color: var(--me-card-control-bg);
+			background-image: none;
+			border: 0;
+			border-radius: 50%;
+			box-shadow: none;
+			box-sizing: border-box;
 			color: var(--me-color-white);
+			display: flex;
+			font-size: 0;
+			height: var(--me-card-control);
+			justify-content: center;
+			letter-spacing: 0;
+			line-height: 0;
+			margin: 0;
+			min-height: 0;
+			min-width: 0;
+			overflow: hidden;
+			padding: 0;
+			text-transform: none;
+			transition:
+				background-color var(--me-card-transition),
+				color var(--me-card-transition),
+				transform var(--me-card-transition);
+			width: var(--me-card-control);
+
+			// Shoptet kreslí v tlačítku vlastní ikonu (::before/::after), nahrazuji ji maskou
+			&::after {
+				content: none;
+			}
+
+			&::before {
+				background-color: currentcolor;
+				border: 0;
+				content: '';
+				display: block;
+				font-size: 0;
+				height: 22px;
+				margin: 0;
+				mask: $icon-cart center / contain no-repeat;
+				position: static;
+				transform: none;
+				width: 22px;
+			}
+
+			&:hover,
+			&:focus-visible {
+				background-color: var(--me-card-control-bg-hover);
+				color: var(--me-color-white);
+			}
+
+			&:focus-visible {
+				box-shadow: 0 0 0 3px var(--me-color-white);
+				outline: 2px solid var(--me-color-primary);
+				outline-offset: 3px;
+			}
+
+			> span {
+				@include visually-hidden;
+			}
+		}
+
+		// Detail (u produktů s variantami): světlý kruh se šipkou, po najetí plný
+		.btn-primary {
+			background-color: var(--me-card-soft-bg);
+			color: var(--me-color-primary);
+
+			&::before {
+				mask-image: $icon-arrow;
+			}
+
+			&:hover,
+			&:focus-visible {
+				background-color: var(--me-card-soft-bg-hover);
+				color: var(--me-color-white);
+			}
 		}
 	}
 }
 
-// Na mobilu (2 sloupce) menší vnitřní odsazení karty
-@media (width <= 767px) {
-	.products-block .p {
-		border-radius: 8px;
-		padding: 12px;
-
-		.p-code {
-			right: 18px;
-			top: 18px;
+// Hover jen na zařízeních s ukazatelem. Pohyb (zdvih karty, zvětšení obrázku) jen bez prefers-reduced-motion,
+// změna plochy a stínu zůstává. Přechody do data-me-ready vypíná base/_preload.scss.
+@media (hover: hover) {
+	.products-block > .product > .p {
+		a.image {
+			transition:
+				background-color var(--me-card-transition),
+				box-shadow var(--me-card-transition);
 		}
+
+		&:hover a.image {
+			background-color: var(--me-card-surface-hover);
+			box-shadow: var(--me-card-shadow-hover);
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.products-block > .product > .p {
+			transition: transform var(--me-card-transition);
+
+			a.image img {
+				transition: transform var(--me-card-transition);
+			}
+
+			&:hover {
+				transform: translateY(var(--me-card-lift));
+
+				a.image img {
+					transform: scale(var(--me-card-zoom));
+				}
+			}
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.products-block > .product > .p,
+	.products-block > .product > .p a.image,
+	.products-block > .product > .p .p-tools .btn {
+		transition: none;
 	}
 }
 
 // Do košíku (výpis i detail; detail má .btn-conversion, které sdílí i objednávka, proto cílím
-// jen na .add-to-cart-button): sekundární barva z administrace #28b477 má s bílým textem jen 2,7:1,
+// jen na .add-to-cart-button): sekundární barva z administrace (původně #28b477) má s bílým textem jen 2,7:1,
 // proto fresh-strong (5,1:1). Hover tmavší primary (10,6:1).
 .btn.btn-cart,
 .btn.add-to-cart-button {
