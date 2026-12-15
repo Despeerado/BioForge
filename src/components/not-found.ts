@@ -2,8 +2,8 @@ import { readCategories, type FooterLink } from './site-footer';
 
 // Stránka 404 (body.in-404). Text chybové stránky je pevně v šabloně Classicu a na tarifu Free ho administrace
 // nenabízí, proto se nativní obsah (.empty-content-404) doplní: přátelský nadpis a text, vyhledávání, kategorie
-// z hlavního menu jako dlaždice a odkaz na kontakt. Nativní tlačítko "Zpět do obchodu" zůstává (včetně atributů).
-// Bez JS je stránka funkční, jen s původním textem. Styly: src/styles/pages/_not-found.scss, dlaždice me-tiles.
+// z hlavního menu jako odkazy v řádku a odkaz na kontakt. Nativní tlačítko "Zpět do obchodu" zůstává (včetně atributů).
+// Bez JS je stránka funkční, jen s původním textem. Styly: src/styles/pages/_not-found.scss, odkazy v řádku.
 
 const MAX_TILES = 6;
 const SKIP_SLUGS: readonly string[] = ['sortiment'];
@@ -74,6 +74,22 @@ export function buildCategoryTiles(categories: readonly FooterLink[]): HTMLEleme
 	return root;
 }
 
+/** Kategorie jako odkazy v jednom řádku (zalamují se), pro 404; dlaždice (buildCategoryTiles) zůstávají u hledání. */
+export function buildCategoryLinks(categories: readonly FooterLink[]): HTMLElement | null {
+	const links = categories.filter((c) => !SKIP_SLUGS.includes(slugOf(c.href))).slice(0, MAX_TILES);
+	if (links.length === 0) return null;
+
+	const list = el('ul', 'me-404__links');
+	for (const link of links) {
+		const item = el('li', 'me-404__links-item');
+		const anchor = el('a', 'me-404__link', link.label);
+		anchor.href = link.href;
+		item.append(anchor);
+		list.append(item);
+	}
+	return list;
+}
+
 function buildContact(): HTMLElement {
 	const p = el('p', 'me-404__contact', `${NOT_FOUND_TEXT.contact} `);
 	const a = el('a', undefined, NOT_FOUND_TEXT.contactLink);
@@ -101,7 +117,7 @@ export function initNotFound(root: ParentNode = document): HTMLElement | null {
 
 	const extra = el('div', 'me-404__extra');
 	extra.append(buildSearch());
-	const tiles = buildCategoryTiles(readCategories(document));
+	const tiles = buildCategoryLinks(readCategories(document));
 	if (tiles) {
 		extra.append(el('h2', 'me-404__heading', NOT_FOUND_TEXT.categories), tiles);
 	}

@@ -1,0 +1,85 @@
+// Vyhledávání (body.type-search). Prázdný výsledek doplňuje src/components/search-empty.ts: tipy, tlačítko na sortiment
+// a dlaždice kategorií (me-tiles z obsahových bloků). Nativní hlášku Shoptetu (karta s ikonou) stylují pages/_category.scss.
+
+.me-search-empty {
+	box-sizing: border-box;
+	container-type: inline-size;
+	margin-block: 40px 48px;
+}
+
+.type-search #content .me-search-empty__title {
+	color: var(--me-color-primary);
+	font-family: var(--me-font-heading);
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.25;
+	margin: 0 0 12px;
+	text-transform: none;
+}
+
+.type-search #content .me-search-empty__tips {
+	font-size: 16px;
+	line-height: 1.55;
+	margin: 0 0 20px;
+	max-width: 70ch;
+	padding-inline-start: 1.3em;
+
+	li {
+		margin-bottom: 6px;
+	}
+
+	li::marker {
+		color: var(--me-color-fresh-strong);
+	}
+}
+
+.type-search #content .me-search-empty__heading {
+	color: var(--me-color-primary);
+	font-family: var(--me-font-heading);
+	font-size: 20px;
+	font-weight: 700;
+	margin: 32px 0 16px;
+	text-transform: none;
+}
+
+.type-search #content .me-search-empty .me-tiles {
+	margin-block: 0;
+}
+
+.me-search-empty__contact {
+	font-size: 16px;
+	margin: 28px 0 0;
+
+	a {
+		color: var(--me-color-fresh-strong);
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+}
+
+// Rezerva místa před vložením bloku (jen s JS; bez něj zůstává nativní stránka). Výšky odpovídají bloku me-search-empty
+// včetně okrajů pro 3, 2 a 1 sloupec dlaždic. Po vložení (data-me-ready na #products-found) rezerva končí; kdyby JS
+// nedoběhl, animace ji po 2 s uvolní.
+@keyframes me-search-release {
+	to {
+		height: 0;
+	}
+}
+
+@media (scripting: enabled) {
+	.type-search #products-found:has(.search-products-heading[data-testid='searchMsg']):not([data-me-ready])::after {
+		animation: me-search-release 0s linear 2s forwards;
+		content: '';
+		display: block;
+		height: 595px;
+
+		@media (width < 900px) {
+			height: 686px;
+		}
+
+		@media (width < 520px) {
+			height: 893px;
+		}
+	}
+}

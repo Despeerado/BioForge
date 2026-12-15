@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { NOT_FOUND_TEXT, buildCategoryTiles, initNotFound } from '../../src/components/not-found';
+import { NOT_FOUND_TEXT, buildCategoryLinks, initNotFound } from '../../src/components/not-found';
 
 const NAV = `<nav id="navigation"><ul class="menu-level-1">
 	<li class="menu-item-781"><a href="/sortiment/"><b>Veškerý sortiment</b></a></li>
@@ -26,7 +26,7 @@ describe('initNotFound', () => {
 		expect(box?.querySelector('h1')?.textContent).toBe(NOT_FOUND_TEXT.title);
 		expect(box?.querySelector('[data-testid="buttonBackToShop"]')?.textContent).toBe('Zpět do obchodu');
 		expect(box?.querySelector('form[role="search"] input[name="string"]')).not.toBeNull();
-		const tiles = Array.from(box?.querySelectorAll('.me-tile__link') ?? []).map((a) => a.getAttribute('href'));
+		const tiles = Array.from(box?.querySelectorAll('.me-404__link') ?? []).map((a) => a.getAttribute('href'));
 		expect(tiles).toEqual(['/proteiny/', '/sportovni-vyziva/']);
 		expect(box?.querySelector('a[href="/kontakty/"]')).not.toBeNull();
 		expect(box?.querySelector('.me-404__code')?.getAttribute('aria-hidden')).toBe('true');
@@ -42,10 +42,10 @@ describe('initNotFound', () => {
 	});
 });
 
-describe('buildCategoryTiles', () => {
+describe('buildCategoryLinks', () => {
 	it('vynechá Veškerý sortiment, omezí počet a bez kategorií vrátí null', () => {
 		const many = Array.from({ length: 9 }, (_, i) => ({ label: `K${i}`, href: `/k${i}/` }));
-		expect(buildCategoryTiles([{ label: 'Veškerý sortiment', href: '/sortiment/' }, ...many])?.querySelectorAll('.me-tile__link')).toHaveLength(6);
-		expect(buildCategoryTiles([])).toBeNull();
+		expect(buildCategoryLinks([{ label: 'Veškerý sortiment', href: '/sortiment/' }, ...many])?.querySelectorAll('.me-404__link')).toHaveLength(6);
+		expect(buildCategoryLinks([])).toBeNull();
 	});
 });

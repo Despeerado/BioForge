@@ -1,4 +1,4 @@
-// Stránka 404 (body.in-404). Obsah doplňuje src/components/not-found.ts, kategorie jsou dlaždice me-tiles.
+// Stránka 404 (body.in-404). Obsah doplňuje src/components/not-found.ts, kategorie jsou odkazy v řádku (me-404__links).
 .in-404 .empty-content-404 {
 	margin-inline: auto;
 	max-width: 1000px;
@@ -38,7 +38,8 @@
 }
 
 // Velké číslo nad nadpisem: dekorace, čtečky ho přeskočí (aria-hidden)
-.in-404 .empty-content-404 .me-404__code {
+.in-404 .empty-content-404 .me-404__code,
+.in-404 .empty-content-404::before {
 	background: linear-gradient(135deg, var(--me-color-primary) 0%, var(--me-color-fresh) 100%);
 	background-clip: text;
 	color: transparent;
@@ -58,7 +59,7 @@
 	color: var(--me-color-white);
 	font-size: 16px;
 	font-weight: 600;
-	min-height: 48px;
+	min-height: var(--me-form-control);
 	padding: 10px 26px;
 	text-transform: none;
 
@@ -67,6 +68,60 @@
 		background-color: var(--me-color-fresh-strong);
 		border-color: var(--me-color-fresh-strong);
 		color: var(--me-color-white);
+	}
+}
+
+// Stav před JS (jen s JS, bez něj zůstává nativní stránka): komponenta text přepíše a pod tlačítko doplní vyhledávání
+// a dlaždice. Do té doby je nativní text skrytý (místo zůstává), "404" kreslí ::before stejně jako pozdější prvek
+// a ::after drží místo pro doplněk, takže obsah ani patička neskáčou. Po inicializaci (data-me-ready na boxu)
+// pseudoprvky končí. Kdyby JS nedoběhl, animace po 2 s text ukáže a rezervu uvolní.
+@keyframes me-404-show {
+	to {
+		visibility: visible;
+	}
+}
+
+@keyframes me-404-release {
+	to {
+		height: 0;
+		margin-block: 0;
+	}
+}
+
+@media (scripting: enabled) {
+	.in-404 .empty-content-404:not([data-me-ready]) {
+		&::before {
+			content: '404';
+			display: block;
+		}
+
+		h1,
+		h2,
+		> p:first-of-type {
+			animation: me-404-show 0s linear 2s forwards;
+			visibility: hidden;
+		}
+
+		&::after {
+			animation: me-404-release 0s linear 2s forwards;
+			content: '';
+			display: block;
+			height: 232px; // výška .me-404__extra od 768 px (vyhledávání, nadpis a řádek odkazů)
+			margin: 40px 0 16px; // jako .me-404__extra a spodní okraj jeho posledního odstavce
+		}
+	}
+
+	// Úzké okno: dlaždice pod sebou a druhý nadpis ve dvou řádcích
+	@media (width <= 600px) {
+		.in-404 .empty-content-404:not([data-me-ready]) {
+			&::after {
+				height: 330px;
+			}
+
+			h2 {
+				min-height: 56px;
+			}
+		}
 	}
 }
 
@@ -102,7 +157,7 @@
 	flex: 1;
 	font-family: var(--me-font-body);
 	font-size: 16px;
-	height: 48px;
+	height: var(--me-form-control);
 	min-width: 0;
 	padding: 0 20px;
 
@@ -133,4 +188,44 @@
 	font-weight: 600;
 	text-decoration: underline;
 	text-underline-offset: 3px;
+}
+
+// Kategorie: odkazy v řádku se šipkou, bez rámečků a dlaždic
+.me-404__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 28px;
+	justify-content: center;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.me-404__links-item {
+	margin: 0;
+	padding: 0;
+}
+
+.in-404 .me-404__extra .me-404__link {
+	align-items: center;
+	color: var(--me-color-primary);
+	display: inline-flex;
+	font-family: var(--me-font-heading);
+	font-size: 18px;
+	font-weight: 700;
+	min-height: 44px;
+	text-decoration: underline;
+	text-decoration-color: var(--me-color-fresh);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 6px;
+
+	&:hover,
+	&:focus-visible {
+		color: var(--me-color-fresh-strong);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--me-color-primary);
+		outline-offset: 2px;
+	}
 }

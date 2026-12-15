@@ -1,0 +1,688 @@
+// Kategorie (body.type-category) a výsledky hledání (body.type-search).
+// Hlavička kategorie, podkategorie, filtry, řazení, mřížka produktů, stránkování, prázdné stavy.
+// Selektory začínají třídou těla, aby přebily plochy v layout/_surfaces.scss a pravidla Classicu.
+/* stylelint-disable selector-class-pattern -- třídy Shoptetu jsou camelCase (listSorting__control) */
+@use '../base/mixins' as *;
+
+$cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E");
+
+// Odstup obsahu od pruhu drobečkové navigace
+.type-category .content-wrapper-in,
+.type-search .content-wrapper-in {
+	padding-top: 24px;
+}
+
+// Hlavička: plošný pruh s nadpisem a perexem, pod ním dlaždice podkategorií.
+// Nadpis, perex a podkategorie jsou sourozenci v .category-top, proto pruh kreslí ::before přes mřížku (bez JS, bez CLS).
+.type-category .category-top {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	margin-bottom: 20px;
+	position: relative;
+
+	&::before {
+		@include brand-flat(true);
+
+		border-radius: var(--me-cat-hero-radius);
+		content: '';
+		grid-area: 1 / 1 / 3 / 2;
+	}
+
+	.category-title,
+	.category-perex {
+		grid-column: 1;
+		position: relative; // nad pruhem ze ::before
+	}
+
+	.category-title {
+		color: var(--me-color-primary);
+		font-family: var(--me-font-heading);
+		font-size: 28px;
+		font-weight: 700;
+		grid-row: 1;
+		line-height: 1.2;
+		margin: 0;
+		padding: var(--me-cat-hero-pad) var(--me-cat-hero-pad) 12px;
+
+		// Bez perexu končí pruh nadpisem
+		&:not(:has(+ .category-perex)) {
+			padding-bottom: var(--me-cat-hero-pad);
+		}
+	}
+
+	.category-perex {
+		color: var(--me-color-text);
+		font-size: 16px;
+		grid-row: 2;
+		line-height: 1.55;
+		max-width: none;
+		padding: 0 var(--me-cat-hero-pad) var(--me-cat-hero-pad);
+
+		p {
+			margin: 0 0 8px;
+			max-width: var(--me-cat-text-width);
+		}
+
+		p:last-child {
+			margin-bottom: 0;
+		}
+
+		a {
+			color: var(--me-color-primary);
+			text-decoration: underline;
+			text-underline-offset: 2px;
+
+			&:hover,
+			&:focus-visible {
+				color: var(--me-color-fresh-hover);
+			}
+
+			&:focus-visible {
+				outline: 2px solid var(--me-color-primary);
+				outline-offset: 2px;
+			}
+		}
+	}
+
+	.subcategories {
+		grid-column: 1;
+		grid-row: 3;
+	}
+}
+
+@media (width >= 768px) {
+	.type-category .category-top .category-title {
+		font-size: 32px;
+	}
+}
+
+// Podkategorie: dlaždice s ikonou (nebo obrázkem kategorie) a názvem.
+// Zástupný obrázek složky Shoptetu (folder.svg) nahrazuje ikona značky, skutečný obrázek kategorie se ukáže.
+.type-category .subcategories {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--me-cat-gap);
+	list-style: none;
+	margin: var(--me-cat-gap) 0 4px;
+	padding: 0;
+
+	li {
+		flex: 0 1 150px;
+		float: none;
+		margin: 0;
+		padding: 0;
+		width: auto;
+	}
+
+	// Bez vlastního obrázku kategorie (zástupná složka Shoptetu) je podkategorie textová volba, ne dlaždice s ikonou
+	li:has(.image img[data-src$='folder.svg'], .image img[src$='folder.svg']) {
+		flex: 0 0 auto;
+
+		a {
+			flex-direction: row;
+			min-height: 44px;
+			padding: 10px 20px;
+		}
+
+		.image {
+			display: none;
+		}
+	}
+
+	li a {
+		align-items: center;
+		background-color: var(--me-color-white);
+		border: 1px solid var(--me-color-border);
+		border-radius: var(--me-cat-hero-radius);
+		color: var(--me-color-primary);
+		display: flex;
+		flex-direction: column;
+		font-weight: 700;
+		gap: 12px;
+		height: 100%;
+		justify-content: center;
+		min-height: 120px;
+		padding: 18px 12px;
+		text-align: center;
+		text-decoration: none;
+		transition:
+			background-color 0.2s,
+			border-color 0.2s,
+			transform 0.2s;
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--me-color-surface-fresh);
+			border-color: var(--me-color-fresh-strong);
+			color: var(--me-color-primary);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--me-color-fresh-strong);
+			outline-offset: 2px;
+		}
+
+		// Šipka Classicu (::after) se nevykresluje
+		&::before,
+		&::after {
+			content: none;
+		}
+	}
+
+	li a .image {
+		align-items: center;
+		aspect-ratio: 1;
+		background-color: var(--me-color-surface-fresh);
+		border-radius: 50%;
+		display: flex;
+		flex: none;
+		height: auto;
+		justify-content: center;
+		margin: 0;
+		overflow: hidden;
+		position: relative;
+		width: 64px;
+
+		img {
+			height: 100%;
+			object-fit: cover;
+			width: 100%;
+		}
+	}
+
+	li a .text {
+		background: none;
+		display: block;
+		margin: 0;
+		padding: 0;
+		position: static;
+		width: auto;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.type-category .subcategories li a:hover {
+		transform: translateY(-2px);
+	}
+}
+
+// Rozložení: od 1200 px sloupec filtrů vlevo, níže filtry nad obsahem
+.type-category .sidebar {
+	background-color: transparent;
+}
+
+.type-category .sidebar-inner {
+	background-color: var(--me-color-surface);
+	border: 1px solid var(--me-color-border);
+	border-radius: var(--me-cat-radius);
+	padding: 8px 20px;
+}
+
+.type-category .box-filters {
+	padding-block: 12px;
+}
+
+// Mřížka: hero (.category-top) leží přes celou šířku, filtry a výpis až pod ním. DOM Shoptetu má sidebar
+// před <main>, proto <main> zabírá všechny řádky a jeho potomky řadí subgrid (bez JS, bez CLS).
+// Sidebar je nad <main> (z-index), buňka pod hero je v <main> prázdná.
+.type-category .content-wrapper-in {
+	column-gap: var(--me-cat-layout-gap);
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: auto auto 1fr;
+}
+
+.type-category .content-wrapper-in > .content {
+	display: grid;
+	grid-column: 1 / -1;
+	grid-row: 1 / -1;
+	grid-template-columns: subgrid;
+	grid-template-rows: subgrid;
+	padding-inline-start: 0; // mezeru řeší column-gap mřížky
+}
+
+.type-category .content-wrapper-in > .sidebar {
+	align-self: start;
+	grid-column: 1;
+	grid-row: 2;
+	margin-bottom: 20px;
+	position: relative;
+	width: auto;
+	z-index: 1;
+}
+
+.type-category .content > .category-top {
+	grid-column: 1 / -1;
+	grid-row: 1;
+}
+
+.type-category .content > .category-content-wrapper {
+	grid-column: 1 / -1;
+	grid-row: 3;
+	min-width: 0;
+}
+
+@media (width >= 1200px) {
+	.type-category .content-wrapper-in:has(> .sidebar) {
+		grid-template-columns: var(--me-cat-sidebar) minmax(0, 1fr);
+		grid-template-rows: auto 1fr;
+	}
+
+	.type-category .content-wrapper-in:has(> .sidebar) > .sidebar {
+		margin-bottom: 0;
+	}
+
+	.type-category .content-wrapper-in:has(> .sidebar) > .content > .category-content-wrapper {
+		grid-column: 2;
+		grid-row: 2;
+	}
+}
+
+@media (width >= 768px) and (width < 1200px) {
+	.type-category .slider-wrapper {
+		max-width: 520px;
+	}
+}
+
+// Mobil: filtry jsou za tlačítkem (Classic ho rozbaluje přes data-unveil)
+@media (width < 768px) {
+	.type-category .sidebar {
+		margin-bottom: 16px;
+	}
+
+	.type-category .sidebar-inner {
+		border: 0;
+		padding: 0;
+	}
+
+	.type-category .filters-unveil-button-wrapper {
+		margin: 0;
+
+		&:not(:last-child) {
+			margin-bottom: 12px;
+		}
+
+		.unveil-button {
+			align-items: center;
+			background-color: var(--me-color-white);
+			border: 1px solid var(--me-color-primary);
+			border-radius: var(--me-radius-pill);
+			color: var(--me-color-primary);
+			display: flex;
+			font-weight: 700;
+			justify-content: center;
+			min-height: var(--me-cat-control);
+			text-transform: none;
+			width: 100%;
+
+			&:hover,
+			&:focus-visible {
+				background-color: var(--me-color-primary);
+				color: var(--me-color-white);
+			}
+		}
+	}
+
+	.type-category #filters {
+		background-color: var(--me-color-surface);
+		border: 1px solid var(--me-color-border);
+		border-radius: var(--me-cat-radius);
+		padding: 16px 20px;
+	}
+}
+
+// Filtry: nadpisy boxů, slider ceny, volby
+.type-category .filters {
+	.slider-wrapper h4,
+	.filter-section h4 {
+		color: var(--me-color-primary);
+		font-family: var(--me-font-heading);
+		font-size: 18px;
+		font-weight: 700;
+		letter-spacing: 0;
+		margin: 0 0 8px;
+		text-transform: none;
+	}
+
+	.slider-header {
+		color: var(--me-color-text);
+		display: flex;
+		font-size: 14px;
+		font-weight: 600;
+		justify-content: space-between;
+		padding-bottom: 14px;
+	}
+
+	#slider {
+		background-color: var(--me-color-border);
+		border: 0;
+		border-radius: var(--me-radius-pill);
+		height: 6px;
+		margin-inline: 10px;
+	}
+
+	.ui-slider-range {
+		background-color: var(--me-color-fresh-strong);
+		border-radius: var(--me-radius-pill);
+	}
+
+	.ui-slider-handle {
+		background-color: var(--me-color-white);
+		border: 3px solid var(--me-color-primary);
+		border-radius: 50%;
+		height: 22px;
+		top: -8px;
+		width: 22px;
+
+		// Neviditelná cílová plocha 44 px kolem 22px úchytu
+		&::after {
+			content: '';
+			inset: -11px;
+			position: absolute;
+		}
+
+		&:focus-visible {
+			outline: var(--me-focus-outline);
+			outline-offset: var(--me-focus-offset);
+		}
+	}
+
+	.filter-section {
+		border-top: 1px solid var(--me-color-border);
+		margin-top: 16px;
+		padding-top: 16px;
+
+		&:empty {
+			display: none;
+		}
+	}
+
+	input[type='checkbox'],
+	input[type='radio'] {
+		accent-color: var(--me-color-primary);
+	}
+
+	label {
+		color: var(--me-color-text);
+		cursor: pointer;
+	}
+}
+
+// Řazení: pilulky, počet produktů vpravo
+.type-category .category-header {
+	align-items: center;
+	background-color: transparent;
+	border-radius: 0;
+	flex-wrap: wrap;
+	gap: 10px 16px;
+	justify-content: space-between;
+	margin-bottom: 20px;
+
+	.listSorting {
+		max-width: 100%;
+		width: auto;
+	}
+
+	.listSorting__controls {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.listSorting__control {
+		background-color: var(--me-color-white);
+		border: 1px solid var(--me-color-border);
+		border-radius: var(--me-radius-sm);
+		color: var(--me-color-primary);
+		font-weight: 600;
+		min-height: var(--me-cat-control);
+		padding: 0 18px;
+		transition:
+			background-color 0.2s,
+			border-color 0.2s,
+			color 0.2s;
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--me-color-surface-fresh);
+			border-color: var(--me-color-fresh-strong);
+		}
+	}
+
+	.listSorting__control--current,
+	.listSorting__control--current:hover {
+		background-color: var(--me-color-primary);
+		border-color: var(--me-color-primary);
+		color: var(--me-color-white);
+	}
+
+	.listItemsTotal {
+		color: var(--me-color-muted);
+		font-size: 14px;
+		margin: 0;
+		padding: 0;
+
+		strong {
+			color: var(--me-color-text);
+		}
+	}
+}
+
+// Mřížka produktů: 2 sloupce do 767 px, 3 od 768 px, 4 od 1400 px (kategorie má sloupec filtrů).
+// Karty v řadě mají stejnou výšku (buňky se roztahují, .p vyplní buňku).
+.type-category .products-page.products-block {
+	row-gap: 0;
+
+	> .product {
+		display: flex;
+	}
+
+	> .product > .p {
+		flex: 1 1 auto;
+		width: 100%;
+	}
+}
+
+@media (width >= 768px) {
+	.type-category .products-page.products-block > .product {
+		width: 33.3333%;
+	}
+}
+
+@media (width >= 1400px) {
+	.type-category .products-page.products-block > .product {
+		width: 25%;
+	}
+}
+
+// Stránkování (standardní DOM Classicu: odkazy, aktuální stránka jako strong/.current, tečky)
+.type-category .pagination-wrapper,
+.type-search .pagination-wrapper {
+	margin-block: 24px 8px;
+}
+
+.pagination {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: center;
+	margin-block: 24px 8px;
+
+	a,
+	strong,
+	.current,
+	.dots,
+	span {
+		align-items: center;
+		border-radius: var(--me-radius-sm);
+		display: inline-flex;
+		font-weight: 600;
+		justify-content: center;
+		margin: 0;
+		min-height: var(--me-cat-control);
+		min-width: var(--me-cat-control);
+		padding: 0 14px;
+		text-decoration: none;
+	}
+
+	a {
+		background-color: var(--me-color-white);
+		border: 1px solid var(--me-color-border);
+		color: var(--me-color-primary);
+		transition:
+			background-color 0.2s,
+			border-color 0.2s;
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--me-color-surface-fresh);
+			border-color: var(--me-color-fresh-strong);
+		}
+	}
+
+	strong,
+	.current {
+		background-color: var(--me-color-primary);
+		border: 1px solid var(--me-color-primary);
+		color: var(--me-color-white);
+	}
+
+	.dots {
+		color: var(--me-color-muted);
+		min-width: 0;
+		padding: 0 4px;
+	}
+}
+
+// Prázdná kategorie: odstavec s hláškou přímo v obsahu výpisu
+.type-category .category-content-wrapper > p {
+	background-color: var(--me-color-surface);
+	border: 1px dashed var(--me-color-border);
+	border-radius: var(--me-cat-radius);
+	color: var(--me-color-muted);
+	margin: 0;
+	padding: 40px 24px;
+	text-align: center;
+}
+
+// Hledání: nadpis výsledků, skupiny kategorií a článků, produkty
+.type-search .content > :is(h1, h2) {
+	color: var(--me-color-primary);
+	font-family: var(--me-font-heading);
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.25;
+	margin: 0 0 20px;
+
+	.highlight {
+		color: var(--me-color-fresh-strong);
+		font-weight: 700;
+	}
+}
+
+.type-search .search-results-groups {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: 1fr;
+	margin-bottom: 28px;
+
+	&:empty {
+		display: none;
+	}
+}
+
+@media (width >= 768px) {
+	.type-search .search-results-groups {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.type-search .search-results-group {
+	background-color: var(--me-color-surface);
+	border: 1px solid var(--me-color-border);
+	border-radius: var(--me-cat-radius);
+	padding: 18px 20px;
+
+	h4 {
+		color: var(--me-color-primary);
+		font-family: var(--me-font-heading);
+		font-size: 18px;
+		font-weight: 700;
+		margin: 0 0 10px;
+		text-transform: none;
+	}
+
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	li a {
+		color: var(--me-color-text);
+		display: block;
+		padding-block: 6px;
+		text-decoration: none;
+
+		&:hover,
+		&:focus-visible {
+			color: var(--me-color-fresh-strong);
+			text-decoration: underline;
+		}
+	}
+
+	.display-results-group {
+		color: var(--me-color-primary);
+		display: inline-block;
+		font-weight: 600;
+		margin-top: 8px;
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+}
+
+.type-search .search-products-heading {
+	color: var(--me-color-primary);
+	font-family: var(--me-font-heading);
+	font-size: 22px;
+	font-weight: 700;
+	margin: 0 0 16px;
+	text-transform: none;
+}
+
+// Bez výsledku: karta s ikonou, hláškou Shoptetu a radou (text v ::after, jen CSS)
+.type-search .search-products-heading[data-testid='searchMsg'] {
+	background-color: var(--me-color-surface);
+	border: 1px dashed var(--me-color-border);
+	border-radius: var(--me-cat-radius);
+	color: var(--me-color-text);
+	margin: 0;
+	padding: 40px 24px;
+	text-align: center;
+
+	&::before {
+		background-color: var(--me-color-fresh);
+		content: '';
+		display: block;
+		height: 44px;
+		margin: 0 auto 12px;
+		mask: $cat-search-icon center / contain no-repeat;
+		width: 44px;
+	}
+
+	&::after {
+		color: var(--me-color-muted);
+		content: 'Zkontrolujte překlepy, zkuste obecnější slovo nebo projděte kategorie v menu.';
+		display: block;
+		font-family: var(--me-font-body);
+		font-size: 16px;
+		font-weight: 400;
+		line-height: 1.5;
+		margin: 8px auto 0;
+		max-width: 46ch;
+	}
+}
