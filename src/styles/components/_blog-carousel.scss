@@ -1,0 +1,216 @@
+// Sekce Blog na úvodní stránce (Embla, src/components/blog-carousel.ts): karusel posledních článků.
+// Region je kontejner (container-type), počet viditelných karet se řídí jeho šířkou, ne oknem:
+// do 479 px jedna karta a kus další, od 480 px dvě, od 640 px tři, od 960 px čtyři.
+// Region je přes celou šířku obalu (jako produktové karusely): hlavička i dráha si odsazení na hranu obsahu
+// berou samy (--bc-edge v cqw), takže karty při tažení zajíždějí až k okraji okna. Šipky jsou ze sdíleného mixinu.
+
+@use 'carousel-controls' as controls;
+
+// Region vkládá komponenta jako přímého potomka .content, odsazení si řeší uvnitř
+.type-index .content-wrapper-in > .content > .me-blog {
+	padding-inline: 0;
+}
+
+.me-blog {
+	--bc-edge: max(var(--me-container-gutter), calc((100cqw - var(--me-container-max)) / 2));
+
+	box-sizing: border-box;
+	container-type: inline-size;
+	font-family: var(--me-font-body);
+	margin-block: 32px;
+	position: relative;
+
+	&__head {
+		align-items: center;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px 16px;
+		justify-content: space-between;
+		margin-bottom: 16px;
+		padding-inline: var(--bc-edge);
+	}
+
+	// Nadpis jako u produktových skupin (.homepage-group-title.h4 z Classicu), vlevo na hraně obsahu
+	&__title.homepage-group-title {
+		margin: 0;
+		text-align: start;
+	}
+
+	// Malé sekundární tlačítko (základ .me-btn--outline z obsahových bloků)
+	&__all.me-btn {
+		font-size: 15px;
+		min-height: 40px;
+		padding: 6px 20px;
+	}
+
+	// Proměnné karet jsou na potomkovi regionu, protože @container ovlivňuje jen potomky kontejneru
+	&__stage {
+		--bc-gap: 12px;
+		--bc-inner: calc(100cqw - 2 * var(--bc-edge));
+		--bc-card: calc(var(--bc-inner) * 0.82);
+
+		position: relative;
+
+		@container (width >= 480px) {
+			--bc-gap: 16px;
+			--bc-card: calc((var(--bc-inner) - var(--bc-gap)) / 2);
+		}
+
+		@container (width >= 640px) {
+			--bc-gap: 20px;
+			--bc-card: calc((var(--bc-inner) - 2 * var(--bc-gap)) / 3);
+		}
+
+		@container (width >= 960px) {
+			--bc-gap: 24px;
+			--bc-card: calc((var(--bc-inner) - 3 * var(--bc-gap)) / 4);
+		}
+	}
+
+	// Ořez jen vodorovně, aby stín karet při hoveru nebyl seříznutý shora ani zdola
+	&__viewport {
+		overflow: hidden;
+		overflow: clip visible;
+	}
+
+	// Dráha: vlevo hrana obsahu, vpravo ji dělá okraj poslední karty. Při málo kartách zůstávají vlevo.
+	&__container {
+		display: flex;
+		flex-wrap: nowrap;
+		gap: var(--bc-gap);
+		padding-block: 4px 12px;
+		padding-inline: var(--bc-edge) 0;
+		touch-action: pan-y pinch-zoom;
+	}
+
+	&__slide {
+		box-sizing: border-box;
+		flex: 0 0 var(--bc-card);
+		min-width: 0;
+		width: var(--bc-card);
+
+		&:last-child {
+			margin-inline-end: var(--bc-edge);
+		}
+	}
+
+	// Karta: zaoblení, rámeček a hover jako u produktových karet
+	&__card {
+		background-color: var(--me-color-surface);
+		border: 1px solid var(--me-color-border);
+		border-radius: var(--me-blog-radius);
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		overflow: hidden;
+		position: relative;
+		transition:
+			border-color 0.2s,
+			box-shadow 0.2s;
+
+		&:hover,
+		&:focus-within {
+			border-color: var(--me-color-fresh-strong);
+			box-shadow: 0 4px 14px var(--me-color-shadow-primary);
+		}
+	}
+
+	// Poměr 4:3 drží rámec i bez načteného obrázku (žádný posun layoutu)
+	&__media {
+		aspect-ratio: 4 / 3;
+		background-color: var(--me-color-surface-fresh);
+		display: block;
+		overflow: hidden;
+		width: 100%;
+
+		&--empty {
+			align-items: center;
+			color: var(--me-color-fresh-strong);
+			display: flex;
+			justify-content: center;
+		}
+	}
+
+	&__image {
+		display: block;
+		height: 100%;
+		max-width: none;
+		object-fit: cover;
+		width: 100%;
+	}
+
+	&__placeholder {
+		fill: none;
+		height: 48px;
+		stroke: currentcolor;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 1.6;
+		width: 48px;
+	}
+
+	&__body {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 6px;
+		padding: 16px 20px 20px;
+	}
+
+	&__date {
+		color: var(--me-color-muted);
+		font-size: 14px;
+		line-height: 1.2;
+	}
+
+	&__name {
+		font-family: var(--me-font-heading);
+		font-size: 18px;
+		font-weight: 700;
+		line-height: 1.3;
+		margin: 0;
+		text-transform: none;
+	}
+
+	// Odkaz je jen v nadpisu, ::after ho roztáhne přes celou kartu
+	&__link {
+		color: var(--me-color-primary);
+		text-decoration: none;
+
+		&::after {
+			content: '';
+			inset: 0;
+			position: absolute;
+		}
+
+		&:hover {
+			color: var(--me-color-fresh-strong);
+		}
+
+		&:focus-visible {
+			outline: none;
+
+			&::after {
+				border-radius: var(--me-blog-radius);
+				box-shadow:
+					0 0 0 3px var(--me-carousel-focus-inner),
+					0 0 0 6px var(--me-carousel-focus-outer);
+			}
+		}
+	}
+
+	// Šipky leží uprostřed obrázku karty na hranách obsahu
+	&__arrow {
+		@include controls.arrow;
+
+		top: calc(var(--bc-card) * 3 / 8);
+
+		&--prev {
+			left: calc(var(--bc-edge) - 24px);
+		}
+
+		&--next {
+			right: calc(var(--bc-edge) - 24px);
+		}
+	}
+}

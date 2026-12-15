@@ -152,3 +152,132 @@ export function attachCarouselControls(options: CarouselControlsOptions): Carous
 		},
 	};
 }
+
+export interface AutoplayOptions {
+	embla: EmblaCarouselType;
+	block: string;
+	root: HTMLElement;
+	/** Kam se vloží tlačítko pauza/přehrát */
+	host: HTMLElement;
+	/** Prvek s aria-live: při přehrávání se ohlašování vypíná, při pauze zapíná */
+	liveRegion?: HTMLElement | null;
+	interval: number;
+	labels?: { pause: string; play: string };
+	/** Výchozí: media query prefers-reduced-motion */
+	reducedMotion?: () => boolean;
+}
+
+export interface Autoplay {
+	readonly button: HTMLButtonElement | null;
+	readonly playing: () => boolean;
+	pause(): void;
+	play(): void;
+	destroy(): void;
+}
+
+const AUTOPLAY_LABELS = { pause: 'Zastavit automatické přehrávání', play: 'Spustit automatické přehrávání' };
+const prefersReducedMotion = (): boolean => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
+function toggleIcon(playing: boolean): SVGSVGElement {
+	const svg = document.createElementNS(SVG_NS, 'svg');
+	svg.setAttribute('viewBox', '0 0 24 24');
+	svg.setAttribute('width', '20');
+	svg.setAttribute('height', '20');
+	svg.setAttribute('aria-hidden', 'true');
+	svg.setAttribute('focusable', 'false');
+	const path = document.createElementNS(SVG_NS, 'path');
+	path.setAttribute('d', playing ? 'M8 5v14M16 5v14' : 'M8 5l11 7-11 7z');
+	path.setAttribute('fill', playing ? 'none' : 'currentColor');
+	path.setAttribute('stroke', 'currentColor');
+	path.setAttribute('stroke-width', '2.5');
+	path.setAttribute('stroke-linecap', 'round');
+	path.setAttribute('stroke-linejoin', 'round');
+	svg.appendChild(path);
+	return svg;
+}
+
+/**
+ * Automatické přehrávání s tlačítkem pauza/přehrát (WCAG 2.2.2). Při prefers-reduced-motion se nespustí vůbec
+ * (tlačítko se nevytvoří). Počítadlo se zastaví i při najetí myší a při fokusu uvnitř karuselu, aniž by se změnil
+ * stav tlačítka. Na konci se vrací na první slide.
+ */
+export function attachAutoplay(options: AutoplayOptions): Autoplay {
+	const { embla, block, root, host, liveRegion = null, interval, labels = AUTOPLAY_LABELS, reducedMotion = prefersReducedMotion } = options;
+	if (reducedMotion() || embla.scrollSnapList().length <= 1) {
+		return { button: null, playing: () => false, pause() {}, play() {}, destroy() {} };
+	}
+
+	const button = document.createElement('button');
+	button.type = 'button';
+	button.className = `${block}__toggle`;
+	host.appendChild(button);
+
+	let isPlaying = true;
+	let held = false;
+	let timer: number | undefined;
+
+	const stop = (): void => {
+		if (timer !== undefined) window.clearTimeout(timer);
+		timer = undefined;
+	};
+	const schedule = (): void => {
+		stop();
+		if (!isPlaying || held) return;
+		timer = window.setTimeout(() => {
+			if (embla.canScrollNext()) embla.scrollNext();
+			else embla.scrollTo(0);
+		}, interval);
+	};
+	const render = (): void => {
+		button.setAttribute('aria-label', isPlaying ? labels.pause : labels.play);
+		button.replaceChildren(toggleIcon(isPlaying));
+		liveRegion?.setAttribute('aria-live', isPlaying ? 'off' : 'polite');
+		root.classList.toggle(`${block}--paused`, !isPlaying);
+	};
+	const set = (value: boolean): void => {
+		isPlaying = value;
+		render();
+		schedule();
+	};
+
+	const onToggle = (): void => set(!isPlaying);
+	const hold = (): void => {
+		held = true;
+		stop();
+	};
+	const release = (): void => {
+		held = false;
+		schedule();
+	};
+	const onFocusOut = (event: FocusEvent): void => {
+		if (!root.contains(event.relatedTarget as Node | null)) release();
+	};
+
+	button.addEventListener('click', onToggle);
+	root.addEventListener('mouseenter', hold);
+	root.addEventListener('mouseleave', release);
+	root.addEventListener('focusin', hold);
+	root.addEventListener('focusout', onFocusOut);
+	embla.on('select', schedule);
+	render();
+	schedule();
+
+	return {
+		button,
+		playing: () => isPlaying,
+		pause: () => set(false),
+		play: () => set(true),
+		destroy() {
+			stop();
+			button.removeEventListener('click', onToggle);
+			root.removeEventListener('mouseenter', hold);
+			root.removeEventListener('mouseleave', release);
+			root.removeEventListener('focusin', hold);
+			root.removeEventListener('focusout', onFocusOut);
+			embla.off('select', schedule);
+			root.classList.remove(`${block}--paused`);
+			liveRegion?.setAttribute('aria-live', 'polite');
+			button.remove();
+		},
+	};
+}

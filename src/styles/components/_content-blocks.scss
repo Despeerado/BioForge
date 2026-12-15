@@ -1,3 +1,5 @@
+@use '../base/mixins' as *;
+
 // Knihovna obsahových bloků pro WYSIWYG pole administrace (úvodní text, stránky, články, popisy kategorií).
 // Dokumentace a HTML snippety: content/README.md, content/blocks.html.
 // Pravidla:
@@ -41,6 +43,8 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 // Společné pro kořeny bloků
 .me-media,
 .me-tiles,
+.me-goals,
+.me-facts,
 .me-usp,
 .me-cta,
 .me-faq {
@@ -55,6 +59,10 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 // Nadpisy a odstavce bloků: Classic dává obsahu vlastní velikosti a okraje, proto zde výslovně
 .me-section__title,
 .me-media__title,
+.me-goals__title,
+.me-goal__title,
+.me-facts__title,
+.me-facts__value,
 .me-tile__title,
 .me-usp__title,
 .me-cta__title {
@@ -68,6 +76,9 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 
 .me-section__lead,
 .me-media__text,
+.me-goals__lead,
+.me-goal__text,
+.me-facts__text,
 .me-tile__text,
 .me-usp__text,
 .me-cta__text {
@@ -96,20 +107,10 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 // ---------------------------------------------------------------- Tlačítka
 // Selektor .me-btn.me-btn (0,2,0) přebíjí barvu odkazů obsahu Classicu i hover nativních .btn
 .me-btn.me-btn {
-	align-items: center;
-	border: 2px solid transparent;
-	border-radius: var(--me-radius-pill);
+	@include pill-button(var(--me-form-control), 26px);
+
 	box-sizing: border-box;
-	cursor: pointer;
-	display: inline-flex;
-	font-family: var(--me-font-body);
-	font-size: 16px;
-	font-weight: 600;
 	gap: 8px;
-	justify-content: center;
-	line-height: 1.2;
-	min-height: 48px;
-	padding: 10px 26px;
 	text-align: center;
 	text-decoration: none;
 	transition:
@@ -165,7 +166,7 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 // ---------------------------------------------------------------- Sekce
 .me-section {
 	background-color: var(--me-color-bg);
-	border-radius: 16px;
+	border-radius: var(--me-radius-xl);
 	box-sizing: border-box;
 	color: var(--me-color-text);
 	margin-block: 40px;
@@ -206,7 +207,7 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 
 .me-section__title {
 	color: var(--me-color-primary);
-	font-size: clamp(24px, 3.2vw, 34px);
+	font-size: clamp(24px, 3.2vw, 32px);
 }
 
 .me-section__lead {
@@ -268,7 +269,7 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 
 .me-media__img {
 	aspect-ratio: 4 / 3;
-	border-radius: 16px;
+	border-radius: var(--me-radius-xl);
 	display: block;
 	height: auto;
 	max-height: 420px;
@@ -304,7 +305,7 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 
 .me-media__title {
 	color: var(--me-color-primary);
-	font-size: clamp(22px, 3vw, 30px);
+	font-size: clamp(22px, 3vw, 28px);
 }
 
 .me-media__text {
@@ -320,6 +321,173 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 	// Modifikátor otáčí jen vizuální pořadí (v HTML je obrázek vždy první), na mobilu zůstává obrázek nahoře
 	.me-media--reverse .me-media__img {
 		order: 2;
+	}
+
+	// Bez fotky: text na jeden sloupec, dokud nejsou fotografie
+	.me-media--plain .me-media__inner {
+		gap: 24px;
+		grid-template-columns: minmax(0, 1fr);
+		max-width: 720px;
+	}
+}
+
+// ---------------------------------------------------------------- Cíle (široké řádky)
+// Markup: <li class="me-goal"> s nadpisem h3 s odkazem (roztažený přes celý řádek), textem a cenou od.
+// Bez panelu a bez ikon: řádky odděluje jen linka.
+.me-goals__title {
+	color: var(--me-color-primary);
+	font-size: clamp(24px, 3.2vw, 32px);
+}
+
+.me-goals__lead {
+	color: var(--me-color-muted);
+	font-size: 18px;
+	margin-top: 12px;
+}
+
+.me-goals__list {
+	border-top: 1px solid var(--me-color-border);
+	list-style: none;
+	margin: 24px 0 0;
+	padding: 0;
+}
+
+.me-goal {
+	border-bottom: 1px solid var(--me-color-border);
+	box-sizing: border-box;
+	display: grid;
+	gap: 4px 24px;
+	list-style: none;
+	margin: 0;
+	padding: 20px 40px 20px 0;
+	position: relative;
+
+	&::before {
+		content: none;
+	}
+
+	// Šipka vpravo naznačuje odkaz
+	&::after {
+		background-color: var(--me-color-fresh-strong);
+		content: '';
+		height: 20px;
+		inset-block: 0;
+		margin-block: auto;
+		mask: me-glyph-url(arrow) center / contain no-repeat;
+		position: absolute;
+		right: 4px;
+		transition: transform 0.2s;
+		width: 20px;
+	}
+
+	&:hover::after {
+		transform: translateX(4px);
+	}
+
+	&:hover .me-goal__title {
+		color: var(--me-color-fresh-strong);
+	}
+}
+
+.me-goal .me-goal__link {
+	color: inherit;
+	text-decoration: none;
+
+	&::after {
+		content: '';
+		inset: 0;
+		position: absolute;
+	}
+
+	&:hover {
+		color: inherit;
+	}
+
+	&:focus-visible {
+		outline: none;
+
+		&::after {
+			outline: 3px solid var(--me-color-primary);
+			outline-offset: -3px;
+		}
+	}
+}
+
+.me-goal__title {
+	color: var(--me-color-primary);
+	font-size: 22px;
+	line-height: 1.3;
+	transition: color 0.2s;
+}
+
+.me-goal__text {
+	color: var(--me-color-text);
+}
+
+.me-goal__price {
+	color: var(--me-color-primary);
+	font-family: var(--me-font-heading);
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.2;
+	margin: 0;
+	white-space: nowrap;
+}
+
+@container (width >= 640px) {
+	.me-goal {
+		align-items: center;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) 120px;
+		padding-block: 24px;
+	}
+
+	.me-goal__price {
+		text-align: right;
+	}
+}
+
+// ---------------------------------------------------------------- Fakta (výrazná hodnota + popis)
+// Typografický blok bez fotky a bez panelu: hodnota v Exo 2, pod ní věta.
+.me-facts__title {
+	color: var(--me-color-primary);
+	font-size: clamp(24px, 3.2vw, 32px);
+}
+
+.me-facts__list {
+	display: grid;
+	gap: 24px;
+	grid-template-columns: minmax(0, 1fr);
+	list-style: none;
+	margin: 24px 0 0;
+	padding: 0;
+}
+
+.me-facts__item {
+	border-top: 3px solid var(--me-color-primary);
+	list-style: none;
+	margin: 0;
+	padding: 16px 0 0;
+
+	&::before {
+		content: none;
+	}
+}
+
+.me-facts__value {
+	color: var(--me-color-primary);
+	font-size: 28px;
+	line-height: 1.25;
+}
+
+.me-facts__text {
+	color: var(--me-color-muted);
+	margin-top: 8px;
+}
+
+@container (width >= 640px) {
+	.me-facts__list {
+		gap: 32px;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 }
 
@@ -338,7 +506,7 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 .me-tile {
 	background-color: var(--me-color-white);
 	border: 1px solid var(--me-color-border);
-	border-radius: 16px;
+	border-radius: var(--me-radius-xl);
 	box-sizing: border-box;
 	color: var(--me-color-text);
 	display: flex;
@@ -392,7 +560,7 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 	text-decoration: none;
 
 	&::after {
-		border-radius: 16px;
+		border-radius: var(--me-radius-xl);
 		content: '';
 		inset: 0;
 		position: absolute;
@@ -481,7 +649,7 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 
 .me-usp__title {
 	color: var(--me-color-primary);
-	font-size: 17px;
+	font-size: 16px;
 }
 
 .me-usp__text {
@@ -506,7 +674,7 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 .me-cta__inner {
 	align-items: flex-start;
 	background-color: var(--me-color-primary);
-	border-radius: 16px;
+	border-radius: var(--me-radius-xl);
 	color: var(--me-color-white);
 	display: flex;
 	flex-direction: column;
@@ -516,7 +684,7 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 
 .me-cta__title {
 	color: var(--me-color-white);
-	font-size: clamp(22px, 3vw, 30px);
+	font-size: clamp(22px, 3vw, 28px);
 }
 
 .me-cta__text {
@@ -536,12 +704,14 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 // ---------------------------------------------------------------- FAQ (nativní details/summary)
 .me-faq {
 	interpolate-size: allow-keywords;
+	margin-inline: auto;
+	max-width: var(--me-faq-max); // stejná šířka v sekci titulní strany jako na stránce Časté dotazy
 }
 
 .me-faq__item {
 	background-color: var(--me-color-white);
 	border: 1px solid var(--me-color-border);
-	border-radius: 12px;
+	border-radius: var(--me-radius-md);
 	margin: 0 0 10px;
 	overflow: hidden;
 	transition: border-color 0.2s;
@@ -636,6 +806,8 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 	.me-faq__q::after,
 	.me-tile,
 	.me-tile::after,
+	.me-goal::after,
+	.me-goal__title,
 	.me-btn.me-btn {
 		transition: none;
 	}
@@ -661,4 +833,10 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 .homepage-box.welcome-wrapper .welcome:has(.me-section, .me-usp, .me-media) .me-section__head {
 	margin-inline: auto;
 	max-width: 720px;
+}
+
+// FAQ v sekci titulní strany: stejná šířka jako na stránce Časté dotazy (reset výše by ji zrušil)
+.homepage-box.welcome-wrapper .welcome:has(.me-section, .me-usp, .me-media) .me-faq {
+	margin-inline: auto;
+	max-width: var(--me-faq-max);
 }

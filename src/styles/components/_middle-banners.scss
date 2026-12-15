@@ -1,0 +1,219 @@
+// Střední bannery na titulní straně (pozice "Střed" v adminu) a rozšířené texty bannerů.
+// DOM Shoptetu: div.middle-banners-wrapper > .content-wrapper-in > .container > .row.banners-content.body-banners
+// > .col-sm-4 | .col-sm-8 > .banner-wrapper > a > img + span.extended-banner-texts
+// > (.extended-banner-title, .extended-banner-text, .extended-banner-link). Texty jsou volitelné.
+// Šířky sloupců (4 a 8) ruší grid: bannery jsou vždy stejně široké.
+
+// Rozšířené texty přes obrázek. Vkládá se do odkazu banneru (rodič má position: relative a overflow: hidden).
+// Text vlevo dole na tmavém přechodu (--me-banner-scrim), popis jen od 768 px. Tlačítko je span uvnitř odkazu,
+// proto nenese vlastní odkaz, celá karta je jeden cíl.
+@mixin extended-texts {
+	.extended-banner-texts {
+		align-items: flex-start;
+		background-image: var(--me-banner-scrim);
+		box-sizing: border-box;
+		color: var(--me-color-white);
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		inset: auto 0 0;
+		justify-content: flex-end;
+		max-width: none;
+		padding: var(--me-banner-pad);
+		pointer-events: none; // klik projde na odkaz banneru
+		position: absolute;
+		text-align: left;
+		width: 100%;
+	}
+
+	// Shoptet staví všechny tři texty absolutně (bílé pozadí 90 %, padding 5 px, pevné posuny): vrací se do toku
+	.extended-banner-title,
+	.extended-banner-text,
+	.extended-banner-link {
+		background-color: transparent;
+		border: 0;
+		box-shadow: none;
+		inset: auto;
+		padding: 0;
+		position: static;
+		width: auto;
+	}
+
+	.extended-banner-title {
+		color: var(--me-color-white);
+		display: block;
+		font-family: var(--me-font-heading);
+		font-size: 20px; // html má v Classicu font-size 10px
+		font-weight: 700;
+		line-height: 1.2;
+		margin: 0;
+		max-width: 22ch;
+		text-transform: none;
+		text-wrap: balance;
+	}
+
+	.extended-banner-text {
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		color: var(--me-color-white);
+		display: none; // pod 768 px jen nadpis a tlačítko
+		font-family: var(--me-font-body);
+		font-size: 16px;
+		line-height: 1.45;
+		margin: 0;
+		max-width: 52ch;
+		overflow: hidden;
+	}
+
+	.extended-banner-link {
+		align-items: center;
+		background-color: var(--me-color-white);
+		border-radius: var(--me-radius-pill);
+		box-sizing: border-box;
+		color: var(--me-color-primary);
+		display: inline-flex;
+		font-family: var(--me-font-body);
+		font-size: 15px;
+		font-weight: 600;
+		line-height: 1.2;
+		margin-top: 4px;
+		min-height: 44px;
+		padding: 10px 22px;
+		text-decoration: none;
+		transition:
+			background-color 0.2s,
+			color 0.2s;
+	}
+
+	// Prázdné texty (Shoptet přidává třídu extended-empty): žádný přechod ani prázdné tlačítko
+	&.extended-empty .extended-banner-texts,
+	.extended-banner-texts:empty,
+	.extended-banner-texts .extended-banner-title:empty,
+	.extended-banner-texts .extended-banner-text:empty,
+	.extended-banner-texts .extended-banner-link:empty {
+		display: none;
+	}
+
+	&:hover .extended-banner-link,
+	&:focus-visible .extended-banner-link {
+		background-color: var(--me-color-surface-fresh);
+	}
+
+	// Výška karty (7:3) roste s šířkou, proto se text přidává postupně: tablet nadpis 22 px a tlačítko,
+	// od 1024 px nadpis 28 px, od 1200 px i popis (2 řádky)
+	@media (width >= 768px) {
+		.extended-banner-title {
+			font-size: 22px;
+		}
+	}
+
+	@media (width >= 1024px) {
+		.extended-banner-title {
+			font-size: 28px;
+		}
+	}
+
+	@media (width >= 1200px) {
+		.extended-banner-text:not(:empty) {
+			-webkit-box-orient: vertical;
+			display: -webkit-box;
+		}
+	}
+}
+
+// Focus ring ve dvou barvách (vidět na tmavém i světlém obrázku), kreslí ho pseudoprvek uvnitř ořezu karty
+@mixin card-focus {
+	&:focus-visible {
+		outline: 2px solid transparent;
+
+		&::after {
+			border-radius: inherit;
+			box-shadow:
+				inset 0 0 0 3px var(--me-carousel-focus-outer),
+				inset 0 0 0 6px var(--me-carousel-focus-inner);
+			content: '';
+			inset: 0;
+			pointer-events: none;
+			position: absolute;
+		}
+	}
+}
+
+// Pás středních bannerů: Shoptet mu jako .homepage-box dává pozadí a rámeček, tady je průhledný
+.middle-banners-wrapper {
+	background-color: transparent;
+	border-block: 0;
+	padding-block: 8px;
+}
+
+// .container.row Bootstrapu má záporné okraje -10 px a sloupce padding 10 px; kvůli nim přetékala titulní strana
+// o 10 px. Řadu nahrazuje grid, okraje i padding se ruší.
+.middle-banners-wrapper .banners-content {
+	display: grid;
+	gap: var(--me-banner-gap);
+	grid-template-columns: minmax(0, 1fr);
+	margin-inline: 0;
+
+	&::before,
+	&::after {
+		content: none; // clearfix Bootstrapu by se ve gridu stal prázdnou buňkou
+	}
+
+	> [class*='col-'] {
+		float: none;
+		min-width: 0;
+		padding: 0;
+		width: auto;
+	}
+
+	@media (width >= 768px) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+// Samostatný banner (jen jeden sloupec) zabírá celou řadu
+.middle-banners-wrapper .banners-content > [class*='col-']:only-child {
+	grid-column: 1 / -1;
+}
+
+.middle-banners-wrapper .banner-wrapper {
+	aspect-ratio: var(--me-banner-ratio);
+	background-color: var(--me-color-surface);
+	border-radius: var(--me-banner-radius);
+	margin: 0;
+	overflow: hidden;
+	position: relative;
+
+	> a {
+		display: block;
+		height: 100%;
+		position: relative;
+		text-decoration: none;
+
+		@include card-focus;
+	}
+
+	img {
+		display: block;
+		height: 100%;
+		max-width: none;
+		object-fit: cover;
+		width: 100%;
+	}
+
+	> a {
+		@include extended-texts;
+	}
+
+	// Jemný zoom obrázku při najetí, jen pro uživatele bez omezení pohybu
+	@media (prefers-reduced-motion: no-preference) {
+		img {
+			transition: transform var(--me-banner-transition);
+		}
+
+		> a:hover img,
+		> a:focus-visible img {
+			transform: scale(1.04);
+		}
+	}
+}

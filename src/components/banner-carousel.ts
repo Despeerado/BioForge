@@ -1,6 +1,6 @@
 import EmblaCarousel, { type EmblaCarouselType, type EmblaOptionsType } from 'embla-carousel';
 import { devLog } from '../core/log';
-import { attachCarouselControls, type CarouselControls } from './carousel-controls';
+import { attachAutoplay, attachCarouselControls, type Autoplay, type CarouselControls } from './carousel-controls';
 
 // Karusel bannerů na úvodní stránce. Shoptet dodává Bootstrap 3 karusel (#carousel > .carousel-inner > .item),
 // komponenta ho vypne, přestaví DOM do struktury Embla (viewport > container > slides) a přidá ovládání.
@@ -8,6 +8,7 @@ import { attachCarouselControls, type CarouselControls } from './carousel-contro
 
 const BLOCK = 'banner-carousel';
 const READY_ATTR = 'meCarousel';
+const DEFAULT_INTERVAL_MS = 5000;
 
 export interface BannerDom {
 	stage: HTMLElement;
@@ -129,6 +130,8 @@ export function initBannerCarousel(root: HTMLElement | null = document.querySele
 	if (existing) return existing;
 	if (root.dataset[READY_ATTR]) return null;
 
+	// Interval nativního karuselu (data-interval) se přečte dřív, než ho disableBootstrapCarousel odstraní
+	const interval = Number(root.getAttribute('data-interval')) || DEFAULT_INTERVAL_MS;
 	disableBootstrapCarousel(root);
 	const dom = buildCarouselDom(root);
 	if (!dom) return null;
@@ -136,7 +139,9 @@ export function initBannerCarousel(root: HTMLElement | null = document.querySele
 
 	const options: EmblaOptionsType = { align: 'start', containScroll: 'trimSnaps', loop: false };
 	const embla = EmblaCarousel(viewport, options);
-	// Bez autoplaye mění slide jen uživatel, proto čtečka změnu ohlásí
+	// Měření před vložením ovládání (zápisů do DOM), aby nevzniklo druhé vynucené rozvržení
+	const visibleIndexes = visibleSlideIndexes(viewport, slides);
+	// Při přehrávání se změny neohlašují (autoplay by čtečku zahlcoval), při pauze a bez autoplaye ano
 	container.setAttribute('aria-live', 'polite');
 
 	const controls: CarouselControls = attachCarouselControls({
@@ -151,12 +156,14 @@ export function initBannerCarousel(root: HTMLElement | null = document.querySele
 			dot: (index, count) => (count === slides.length ? `Přejít na banner ${index + 1}` : `Přejít na pozici ${index + 1} z ${count}`),
 		},
 	});
-	loadSlideImages(slides, visibleSlideIndexes(viewport, slides));
+	const autoplay: Autoplay = attachAutoplay({ embla, block: BLOCK, root, host: root, liveRegion: container, interval });
+	loadSlideImages(slides, visibleIndexes);
 	root.dataset[READY_ATTR] = '1';
 
 	const handle: BannerCarouselHandle = {
 		embla,
 		destroy() {
+			autoplay.destroy();
 			controls.destroy();
 			embla.destroy();
 			container.removeAttribute('aria-live');

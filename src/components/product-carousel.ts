@@ -171,7 +171,10 @@ export function initProductCarousel(group: HTMLElement, index = 0): ProductCarou
 
 /** Spustí karusely nad všemi produktovými skupinami v dané oblasti. */
 export function initProductCarousels(scope: ParentNode = document): ProductCarouselHandle[] {
-	return findProductGroups(scope).flatMap((group, index) => {
+	const groups = findProductGroups(scope);
+	// Nejdřív všechny zápisy do DOM, teprve potom měření (Embla): jinak by každá skupina vynutila nové rozvržení
+	groups.forEach((group, index) => buildProductCarouselDom(group, index));
+	return groups.flatMap((group, index) => {
 		const handle = initProductCarousel(group, index);
 		return handle ? [handle] : [];
 	});

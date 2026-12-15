@@ -7,13 +7,14 @@
 // (původní Bootstrap DOM jako řada karet se scroll-snap) i po ní (Embla DOM): bez skoku layoutu.
 
 @use 'carousel-controls' as controls;
+@use 'middle-banners' as mb;
 
 $dots-height: 40px; // rezerva pod karuselem: 12 px odsazení + 24 px tečka + 4 px na focus ring
 
 @mixin card {
 	aspect-ratio: 2 / 3;
 	background-color: var(--me-color-surface);
-	border-radius: 10px;
+	border-radius: var(--me-banner-radius);
 	overflow: hidden;
 	position: relative;
 }
@@ -94,6 +95,8 @@ $dots-height: 40px; // rezerva pod karuselem: 12 px odsazení + 24 px tečka + 4
 			a {
 				display: block;
 				height: 100%;
+
+				@include mb.extended-texts;
 			}
 		}
 
@@ -133,6 +136,9 @@ $dots-height: 40px; // rezerva pod karuselem: 12 px odsazení + 24 px tečka + 4
 		a {
 			display: block;
 			height: 100%;
+
+			// Rozšířené texty (nadpis, popis, tlačítko) stejně jako u středních bannerů; zatím prázdné (extended-empty)
+			@include mb.extended-texts;
 		}
 
 		img {
@@ -181,6 +187,35 @@ $dots-height: 40px; // rezerva pod karuselem: 12 px odsazení + 24 px tečka + 4
 		padding-bottom: 4px;
 	}
 
+	// Pauza/přehrát (WCAG 2.2.2): vlevo od teček, v řadě pod karuselem (výška řady $dots-height)
+	&__toggle {
+		align-items: center;
+		background: none;
+		border: 0;
+		border-radius: 50%;
+		bottom: 0;
+		color: var(--me-carousel-dot-active);
+		cursor: pointer;
+		display: flex;
+		height: 32px;
+		justify-content: center;
+		left: var(--me-container-edge);
+		padding: 0;
+		position: absolute;
+		width: 32px;
+
+		&:hover {
+			background-color: var(--me-color-surface-fresh);
+		}
+
+		&:focus-visible {
+			box-shadow:
+				0 0 0 2px var(--me-carousel-focus-inner),
+				0 0 0 4px var(--me-carousel-focus-outer);
+			outline: 2px solid transparent;
+		}
+	}
+
 	&--static &__dots {
 		visibility: hidden; // zachová výšku, takže se obsah pod karuselem neposune
 	}
@@ -196,11 +231,19 @@ $dots-height: 40px; // rezerva pod karuselem: 12 px odsazení + 24 px tečka + 4
 		height: 24px;
 		justify-content: center;
 		padding: 0;
+		position: relative;
 		width: 24px;
+
+		// Neviditelná cílová plocha 24 x 44 px (výška přes okraje, aby se sousední tečky nepřekrývaly)
+		&::after {
+			content: '';
+			inset: -10px 0;
+			position: absolute;
+		}
 
 		&::before {
 			background-color: currentcolor;
-			border-radius: 5px;
+			border-radius: var(--me-radius-xs);
 			content: '';
 			height: 10px;
 			width: 10px;

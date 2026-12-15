@@ -13,22 +13,20 @@
 // Skupiny podle struktury Shoptetu (stejný výběr jako v product-carousel.ts)
 $group: "[data-testid^='productGroup_'], .products-block[class*='homepage-products-']";
 
-// Rozměry karet. Šířka karty pro padding 20 px (mobil 12 px) a rámeček 1 px vychází na vnitřní šířku
-// 108 px (150 px) až 274 px (316 px). Cena (20 px) a tlačítko Do košíku se vejdou i na 150 px,
-// protože na mobilu leží pod sebou (Shoptet .columns-mobile-2).
+// Rozměry karet: na mobilu 42 vw (2 karty a ukázka třetí, peek), od 576 px pevné šířky. Karta je měkká dlaždice
+// bez rámečku a odsazení (_product-card.scss), šířka karty je tedy šířka plochy obrázku. Cena (18 px) a kulaté
+// tlačítko 44 px se vejdou vedle sebe i na 150 px.
 .type-index {
 	--pc-gap: 12px;
-	--pc-card-width: 150px;
-	--pc-card-inset: 13px; // rámeček 1 px + padding karty 12 px
+	--pc-card-width: 42vw;
 
 	@media (width >= 576px) {
-		--pc-card-width: 180px;
+		--pc-card-width: 200px;
 	}
 
 	@media (width >= 768px) {
 		--pc-gap: 20px;
-		--pc-card-width: 220px;
-		--pc-card-inset: 21px; // rámeček 1 px + padding karty 20 px
+		--pc-card-width: 230px;
 	}
 
 	@media (width >= 992px) {
@@ -40,7 +38,7 @@ $group: "[data-testid^='productGroup_'], .products-block[class*='homepage-produc
 	}
 
 	@media (width >= 1400px) {
-		--pc-card-width: 316px;
+		--pc-card-width: 300px;
 	}
 }
 
@@ -121,12 +119,11 @@ $group: "[data-testid^='productGroup_'], .products-block[class*='homepage-produc
 		touch-action: pan-y pinch-zoom;
 	}
 
-	// Šipky leží uprostřed obrázku produktu (rámeček + padding karty, polovina výšky obrázku 423:318)
-	// na hranách kontejneru. Nad kartami musí jít zvolit jejich odkazy, proto je šipka malá a kulatá.
+	// Šipky leží uprostřed plochy obrázku (výška = šířka karty / poměr stran plochy) na hranách kontejneru. Nad kartami musí jít zvolit jejich odkazy, proto je šipka malá a kulatá.
 	&__arrow {
 		@include controls.arrow;
 
-		top: calc(var(--pc-card-inset) + (var(--pc-card-width) - 2 * var(--pc-card-inset)) * 318 / 423 / 2);
+		top: calc(var(--pc-card-width) / var(--me-card-image-ratio) / 2);
 
 		// Střed šipky leží na hraně kontejneru, procenta odkazují na šířku .product-carousel__stage
 		&--prev {

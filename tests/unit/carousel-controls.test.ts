@@ -196,3 +196,62 @@ describe('attachCarouselControls', () => {
 		expect(controls.prev.disabled).toBe(false);
 	});
 });
+
+describe('attachAutoplay', () => {
+	function fakeEmbla(snaps = 3): unknown {
+		let selected = 0;
+		const handlers: Record<string, Array<() => void>> = {};
+		return {
+			scrollSnapList: () => Array.from({ length: snaps }),
+			canScrollNext: () => selected < snaps - 1,
+			scrollNext: () => {
+				selected += 1;
+				handlers.select?.forEach((h) => h());
+			},
+			scrollTo: (i: number) => {
+				selected = i;
+				handlers.select?.forEach((h) => h());
+			},
+			on: (name: string, h: () => void) => {
+				(handlers[name] ??= []).push(h);
+			},
+			off: () => {},
+		};
+	}
+
+	it('přehrává, tlačítko pauza zastaví a přepne popisek a aria-live', async () => {
+		const { attachAutoplay } = await import('../../src/components/carousel-controls');
+		vi.useFakeTimers();
+		const root = document.createElement('div');
+		const live = document.createElement('div');
+		document.body.append(root);
+		const embla = fakeEmbla() as Parameters<typeof attachAutoplay>[0]['embla'];
+		const scrollNext = vi.spyOn(embla, 'scrollNext');
+		const autoplay = attachAutoplay({ embla, block: 'b', root, host: root, liveRegion: live, interval: 1000, reducedMotion: () => false });
+		expect(autoplay.button?.getAttribute('aria-label')).toBe('Zastavit automatické přehrávání');
+		expect(live.getAttribute('aria-live')).toBe('off');
+		vi.advanceTimersByTime(1000);
+		expect(scrollNext).toHaveBeenCalledTimes(1);
+		autoplay.button?.click();
+		expect(autoplay.playing()).toBe(false);
+		expect(autoplay.button?.getAttribute('aria-label')).toBe('Spustit automatické přehrávání');
+		expect(live.getAttribute('aria-live')).toBe('polite');
+		vi.advanceTimersByTime(5000);
+		expect(scrollNext).toHaveBeenCalledTimes(1);
+		autoplay.button?.click();
+		vi.advanceTimersByTime(1000);
+		expect(scrollNext).toHaveBeenCalledTimes(2);
+		autoplay.destroy();
+		expect(root.querySelector('button')).toBeNull();
+		vi.useRealTimers();
+	});
+
+	it('při prefers-reduced-motion ani u jediného slidu se nespustí a nemá tlačítko', async () => {
+		const { attachAutoplay } = await import('../../src/components/carousel-controls');
+		const root = document.createElement('div');
+		const embla = fakeEmbla() as Parameters<typeof attachAutoplay>[0]['embla'];
+		expect(attachAutoplay({ embla, block: 'b', root, host: root, interval: 1000, reducedMotion: () => true }).button).toBeNull();
+		const single = fakeEmbla(1) as Parameters<typeof attachAutoplay>[0]['embla'];
+		expect(attachAutoplay({ embla: single, block: 'b', root, host: root, interval: 1000, reducedMotion: () => false }).button).toBeNull();
+	});
+});

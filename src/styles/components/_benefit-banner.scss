@@ -1,0 +1,122 @@
+// Konkurenční výhody: nativní bannery Shoptetu (Bannery > Konkurenční výhody), zobrazené na titulní straně,
+// v kategorii a na detailu produktu (.position--benefitHomepage|Category|Product). Vzhled odpovídá obsahovému
+// bloku .me-usp: ikona v kruhu, nadpis a text, mřížka 1, 2 a 4 sloupce.
+// Položka: .benefitBanner__item > a.benefitBanner__link (jen s cílovou URL) > obrázek + .benefitBanner__content.
+// Prefix .content-wrapper (0,2,0 a víc) přebíjí výchozí flex rozložení šablony.
+
+/* stylelint-disable selector-class-pattern -- třídy Shoptetu jsou camelCase (benefitBanner__item) */
+
+.content-wrapper .benefitBanner {
+	display: grid;
+	font-family: var(--me-font-body);
+	font-size: 16px;
+	gap: 20px 24px;
+	grid-template-columns: minmax(0, 1fr);
+	line-height: 1.55;
+	margin-block: 32px;
+}
+
+.content-wrapper .benefitBanner__item,
+.content-wrapper .benefitBanner__link {
+	align-items: flex-start;
+	display: flex;
+	gap: 14px;
+	margin: 0;
+	max-width: none;
+	padding: 0;
+	width: auto;
+}
+
+.content-wrapper .benefitBanner__link {
+	color: inherit;
+	text-decoration: none;
+
+	&:hover .benefitBanner__title,
+	&:focus-visible .benefitBanner__title {
+		text-decoration: underline;
+	}
+}
+
+// Ikona z administrace (SVG nebo PNG) v kruhu jako .me-usp__icon
+.content-wrapper .benefitBanner__item img {
+	background-color: var(--me-color-surface-fresh);
+	border-radius: 50%;
+	box-sizing: border-box;
+	flex: none;
+	height: 52px;
+	object-fit: contain;
+	padding: 12px;
+	width: 52px;
+}
+
+.content-wrapper .benefitBanner__content {
+	display: grid;
+	gap: 2px;
+	min-width: 0;
+	text-align: start;
+}
+
+.content-wrapper .benefitBanner__title {
+	color: var(--me-color-text);
+	font-family: var(--me-font-heading);
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+.content-wrapper .benefitBanner__data {
+	color: var(--me-color-muted);
+	font-size: 16px;
+	line-height: 1.55;
+}
+
+@media (width >= 520px) {
+	.content-wrapper .benefitBanner {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (width >= 1024px) {
+	.content-wrapper .benefitBanner {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+// Karta výhody: jednotný vzhled na titulní straně, v kategorii i na detailu. Plocha surface-fresh,
+// zaoblení a odsazení jako ostatní karty.
+.content-wrapper .benefitBanner__item {
+	background-color: var(--me-color-surface-fresh);
+	border-radius: var(--me-banner-radius);
+	padding: 16px 18px;
+
+	// Odkaz zabere celou kartu
+	> .benefitBanner__link {
+		flex: 1;
+		min-width: 0;
+	}
+
+	// Ikona z administrace chybí (nebo není nahraná): zelený kruh se zaškrtnutím jako zástupná ikona,
+	// aby karta nepůsobila rozbitě. Ikona s obrázkem ::before nemá. Zaškrtnutí je CSS maska (jako me-glyph).
+	&:not(:has(img))::before {
+		background-color: var(--me-color-fresh-strong);
+		border-radius: 50%;
+		content: '';
+		flex: none;
+		height: 40px;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M12 20.5l5.5 5.5L28 15' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+			center / contain no-repeat;
+		width: 40px;
+	}
+
+	// Obrázek v kartě dostane bílý kruh, aby se oddělil od plochy
+	img {
+		background-color: var(--me-color-white);
+	}
+}
+
+// Pás výhod jen na titulní straně a v košíku (rozhodnutí 2026-12-14); v kategorii a na detailu by opakoval fakta
+// z řádků pod tlačítkem Do košíku a z hlavní lišty (doprava zdarma).
+.type-category .benefitBanner,
+.type-detail .benefitBanner {
+	display: none;
+}
