@@ -1,0 +1,1 @@
+Zdroj: https://github.com/checkout-page/ecommerce-skills (skills/product-copy), commit 699f8956c6eb00deac6cee07aabe63c953878eb7, staženo 2026-12-15. Licence MIT (LICENSE). Neaktualizuje se automaticky.
