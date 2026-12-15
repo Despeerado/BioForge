@@ -5,7 +5,8 @@ import { decorateProductCard, readDetailProductId } from './favorite-button';
 
 // „Hodí se k tomuto produktu“: karty produktů ze stejné kategorie pod popisem detailu. Shoptet Free nemá
 // související produkty, proto se karty berou z HTML výpisu kategorie (poslední odkaz drobečkové navigace)
-// a chybějící se doplní z /sortiment/. Karty mají strukturu výpisu (`.products-block > .product`), takže
+// a chybějící se doplní z /sortiment/. Pořadí: nejdřív ruční odkazy „Hodí se k:“ z popisu produktu (editor je
+// vloží do textu, rozhodnutí 2026-12-10), pak kategorie, pak zbytek katalogu. Karty mají strukturu výpisu (`.products-block > .product`), takže
 // platí styly karet, srdíčko Oblíbené i nativní formulář Do košíku. Sekce se vloží hned jako kostra
 // s rezervovanou výškou (bez CLS), karty se stáhnou až poblíž okna nebo ve volné chvíli. Chyba sítě sekci odstraní.
 // Styly: src/styles/components/_similar-products.scss.
@@ -29,15 +30,56 @@ function cardPath(card: HTMLElement): string | null {
 	return href ? new URL(href, window.location.origin).pathname : null;
 }
 
-/** Karty z kategorie bez aktuálního produktu, do `max` doplněné z ostatních (v pořadí výpisu). */
-export function selectSimilar(currentId: string, categoryCards: CardMap | null, allCards: CardMap | null, currentPath: string = window.location.pathname, max: number = SIMILAR_MAX): HTMLElement[] {
-	const picked = new Map<string, HTMLElement>();
-	for (const source of [categoryCards, allCards]) {
-		for (const [id, card] of source ?? []) {
-			if (picked.size >= max) break;
-			if (id === currentId || cardPath(card) === currentPath || picked.has(id)) continue;
-			picked.set(id, card);
+/** Adresa jako cesta s koncovým lomítkem (porovnání odkazů z popisu s adresami karet). */
+function normalizePath(path: string): string {
+	return path.endsWith('/') ? path : `${path}/`;
+}
+
+/**
+ * Ruční odkazy „Hodí se k:“ z popisu produktu: odstavec, jehož tučný úvod začíná „Hodí se k“, a jeho odkazy
+ * na stejný web (v pořadí v textu, bez duplicit). Odkazy mimo web a bez cesty se ignorují.
+ */
+export function readManualPaths(root: ParentNode = document): string[] {
+	const paths: string[] = [];
+	for (const paragraph of root.querySelectorAll<HTMLElement>('.p-detail-tabs-wrapper .basic-description p, #description p')) {
+		const intro = paragraph.querySelector('strong')?.textContent ?? '';
+		if (!/^\s*hodí se k/i.test(intro)) continue;
+		for (const link of paragraph.querySelectorAll<HTMLAnchorElement>('a[href]')) {
+			const url = new URL(link.getAttribute('href') ?? '', window.location.origin);
+			const path = normalizePath(url.pathname);
+			if (url.origin !== window.location.origin || path === '/' || paths.includes(path)) continue;
+			paths.push(path);
 		}
+	}
+	return paths;
+}
+
+/**
+ * Karty do `max`: ruční odkazy z popisu (`manualPaths`, v pořadí v textu), pak karty z kategorie, pak zbytek
+ * katalogu (v pořadí výpisu). Aktuální produkt se nikdy nenabízí.
+ */
+export function selectSimilar(
+	currentId: string,
+	categoryCards: CardMap | null,
+	allCards: CardMap | null,
+	currentPath: string = window.location.pathname,
+	manualPaths: readonly string[] = [],
+	max: number = SIMILAR_MAX,
+): HTMLElement[] {
+	const picked = new Map<string, HTMLElement>();
+	const consider = (id: string, card: HTMLElement): void => {
+		if (picked.size >= max || id === currentId || cardPath(card) === currentPath || picked.has(id)) return;
+		picked.set(id, card);
+	};
+	const pool = new Map<string, HTMLElement>([...(allCards ?? []), ...(categoryCards ?? [])]);
+	for (const path of manualPaths) {
+		for (const [id, card] of pool) {
+			const cardUrl = cardPath(card);
+			if (cardUrl && normalizePath(cardUrl) === normalizePath(path)) consider(id, card);
+		}
+	}
+	for (const source of [categoryCards, allCards]) {
+		for (const [id, card] of source ?? []) consider(id, card);
 	}
 	return Array.from(picked.values());
 }
@@ -93,7 +135,7 @@ async function load(section: HTMLElement, currentId: string, fetcher: typeof fet
 	const categoryUrl = readCategoryUrl();
 	try {
 		const [category, all] = await Promise.all([categoryUrl ? loadCards(fetcher, categoryUrl).catch(() => null) : Promise.resolve(null), loadCards(fetcher).catch(() => null)]);
-		const cards = selectSimilar(currentId, category, all);
+		const cards = selectSimilar(currentId, category, all, window.location.pathname, readManualPaths());
 		if (cards.length === 0) throw new Error('Žádné karty k zobrazení');
 		renderSimilar(section, cards);
 	} catch (error) {

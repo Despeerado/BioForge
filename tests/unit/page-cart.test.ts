@@ -1,11 +1,19 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { init } from '../../src/pages/cart';
 
 const cart = (total: string, extra: string): string => `<div class="cart-inner"><div class="cart-content">
 	<ol class="cart-header"></ol><table class="cart-table"></table><div class="extras-wrapper">${extra}</div></div>
 	<strong data-testid="recapFullPrice">${total}</strong></div>`;
 
+beforeEach(() => {
+	vi.stubGlobal(
+		'fetch',
+		vi.fn(() => Promise.reject(new Error('offline'))),
+	);
+});
+
 afterEach(() => {
+	vi.unstubAllGlobals();
 	document.body.innerHTML = '';
 });
 

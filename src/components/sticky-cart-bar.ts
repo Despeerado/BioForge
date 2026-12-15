@@ -38,7 +38,8 @@ export function needsVariant(root: Document = document): boolean {
 }
 
 function scrollToVariant(root: Document): void {
-	const target = root.querySelector<HTMLElement>(VARIANT_SELECTOR);
+	// Nativní select je po nasazení volby varianty skrytý (display: none), cílem je první přepínač
+	const target = root.querySelector<HTMLElement>('.me-variants input:not(:disabled)') ?? root.querySelector<HTMLElement>(VARIANT_SELECTOR);
 	if (!target) return;
 	const behavior = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 	target.scrollIntoView({ block: 'center', behavior });

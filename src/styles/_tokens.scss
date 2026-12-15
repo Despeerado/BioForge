@@ -127,6 +127,7 @@
 :root {
 	--me-detail-control: 52px; // výška množství a tlačítka Do košíku
 	--me-detail-select: 48px; // výška výběru varianty
+	--me-detail-chip: 44px; // výška přepínačů varianty a množství (cílová plocha 44 px)
 	--me-detail-amount: 44px; // šířka pole množství
 	--me-detail-step: 44px; // šířka tlačítek plus a mínus (cílová plocha 44 px)
 	--me-detail-radius: 10px;
@@ -356,10 +357,12 @@
 /* Košík: lišta dopravy zdarma má pevnou výšku (bez CLS při vložení JS) */
 :root {
 	--me-free-shipping-h: 92px;
+	--me-fill-h: 370px; // kostra bloku Doplňte do dopravy zdarma (nadpis a tři řádky pod sebou)
 }
 
 @media (width >= 768px) {
 	:root {
 		--me-free-shipping-h: 76px;
+		--me-fill-h: 176px; // nadpis a jeden řádek ze tří sloupců
 	}
 }

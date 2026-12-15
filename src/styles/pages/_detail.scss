@@ -131,6 +131,11 @@
 		font-weight: 400;
 	}
 
+	// Měrná cena bez hodnoty skrývá src/components/price-measure.ts; Classic dává .price-measure display: block, atribut hidden by přebil
+	.price-measure[hidden] {
+		display: none;
+	}
+
 	// Dostupnost: zelená tečka před popiskem
 	.availability-value {
 		margin-bottom: var(--me-detail-gap-16);
@@ -213,6 +218,154 @@
 			box-shadow: 0 0 0 1px var(--me-color-fresh-strong); // s rámečkem 2 px plná linka (5,1:1)
 			outline: 2px solid transparent;
 		}
+	}
+
+	// Volba varianty ve dvou krocích (src/components/variant-picker.ts): přepínače nad nativním selectem, který
+	// po nasazení komponenty zmizí (bez JS zůstává select). Label „Varianta“ nahrazují popisky skupin.
+	[data-me-variants] #simple-variants-select {
+		display: none;
+	}
+
+	.variant-list:has([data-me-variants]) > th {
+		display: none;
+	}
+
+	// Množství (src/components/quantity-presets.ts) a varianty sdílejí vzhled přepínačů
+	.me-variants,
+	.me-qty {
+		display: grid;
+		gap: var(--me-detail-gap-16);
+		margin: 0 0 var(--me-detail-gap-16);
+		max-width: var(--me-detail-control-max);
+	}
+
+	.me-variants__group {
+		display: grid;
+		gap: var(--me-detail-gap-8);
+	}
+
+	.me-variants__label,
+	.me-qty__label {
+		color: var(--me-color-text);
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.me-variants__options {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--me-detail-gap-8);
+	}
+
+	.me-variants__option,
+	.me-qty__option {
+		cursor: pointer;
+		display: block;
+		margin: 0;
+		position: relative;
+	}
+
+	// Skutečný radio zůstává v DOM a přístupný (šipky, mezerník, čtečky), jen vizuálně splývá s volbou
+	.me-variants__input,
+	.me-qty__input {
+		inset: 0;
+		margin: 0;
+		opacity: 0;
+		position: absolute;
+		width: 100%;
+	}
+
+	.me-variants__text,
+	.me-qty__text {
+		align-items: center;
+		background-color: var(--me-color-white);
+		border: 1px solid var(--me-color-border);
+		border-radius: var(--me-detail-radius);
+		box-sizing: border-box;
+		color: var(--me-color-text);
+		display: inline-flex;
+		font-size: 15px;
+		font-weight: 600;
+		justify-content: center;
+		min-height: var(--me-detail-chip);
+		padding-inline: var(--me-detail-gap-16);
+		transition:
+			background-color 0.2s,
+			border-color 0.2s;
+	}
+
+	.me-variants__option:hover .me-variants__text,
+	.me-qty__option:hover .me-qty__text {
+		border-color: var(--me-color-primary);
+	}
+
+	// Vybraná volba: plný rámeček 2 px a tučné písmo, ne jen barva (primary na surface-fresh 9,6:1)
+	.me-variants__input:checked + .me-variants__text,
+	.me-qty__input:checked + .me-qty__text {
+		background-color: var(--me-color-surface-fresh);
+		border-color: var(--me-color-fresh-strong);
+		box-shadow: inset 0 0 0 1px var(--me-color-fresh-strong);
+		color: var(--me-color-primary);
+		font-weight: 700;
+	}
+
+	.me-variants__input:focus-visible + .me-variants__text,
+	.me-qty__input:focus-visible + .me-qty__text {
+		outline: var(--me-focus-outline);
+		outline-offset: var(--me-focus-offset);
+	}
+
+	.me-variants__input:disabled + .me-variants__text,
+	.me-qty__input:disabled + .me-qty__text {
+		background-color: var(--me-color-surface);
+		border-style: dashed;
+		color: var(--me-color-muted);
+		cursor: not-allowed;
+		text-decoration: line-through;
+	}
+
+	.me-variants__option[data-me-unavailable],
+	.me-qty__option[data-me-unavailable] {
+		cursor: not-allowed;
+	}
+
+	// Množství: label vlevo, tři spojené segmenty vpravo
+	.me-qty {
+		align-items: center;
+		grid-template-columns: auto minmax(0, 1fr);
+	}
+
+	.me-qty__options {
+		display: flex;
+	}
+
+	.me-qty__option {
+		flex: 1;
+		max-width: 96px;
+	}
+
+	.me-qty__text {
+		border-radius: 0;
+		width: 100%;
+	}
+
+	.me-qty__option:not(:first-child) {
+		margin-left: -1px;
+	}
+
+	.me-qty__option:first-child .me-qty__text {
+		border-radius: var(--me-detail-radius) 0 0 var(--me-detail-radius);
+	}
+
+	.me-qty__option:last-child .me-qty__text {
+		border-radius: 0 var(--me-detail-radius) var(--me-detail-radius) 0;
+	}
+
+	// Vybraný a fokusovaný segment je nad sousedy, aby rámeček nepřekryla jejich hrana
+	.me-qty__input:checked + .me-qty__text,
+	.me-qty__input:focus-visible + .me-qty__text {
+		position: relative;
+		z-index: 1;
 	}
 
 	// Doručení
@@ -550,6 +703,69 @@
 			border-radius: var(--me-detail-radius);
 			margin-bottom: var(--me-detail-gap-8);
 			padding: var(--me-detail-gap-8) var(--me-detail-gap-16);
+		}
+	}
+
+	// Tabulka v popisu produktu (např. složení na porci), vložená v editoru v adminu. Čistá tabulka bez svislých čar:
+	// záhlaví sloupců jako malé popisky, řádky oddělené linkou, první sloupec jako hlavička řádku. Šířka a ohraničení
+	// z TinyMCE (atributy border, width) se přepisují; tabulka se na mobilu zalamuje, neposouvá.
+	.basic-description table {
+		border: 0;
+		border-collapse: collapse;
+		font-size: 15px;
+		line-height: 1.4;
+		margin: 0 0 var(--me-detail-gap-24);
+		max-width: 100%;
+		table-layout: auto;
+		width: 100%;
+
+		caption {
+			caption-side: top;
+			color: var(--me-color-primary);
+			font-family: var(--me-font-heading);
+			font-size: 17px;
+			font-weight: 700;
+			padding: 0 0 var(--me-detail-gap-8);
+			text-align: left;
+		}
+
+		th,
+		td {
+			background: transparent;
+			border: 0;
+			border-bottom: 1px solid var(--me-color-border);
+			overflow-wrap: anywhere;
+			padding: var(--me-detail-gap-8) var(--me-detail-gap-16) var(--me-detail-gap-8) 0;
+			text-align: left;
+			vertical-align: top;
+		}
+
+		// Čísla a hodnoty se zarovnají doprava, ať jdou pod sebou srovnat
+		td:not(:first-child),
+		th[scope='col']:not(:first-child) {
+			font-variant-numeric: tabular-nums;
+			text-align: right;
+		}
+
+		td:last-child,
+		th:last-child {
+			padding-right: 0;
+		}
+
+		thead th {
+			border-bottom: 2px solid var(--me-color-primary);
+			color: var(--me-color-muted);
+			font-size: 13px;
+			font-weight: 600;
+		}
+
+		tbody th {
+			color: var(--me-color-text);
+			font-weight: 600;
+		}
+
+		tbody tr:last-child > * {
+			border-bottom: 0;
 		}
 	}
 

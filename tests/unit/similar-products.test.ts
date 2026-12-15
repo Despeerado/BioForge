@@ -55,6 +55,24 @@ describe('readCategoryUrl', () => {
 	});
 });
 
+describe('readManualPaths', () => {
+	const description = (html: string): void => {
+		document.body.innerHTML = `<div class="p-detail-tabs-wrapper"><div class="basic-description">${html}</div></div>`;
+	};
+
+	it('vezme odkazy z odstavce „Hodí se k:“ v pořadí v textu, bez duplicit a bez cizích odkazů', () => {
+		description(
+			`<p>Text <a href="/p-9/">jiný</a></p><p><strong>Hodí se k:</strong> <a href="${window.location.origin}/p-3/">Tři</a> a <a href="/p-2">Dva</a>, <a href="/p-3/">Tři znovu</a>, <a href="https://jinde.example/p-4/">cizí</a>.</p><p><strong>Přečtěte si:</strong> <a href="/clanek/">Článek</a></p>`,
+		);
+		expect(related.readManualPaths()).toEqual(['/p-3/', '/p-2/']);
+	});
+
+	it('bez odstavce „Hodí se k:“ vrací prázdný seznam', () => {
+		description('<p>Další produkty najdete v kategorii <a href="/proteiny/">Proteiny</a>.</p>');
+		expect(related.readManualPaths()).toEqual([]);
+	});
+});
+
 describe('selectSimilar', () => {
 	const cards = (ids: string[]): Map<string, HTMLElement> => {
 		const map = new Map<string, HTMLElement>();
@@ -69,6 +87,16 @@ describe('selectSimilar', () => {
 	it('nejdřív kategorie bez aktuálního produktu, pak doplnění z ostatních, max 4', () => {
 		const result = related.selectSimilar('1', cards(['1', '2', '3']), cards(['1', '3', '4', '5', '6']), '/p-1/');
 		expect(result.map((card) => card.querySelector('.p')?.getAttribute('data-micro-product-id'))).toEqual(['2', '3', '4', '5']);
+	});
+
+	it('ruční odkazy z popisu mají přednost před kategorií a zbytkem, v pořadí v textu', () => {
+		const result = related.selectSimilar('1', cards(['1', '2']), cards(['1', '2', '3', '4', '5', '6']), '/p-1/', ['/p-5/', '/p-3/', '/clanek/', '/p-1/']);
+		expect(result.map((card) => card.querySelector('.p')?.getAttribute('data-micro-product-id'))).toEqual(['5', '3', '2', '4']);
+	});
+
+	it('ruční odkaz na produkt mimo karty (nebo na aktuální) se přeskočí', () => {
+		const result = related.selectSimilar('1', null, cards(['1', '2', '3']), '/p-1/', ['/p-99/', '/p-1/', '/p-3/']);
+		expect(result.map((card) => card.querySelector('.p')?.getAttribute('data-micro-product-id'))).toEqual(['3', '2']);
 	});
 
 	it('bez kategorie použije jen celý výpis', () => {
@@ -90,6 +118,18 @@ describe('initSimilarProducts', () => {
 		expect(document.querySelector('.me-similar .p img')?.getAttribute('src')).toBe('/img-2.png');
 		expect(document.querySelector('.me-similar .me-fav-toggle')).not.toBeNull();
 		expect(document.querySelector('.me-similar form.pr-action button')).not.toBeNull();
+	});
+
+	it('u produktu s ručními odkazy „Hodí se k:“ je nabídne jako první, ne produkty z celého katalogu', async () => {
+		document.body.innerHTML = PAGE.replace(
+			'<div class="p-detail-tabs-wrapper">tabs</div>',
+			'<div class="p-detail-tabs-wrapper"><div class="basic-description"><p><strong>Hodí se k:</strong> <a href="/p-5/">Pět</a> a <a href="/p-4/">Čtyři</a>.</p></div></div>',
+		);
+		const spy = fetcher({ '/syrovatkove-proteiny/': listing(['1']), '/sortiment/': listing(['1', '2', '3', '4', '5']) });
+		related.initSimilarProducts(document, spy);
+		await flush();
+		const ids = [...document.querySelectorAll('.me-similar .p')].map((node) => node.getAttribute('data-micro-product-id'));
+		expect(ids).toEqual(['5', '4', '2', '3']);
 	});
 
 	it('je idempotentní', () => {

@@ -95,6 +95,12 @@ describe('initStickyCartBar', () => {
 		expect(document.activeElement?.id).toBe('simple-variants-select');
 	});
 
+	it('s postavenými přepínači variant posune a zaostří první přepínač, ne skrytý select', () => {
+		document.querySelector('.detail-parameters')!.insertAdjacentHTML('afterbegin', '<div class="me-variants"><input type="radio" name="x" value="a"></div>');
+		sticky.initStickyCartBar()!.bar.querySelector<HTMLElement>('.me-sticky-cart__button')!.click();
+		expect(document.activeElement?.getAttribute('value')).toBe('a');
+	});
+
 	it('změna ceny v DOM se přenese do lišty', async () => {
 		const bar = sticky.initStickyCartBar()!.bar;
 		const holder = document.querySelector('.price-final-holder')!;

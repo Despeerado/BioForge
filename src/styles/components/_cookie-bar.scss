@@ -31,20 +31,24 @@
 // Kompaktní rozložení. Desktop: plovoucí karta vpravo dole. Mobil: nízký spodní panel přes šířku.
 // Souhlasím je plné bílé tlačítko, Odmítnout obrys stejné velikosti a barvy (bílá na primary 10,6:1, odmítnutí
 // zůstává stejně velké a čitelné), Nastavení je textový odkaz. Pořadí Odmítnout, Nastavení, Souhlasím zůstává.
+// Mobil je co nejnižší (menší odsazení a písmo, tlačítka 40 px), aby lišta při první návštěvě nezakrývala tlačítko
+// Do košíku a plovoucí lištu košíku; cílová plocha 40 px je nad minimem 24 px z WCAG 2.5.8.
 [data-testid='cookiesPopup'] {
-	bottom: 12px;
-	left: 12px;
-	right: 12px;
+	--me-cookie-control: 40px;
+
+	bottom: 8px;
+	left: 8px;
+	right: 8px;
 	width: auto;
 
 	> div {
 		border-radius: var(--me-radius-md);
 		box-sizing: border-box;
 		display: grid;
-		gap: 8px;
+		gap: 6px;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		max-width: none;
-		padding: 12px;
+		padding: 10px;
 		width: 100%;
 	}
 
@@ -55,10 +59,10 @@
 	}
 
 	.siteCookies__text {
-		font-size: 14px;
+		font-size: 13px;
 		grid-column: 1 / -1;
-		line-height: 1.4;
-		margin: 0 0 4px;
+		line-height: 1.35;
+		margin: 0 0 2px;
 	}
 
 	.siteCookies__links {
@@ -146,6 +150,8 @@
 
 @media (width >= 768px) {
 	[data-testid='cookiesPopup'] {
+		--me-cookie-control: 44px;
+
 		bottom: 16px;
 		left: auto;
 		right: 16px;
@@ -166,6 +172,18 @@
 // Shoptet lištu po volbě odstraní z DOM, takže :has přestane platit samo.
 html:has([data-testid='cookiesPopup']) {
 	scroll-padding-bottom: var(--me-cookie-reserve);
+}
+
+// Mobil: lišta je nižší (viz výše), rezerva odpovídá její výšce (cca 121 px) a spodnímu odsazení. Konec stránky dostane
+// stejnou rezervu, aby lišta nezakrývala patičku (dokud lišta existuje, :has platí).
+@media (width <= 767px) {
+	:root {
+		--me-cookie-reserve: 136px;
+	}
+
+	body:has([data-testid='cookiesPopup']) {
+		padding-bottom: var(--me-cookie-reserve);
+	}
 }
 
 // Nízké okno (telefon na šířku, 320 x 256): lišta zabere nejvýš 40 % výšky, delší text se posouvá uvnitř
