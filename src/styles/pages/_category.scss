@@ -6,10 +6,18 @@
 
 $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E");
 
-// Odstup obsahu od pruhu drobečkové navigace
+// Odstup obsahu od drobečkové navigace: drobečky mají dole 14 px, na mobilu (do 767 px) další odsazení nepřibývá,
+// od 768 px se přidává 16 px (dohromady 30 px)
 .type-category .content-wrapper-in,
 .type-search .content-wrapper-in {
-	padding-top: 24px;
+	padding-top: 0;
+}
+
+@media (width >= 768px) {
+	.type-category .content-wrapper-in,
+	.type-search .content-wrapper-in {
+		padding-top: 16px;
+	}
 }
 
 // Hlavička: plošný pruh s nadpisem a perexem, pod ním dlaždice podkategorií.

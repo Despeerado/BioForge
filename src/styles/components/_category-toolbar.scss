@@ -1,0 +1,326 @@
+// Mobilní toolbar kategorie (src/components/category-toolbar.ts), jen pod 1200 px a jen když komponenta běží
+// (html[data-me-cat-toolbar]); bez JS zůstává nativní tlačítko Otevřít filtr a pilulky řazení.
+// Filtry jsou nativní .filters-wrapper Shoptetu přestylované na panel přes celou obrazovku, řazení nativní
+// .listSorting jako rozbalovací seznam pod tlačítkem Řadit.
+/* stylelint-disable selector-class-pattern -- třídy Shoptetu jsou camelCase (listSorting__control) */
+
+$cat-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+
+.me-cat-toolbar,
+.me-cat-filters__head,
+.me-cat-filters__foot {
+	display: none;
+}
+
+@media (width < 1200px) {
+	// Zámek scrollu pod otevřeným panelem
+	body.me-cat-lock {
+		overflow: hidden;
+	}
+
+	.me-cat-toolbar {
+		align-items: center;
+		display: flex;
+		gap: 12px;
+		justify-content: space-between;
+		margin-bottom: 12px;
+	}
+
+	.me-cat-toolbar__filters {
+		align-items: center;
+		background-color: var(--me-color-primary);
+		border: 1px solid var(--me-color-primary);
+		border-radius: var(--me-radius-pill);
+		color: var(--me-color-white);
+		cursor: pointer;
+		display: inline-flex;
+		font-size: 15px;
+		font-weight: 700;
+		gap: 8px;
+		line-height: 1;
+		min-height: var(--me-cat-control);
+		padding: 0 18px;
+		transition: background-color 0.2s;
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--me-color-fresh-hover);
+			border-color: var(--me-color-fresh-hover);
+		}
+
+		&:focus-visible {
+			outline: var(--me-focus-outline);
+			outline-offset: var(--me-focus-offset);
+		}
+	}
+
+	.me-cat-toolbar__badge {
+		align-items: center;
+		background-color: var(--me-color-white);
+		border-radius: var(--me-radius-pill);
+		color: var(--me-color-primary);
+		display: inline-flex;
+		font-size: 13px;
+		height: 22px;
+		justify-content: center;
+		min-width: 22px;
+		padding: 0 6px;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	.me-cat-toolbar__sort {
+		align-items: center;
+		background: none;
+		border: 0;
+		color: var(--me-color-primary);
+		cursor: pointer;
+		display: inline-flex;
+		font-size: 15px;
+		font-weight: 700;
+		gap: 6px;
+		margin-inline-start: auto;
+		min-height: var(--me-cat-control);
+		padding: 0 4px;
+
+		&:focus-visible {
+			border-radius: var(--me-radius-sm);
+			outline: var(--me-focus-outline);
+			outline-offset: var(--me-focus-offset);
+		}
+
+		.me-cat-toolbar__chevron {
+			transition: transform 0.2s;
+		}
+
+		&[aria-expanded='true'] .me-cat-toolbar__chevron {
+			transform: rotate(180deg);
+		}
+	}
+
+	.me-cat-toolbar__icon,
+	.me-cat-toolbar__chevron {
+		flex: none;
+	}
+
+	// Nativní Otevřít filtr nahrazuje toolbar; prázdný sloupec filtrů nenechává mezeru
+	html[data-me-cat-toolbar] .type-category {
+		.filters-unveil-button-wrapper {
+			display: none;
+		}
+
+		// Sidebar tvoří vrstvu (z-index 1), pod ní by fixní panel zůstal pod hlavičkou
+		.content-wrapper-in > .sidebar {
+			margin-bottom: 0;
+			position: static;
+			z-index: auto;
+		}
+
+		.sidebar-inner,
+		.box-filters {
+			border: 0;
+			padding: 0;
+		}
+
+		.category-content-wrapper {
+			position: relative;
+		}
+
+		// Řazení: seznam pod tlačítkem Řadit, zarovnaný doprava
+		.category-header .listSorting:not(.me-cat-sort--open) {
+			display: none;
+		}
+
+		.category-header .listSorting {
+			background-color: var(--me-color-white);
+			border: 1px solid var(--me-color-border);
+			border-radius: var(--me-cat-radius);
+			box-shadow: var(--me-shadow-popup);
+			inset-block-start: calc(var(--me-cat-control) + 4px);
+			inset-inline-end: 0;
+			min-width: 240px;
+			padding: 6px;
+			position: absolute;
+			z-index: 5;
+		}
+
+		.category-header .listSorting__controls {
+			display: block;
+		}
+
+		.category-header .listSorting__control {
+			align-items: center;
+			background-color: transparent;
+			border: 0;
+			border-radius: var(--me-radius-sm);
+			color: var(--me-color-text);
+			display: flex;
+			font-weight: 600;
+			justify-content: space-between;
+			text-align: start;
+			width: 100%;
+
+			&:hover,
+			&:focus-visible {
+				background-color: var(--me-color-surface-fresh);
+				border-color: transparent;
+			}
+
+			&:focus-visible {
+				outline: var(--me-focus-outline);
+				outline-offset: -3px;
+			}
+		}
+
+		.category-header .listSorting__control--current,
+		.category-header .listSorting__control--current:hover {
+			background-color: var(--me-color-surface-fresh);
+			color: var(--me-color-primary);
+
+			&::after {
+				background-color: currentcolor;
+				content: '';
+				flex: none;
+				height: 18px;
+				mask: $cat-check-icon center / contain no-repeat;
+				width: 18px;
+			}
+		}
+
+		.category-header {
+			margin-bottom: 12px;
+		}
+
+		// Filtry: panel přes celou obrazovku
+		.filters-wrapper:not(.me-cat-filters--open) {
+			display: none;
+		}
+
+		.filters-wrapper.me-cat-filters--open {
+			background-color: var(--me-color-white);
+			display: flex;
+			flex-direction: column;
+			inset: 0;
+			margin: 0;
+			overflow: hidden;
+			padding: 0;
+			position: fixed;
+			z-index: var(--me-cat-panel-z);
+
+			&:focus {
+				outline: 0;
+			}
+
+			#filters {
+				background: none;
+				border: 0;
+				border-radius: 0;
+				display: block;
+				flex: 1 1 auto;
+				margin: 0;
+				min-height: 0;
+				overflow-y: auto;
+				overscroll-behavior: contain;
+				padding: 16px 20px;
+			}
+		}
+
+		.filters-wrapper .me-cat-filters__head,
+		.filters-wrapper .me-cat-filters__foot {
+			align-items: center;
+			background-color: var(--me-color-white);
+			display: flex;
+			flex: none;
+			gap: 12px;
+			padding: 12px 20px;
+		}
+
+		.filters-wrapper .me-cat-filters__head {
+			border-bottom: 1px solid var(--me-color-border);
+			justify-content: space-between;
+		}
+
+		.filters-wrapper .me-cat-filters__foot {
+			border-top: 1px solid var(--me-color-border);
+			padding-bottom: max(12px, env(safe-area-inset-bottom));
+		}
+	}
+
+	.me-cat-filters__title {
+		color: var(--me-color-primary);
+		font-family: var(--me-font-heading);
+		font-size: 20px;
+		font-weight: 700;
+		margin: 0;
+	}
+
+	.me-cat-filters__x {
+		align-items: center;
+		background: none;
+		border: 0;
+		border-radius: 50%;
+		color: var(--me-color-primary);
+		cursor: pointer;
+		display: inline-flex;
+		height: var(--me-cat-control);
+		justify-content: center;
+		width: var(--me-cat-control);
+
+		svg {
+			pointer-events: none;
+		}
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--me-color-surface-fresh);
+		}
+
+		&:focus-visible {
+			outline: var(--me-focus-outline);
+			outline-offset: var(--me-focus-offset);
+		}
+	}
+
+	.me-cat-filters__cancel,
+	.me-cat-filters__apply {
+		border: 1px solid var(--me-color-primary);
+		border-radius: var(--me-radius-pill);
+		cursor: pointer;
+		font-size: 15px;
+		font-weight: 700;
+		min-height: var(--me-cat-control);
+		padding: 0 20px;
+		transition:
+			background-color 0.2s,
+			color 0.2s;
+
+		&:focus-visible {
+			outline: var(--me-focus-outline);
+			outline-offset: var(--me-focus-offset);
+		}
+	}
+
+	.me-cat-filters__cancel {
+		background-color: var(--me-color-white);
+		color: var(--me-color-primary);
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--me-color-surface-fresh);
+		}
+	}
+
+	.me-cat-filters__apply {
+		background-color: var(--me-color-primary);
+		color: var(--me-color-white);
+		flex: 1 1 auto;
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--me-color-fresh-hover);
+			border-color: var(--me-color-fresh-hover);
+		}
+	}
+}

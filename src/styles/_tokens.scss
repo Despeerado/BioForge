@@ -223,6 +223,7 @@
 	--me-cat-radius: 10px;
 	--me-cat-gap: 12px;
 	--me-cat-text-width: 70ch; // čitelná šířka perexu
+	--me-cat-panel-z: 100000002; // panel filtrů přes celou obrazovku je modální: nad cookie lištou Shoptetu (100000001), pod toastem
 }
 
 // Košík a objednávka (src/styles/pages/_cart.scss)
@@ -325,7 +326,7 @@
 	--me-toast-fg: var(--me-color-white);
 	--me-toast-action: var(--me-color-footer-brand); // odkaz na tmavém pozadí 4,75:1
 	--me-toast-shadow: 0 8px 24px rgb(22 36 32 / 28%);
-	--me-toast-z: 100000002; // nad cookie lištou (z-index 100000001), jinak by ji na mobilu překryla
+	--me-toast-z: 100000003; // nad cookie lištou (z-index 100000001), jinak by ji na mobilu překryla
 	--me-msg-top: 16px; // odsazení nativní hlášky od horního okraje okna (od 768 px pod řádkem hlavičky s košíkem)
 	--me-msg-info-bg: var(--me-color-surface);
 	--me-msg-warning-bg: #fdf3e7; // tmavý text 15:1
