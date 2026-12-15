@@ -1,4 +1,5 @@
 import './styles/main.scss';
+import { initFavoriteButtons } from './components/favorite-button';
 import { initHeaderActions } from './components/header-actions';
 import { initMainMenu } from './components/main-menu';
 import { watchSampleLabels } from './components/sample-label';
@@ -16,5 +17,6 @@ console.info(`[my-eshop] v${version}`);
 initHeaderActions();
 initMainMenu();
 initSiteFooter();
+initFavoriteButtons();
 watchSampleLabels();
 void markReady(document.documentElement, initRouter());

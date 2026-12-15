@@ -1,13 +1,13 @@
+import { FAVORITES_COUNT_EVENT, getFavorites, initFavoritesSync } from '../core/favorites';
 import { onShoptet } from '../core/shoptet';
 
 // Akce v hlavičce: Oblíbené, Účet, Košík (a lupa ve vyhledávání). Košík i účet zůstávají nativní prvky
 // Shoptetu (popup košíku a přihlášení řídí delegovaný handler `.toggle-window`), modul k nim jen doplní
-// ikony a popisky. Oblíbené Shoptet nemá: tlačítko je připravené, počet se nastaví přes
-// `setFavoritesCount()` nebo událost `me:favorites-count`. Styly: src/styles/layout/_header-actions.scss.
+// ikony a popisky. Oblíbené Shoptet nemá: odkaz na /oblibene/ s odznakem počtu, počet se nastavuje
+// přes `setFavoritesCount()` a událost `me:favorites-count` (vysílá src/core/favorites.ts). Styly: src/styles/layout/_header-actions.scss.
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const FAVORITES_COUNT_EVENT = 'me:favorites-count';
-const FAVORITES_OPEN_EVENT = 'me:favorites-open';
+const FAVORITES_URL = '/oblibene/';
 const SEARCH_PLACEHOLDER = 'Hledat protein, kreatin, vitamín…';
 
 export type HeaderIconName = 'heart' | 'user' | 'cart' | 'search';
@@ -95,16 +95,14 @@ function iconWrap(name: HeaderIconName, badge = false): HTMLSpanElement {
 	return wrap;
 }
 
-export function buildFavoritesButton(): HTMLButtonElement {
-	const button = document.createElement('button');
-	button.type = 'button';
-	button.className = 'me-header-action me-header-action--favorites';
-	button.dataset.meFavorites = '';
-	button.setAttribute('aria-label', 'Oblíbené');
-	button.append(iconWrap('heart', true), label('Oblíbené'));
-	// Zatím bez funkce: jen oznámí kliknutí, seznam oblíbených se napojí později
-	button.addEventListener('click', () => document.dispatchEvent(new CustomEvent(FAVORITES_OPEN_EVENT)));
-	return button;
+export function buildFavoritesLink(): HTMLAnchorElement {
+	const link = document.createElement('a');
+	link.href = FAVORITES_URL;
+	link.className = 'me-header-action me-header-action--favorites';
+	link.dataset.meFavorites = '';
+	link.setAttribute('aria-label', 'Oblíbené');
+	link.append(iconWrap('heart', true), label('Oblíbené'));
+	return link;
 }
 
 export function buildAccountAction(root: ParentNode): HTMLElement {
@@ -173,12 +171,19 @@ export function initHeaderActions(root: Document = document): void {
 	const buttons = root.querySelector<HTMLElement>('#header .navigation-buttons');
 	const cart = buttons?.querySelector<HTMLElement>('a.cart-count') ?? null;
 	decorateSearch();
-	if (!buttons || !cart) return;
+	if (!buttons) return;
 	if (buttons.dataset.meActions === '1') return;
+	// Zjednodušená hlavička objednávky nemá odkaz košíku (Shoptet ho tam nevykresluje): Oblíbené a Účet přesto přibudou,
+	// aby hlavička košíku vypadala jako zbytek webu
+	if (!cart && !root.body.classList.contains('ordering-process')) return;
 	buttons.dataset.meActions = '1';
 
-	cart.before(buildFavoritesButton(), buildAccountAction(root));
-	decorateCart(cart);
+	if (cart) {
+		cart.before(buildFavoritesLink(), buildAccountAction(root));
+		decorateCart(cart);
+	} else {
+		buttons.prepend(buildFavoritesLink(), buildAccountAction(root));
+	}
 	root.documentElement.dataset.meHeaderActions = '';
 
 	// Shoptet po přidání do košíku přepíše obsah odkazu (cena, odznak), případně celý odkaz
@@ -195,4 +200,7 @@ export function initHeaderActions(root: Document = document): void {
 		const detail = (event as CustomEvent<{ count?: number }>).detail;
 		setFavoritesCount(detail?.count ?? 0, root);
 	});
+	// Počáteční počet z úložiště a změny z jiných záložek (událost storage)
+	setFavoritesCount(getFavorites().length, root);
+	initFavoritesSync();
 }

@@ -82,6 +82,17 @@ describe('účet', () => {
 });
 
 describe('Oblíbené', () => {
+	it('je odkaz na /oblibene/ a počáteční počet bere z úložiště', () => {
+		window.localStorage.setItem('me-favorites', JSON.stringify({ v: 1, ids: ['46', '52'] }));
+		page(CART_EMPTY);
+		initHeaderActions();
+		const link = document.querySelector<HTMLAnchorElement>('a[data-me-favorites]');
+		expect(link?.getAttribute('href')).toBe('/oblibene/');
+		expect(document.querySelector('[data-me-favorites-badge]')?.textContent).toBe('2');
+		expect(link?.getAttribute('aria-label')).toBe('Oblíbené, 2');
+		window.localStorage.clear();
+	});
+
 	it('počet zobrazí v odznaku a v aria-label, nula ho skryje', () => {
 		page(CART_EMPTY);
 		initHeaderActions();
@@ -144,5 +155,24 @@ describe('initHeaderActions', () => {
 		document.body.innerHTML = '<header id="header"><form class="search-form"><input type="search"></form></header>';
 		expect(() => initHeaderActions()).not.toThrow();
 		expect(document.querySelector<HTMLInputElement>('input')?.placeholder).toContain('Hledat');
+	});
+});
+
+describe('initHeaderActions v objednávce', () => {
+	afterEach(() => {
+		document.body.className = '';
+		document.documentElement.removeAttribute('data-me-header-actions');
+	});
+
+	it('hlavička bez odkazu košíku dostane Oblíbené a Účet jen v objednávce', () => {
+		page('');
+		initHeaderActions();
+		expect(document.querySelector('.me-header-action--favorites')).toBeNull();
+		document.body.className = 'ordering-process';
+		page('');
+		initHeaderActions();
+		initHeaderActions();
+		expect(document.querySelectorAll('.me-header-action--favorites')).toHaveLength(1);
+		expect(document.querySelectorAll('.me-header-action--account')).toHaveLength(1);
 	});
 });

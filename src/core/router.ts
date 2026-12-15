@@ -1,7 +1,8 @@
-export type PageType = 'index' | 'category' | 'detail' | 'cart' | 'notfound' | 'unknown';
+export type PageType = 'index' | 'category' | 'detail' | 'cart' | 'favorites' | 'notfound' | 'unknown';
 
 const BODY_CLASS_TO_PAGE: ReadonlyArray<readonly [string, PageType]> = [
 	['in-404', 'notfound'],
+	['in-oblibene', 'favorites'],
 	['type-index', 'index'],
 	['type-category', 'category'],
 	['type-detail', 'detail'],
@@ -21,6 +22,7 @@ const loaders: Record<Exclude<PageType, 'unknown'>, () => Promise<{ init: () => 
 	category: () => import('../pages/category'),
 	detail: () => import('../pages/detail'),
 	cart: () => import('../pages/cart'),
+	favorites: () => import('../pages/favorites'),
 	notfound: () => import('../pages/not-found'),
 };
 

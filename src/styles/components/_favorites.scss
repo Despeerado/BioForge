@@ -1,0 +1,348 @@
+/* stylelint-disable selector-class-pattern -- třída Shoptetu pageArticleDetail je camelCase */
+@use '../base/mixins' as *;
+
+// Oblíbené: srdíčko na kartě produktu, tlačítko na detailu a stránka /oblibene/. Odznak v hlavičce je
+// v layout/_header-actions.scss (sdílí se s košíkem). Srdíčko je v rohu obrázku karty absolutně, takže
+// nemění rozměry karty (žádný CLS). Aktivní stav: plné srdce v barvě accent s tmavším obrysem.
+
+.me-fav-toggle {
+	align-items: center;
+	background-color: var(--me-fav-bg);
+	border: 1px solid var(--me-color-border);
+	border-radius: var(--me-radius-pill);
+	box-sizing: border-box;
+	color: var(--me-color-primary);
+	cursor: pointer;
+	display: inline-flex;
+	font-family: var(--me-font-body);
+	justify-content: center;
+	margin: 0;
+	padding: 0;
+	text-transform: none;
+	transition:
+		background-color 0.15s,
+		border-color 0.15s,
+		color 0.15s;
+
+	&:hover {
+		border-color: var(--me-color-primary);
+		color: var(--me-color-primary);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--me-color-primary);
+		outline-offset: 2px;
+	}
+
+	&[aria-pressed='true'] {
+		color: var(--me-fav-active-stroke);
+
+		.me-fav-toggle__icon {
+			fill: var(--me-fav-active);
+			stroke: var(--me-fav-active-stroke);
+		}
+	}
+}
+
+.me-fav-toggle__icon {
+	display: block;
+	flex: none;
+	pointer-events: none;
+	transition: transform 0.15s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.me-fav-toggle[aria-pressed='true'] .me-fav-toggle__icon {
+		animation: me-fav-pop 0.25s ease-out;
+	}
+}
+
+@keyframes me-fav-pop {
+	0% {
+		transform: scale(0.8);
+	}
+
+	60% {
+		transform: scale(1.2);
+	}
+
+	100% {
+		transform: scale(1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.me-fav-toggle,
+	.me-fav-toggle__icon {
+		transition: none;
+	}
+}
+
+// ---------------------------------------------------------------- Karta
+.products-block .p[data-me-fav] {
+	position: relative;
+}
+
+// Bílý kruh se stínem v pravém horním rohu plochy obrázku, nad odkazem roztaženým přes kartu (z-index)
+.me-fav-toggle--card {
+	border-color: transparent;
+	box-shadow: var(--me-fav-shadow);
+	height: var(--me-fav-size);
+	position: absolute;
+	right: var(--me-fav-inset);
+	top: var(--me-fav-inset);
+	width: var(--me-fav-size);
+	z-index: 3;
+
+	// Neviditelná cílová plocha 44 px kolem 40px kruhu
+	&::after {
+		content: '';
+		inset: -2px;
+		position: absolute;
+	}
+
+	&:hover {
+		border-color: transparent;
+		color: var(--me-color-primary);
+	}
+
+	&:focus-visible {
+		box-shadow:
+			0 0 0 3px var(--me-color-white),
+			var(--me-fav-shadow);
+	}
+
+	&[aria-pressed='true'] {
+		border-color: transparent;
+	}
+
+	.me-fav-toggle__icon {
+		height: 22px;
+		width: 22px;
+	}
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.me-fav-toggle--card:hover .me-fav-toggle__icon {
+		transform: scale(1.12);
+	}
+}
+
+// ---------------------------------------------------------------- Detail
+// Čtvercové tlačítko jen s ikonou, poslední v řádku .add-to-cart (množství | Do košíku | srdce). Výška a šířka
+// jsou stejné jako u tlačítka Do košíku (--me-detail-control). Před vložením JS řádek rezervuje jeho místo
+// pseudoprvkem stejné šířky, takže se Do košíku po vložení nezúží a nic se nepohne.
+.me-fav-toggle--detail {
+	background-color: var(--me-color-white);
+	border-radius: var(--me-detail-radius);
+	flex: none;
+	height: var(--me-detail-control);
+	width: var(--me-detail-control);
+
+	.me-fav-toggle__icon {
+		height: var(--me-fav-detail-icon);
+		width: var(--me-fav-detail-icon);
+	}
+
+	&[aria-pressed='true'] {
+		background-color: var(--me-color-surface);
+		border-color: var(--me-fav-active-stroke);
+	}
+}
+
+@media (scripting: enabled) {
+	.type-detail .p-detail .add-to-cart:not(:has(> .me-fav-toggle--detail))::after {
+		content: '';
+		flex: none;
+		width: var(--me-detail-control);
+	}
+}
+
+// ---------------------------------------------------------------- Stránka Oblíbené
+// Classic drží obsah stránky v čtecím sloupci (_page.scss), seznam karet potřebuje plnou šířku.
+.in-oblibene #content .content-inner:not(:has(.me-faq)) {
+	max-width: none;
+}
+
+.in-oblibene #content .content-inner {
+	min-height: var(--me-fav-list-height);
+}
+
+.in-oblibene #content .pageArticleDetail [itemprop='about'] > p {
+	margin-bottom: 24px;
+	max-width: var(--me-article-width);
+}
+
+// Karty ve stejné mřížce jako výpis kategorie, ale bez sloupců šablony (stránka je jednosloupcová).
+// Mezery stejné jako ve výpisu (tokeny karty), svislá větší než vodorovná.
+.me-favorites .products-block {
+	display: grid;
+	gap: 0 var(--me-card-gap-x);
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	margin-inline: 0;
+
+	> .product {
+		float: none;
+		margin: 0;
+		padding: 0 0 var(--me-card-gap-y);
+		width: auto;
+	}
+}
+
+@media (width >= 768px) {
+	.me-favorites .products-block {
+		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	}
+}
+
+.me-favorites__list:empty {
+	display: none;
+}
+
+// Skeleton má tvar karty (plocha obrázku se zaoblením, řádky názvu a ceny) a drží výšku jedné řady,
+// po vložení se seznam jen vymění
+.me-favorites__skeleton {
+	column-gap: var(--me-card-gap-x);
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	min-height: var(--me-fav-list-height);
+}
+
+.me-favorites__skeleton-card {
+	align-self: start;
+	animation: me-fav-pulse 1.4s ease-in-out infinite;
+	padding-bottom: var(--me-card-gap-y);
+
+	// Plocha obrázku
+	&::before {
+		aspect-ratio: var(--me-card-image-ratio);
+		background-color: var(--me-card-surface);
+		border-radius: var(--me-card-radius);
+		content: '';
+		display: block;
+	}
+
+	// Řádky názvu (2 řádky) a ceny
+	&::after {
+		background:
+			linear-gradient(var(--me-card-surface-hover), var(--me-card-surface-hover)) 0 0 / 88% 14px no-repeat,
+			linear-gradient(var(--me-card-surface-hover), var(--me-card-surface-hover)) 0 22px / 60% 14px no-repeat,
+			linear-gradient(var(--me-card-surface-hover), var(--me-card-surface-hover)) 0 70px / 38% 22px no-repeat;
+		content: '';
+		display: block;
+		height: 135px;
+		margin-top: 14px;
+	}
+}
+
+@media (width >= 768px) {
+	.me-favorites__skeleton {
+		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	}
+}
+
+@keyframes me-fav-pulse {
+	50% {
+		opacity: 0.55;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.me-favorites__skeleton-card {
+		animation: none;
+	}
+}
+
+.me-favorites__message {
+	background-color: var(--me-color-surface-fresh);
+	border-radius: var(--me-banner-radius);
+	max-width: var(--me-article-width);
+	padding: 24px;
+
+	&:focus-visible {
+		outline: 2px solid var(--me-color-primary);
+		outline-offset: 2px;
+	}
+}
+
+// Prázdný stav: světlá plocha, text a jeden odkaz vlevo (bez ikony v kruhu)
+.me-favorites__message--empty {
+	@include brand-flat(true);
+
+	max-width: none;
+	padding: 32px 24px;
+}
+
+.in-oblibene #content .me-favorites__message--empty .me-favorites__message-text {
+	color: var(--me-color-primary);
+	font-family: var(--me-font-heading);
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.3;
+	max-width: 44ch;
+}
+
+.me-favorites__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.in-oblibene #content .me-favorites__message-text,
+.in-oblibene #content .me-favorites__message-note {
+	margin: 0 0 16px;
+}
+
+.me-favorites__link {
+	align-items: center;
+	display: inline-flex;
+	min-height: 44px;
+}
+
+// Tlačítka stavu (nativní .btn Classicu přebíjíme specificitou přes #content)
+.in-oblibene #content .me-favorites__link {
+	border: 2px solid var(--me-color-primary);
+	border-radius: var(--me-radius-pill);
+	font-size: 16px;
+	font-weight: 600;
+	padding: 10px 26px;
+	text-transform: none;
+}
+
+.in-oblibene #content .me-favorites__link--primary {
+	background-color: var(--me-color-primary);
+	color: var(--me-color-white);
+
+	&:hover,
+	&:focus-visible {
+		background-color: var(--me-color-fresh-strong);
+		border-color: var(--me-color-fresh-strong);
+		color: var(--me-color-white);
+	}
+}
+
+.in-oblibene #content .me-favorites__link--secondary {
+	background-color: var(--me-color-white);
+	color: var(--me-color-primary);
+
+	&:hover,
+	&:focus-visible {
+		background-color: var(--me-color-surface);
+		color: var(--me-color-primary);
+	}
+}
+
+// Prázdný stav: doporučené produkty z katalogu pod textem
+.me-favorites__recommended-title {
+	color: var(--me-color-primary);
+	font-family: var(--me-font-heading);
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.2;
+	margin: 0 0 20px;
+	text-transform: none;
+}
+
+.me-favorites__recommended {
+	margin-top: 40px;
+}

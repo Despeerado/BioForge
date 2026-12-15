@@ -17,6 +17,7 @@
 @use 'components/product-carousel';
 @use 'components/content-blocks';
 @use 'pages/not-found';
+@use 'components/favorites';
 
 // Harmless marker used to verify that the stylesheet is loaded
 html[data-my-eshop] {
