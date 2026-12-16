@@ -1,6 +1,6 @@
 {
 	"name": "my-eshop",
-	"version": "0.5.0",
+	"version": "0.6.0",
 	"private": true,
 	"description": "Vlastní frontend vrstva nad Shoptet e-shopem (Classic 11, tarif Free)",
 	"type": "module",
