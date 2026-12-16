@@ -1,6 +1,7 @@
 // Návrhy do dopravy zdarma v košíku (src/components/free-shipping-fill.ts): až 3 produkty pod lištou dopravy.
 // Dokud se karty stahují, drží místo kostra (--me-fill-h), aby se tabulka košíku neposunula.
 // Kontrasty: text na bílé 15:1, cena primary na bílé 10,6:1, tlačítko bílá na fresh-strong 5,1:1.
+@use '../base/breakpoints' as bp;
 
 .ordering-process #content .me-fill {
 	margin: 0 0 var(--me-cart-gap);
@@ -12,16 +13,16 @@
 	&__title {
 		color: var(--me-color-primary);
 		font-family: var(--me-font-heading);
-		font-size: 17px;
+		font-size: var(--me-fs-17);
 		font-weight: 700;
-		line-height: 1.3;
-		margin: 0 0 var(--me-space-2);
+		line-height: var(--me-lh-130);
+		margin: 0 0 0.5rem; // 5 px, mimo škálu mezer
 		text-transform: none;
 	}
 
 	&__list {
 		display: grid;
-		gap: 10px;
+		gap: var(--me-space-10);
 		grid-template-columns: minmax(0, 1fr);
 		list-style: none;
 		margin: 0;
@@ -34,11 +35,11 @@
 		border: 1px solid var(--me-color-border);
 		border-radius: var(--me-cart-radius);
 		display: grid;
-		gap: 4px 12px;
+		gap: var(--me-space-4) var(--me-space-12);
 		grid-template-areas: 'image info action';
-		grid-template-columns: 56px minmax(0, 1fr) auto;
+		grid-template-columns: 5.6rem minmax(0, 1fr) auto;
 		margin: 0;
-		padding: 10px;
+		padding: var(--me-space-10);
 
 		&::before {
 			content: none;
@@ -50,9 +51,9 @@
 		border-radius: var(--me-radius-sm);
 		display: block;
 		grid-area: image;
-		height: 56px;
+		height: 5.6rem;
 		overflow: hidden;
-		width: 56px;
+		width: 5.6rem;
 
 		img {
 			display: block;
@@ -65,16 +66,16 @@
 
 	&__info {
 		display: grid;
-		gap: 2px;
+		gap: var(--me-space-2);
 		grid-area: info;
 		min-width: 0;
 	}
 
 	&__name {
 		color: var(--me-color-text);
-		font-size: 15px;
+		font-size: var(--me-fs-15);
 		font-weight: 600;
-		line-height: 1.3;
+		line-height: var(--me-lh-130);
 		text-decoration: none;
 
 		&:hover,
@@ -87,14 +88,14 @@
 	&__price {
 		color: var(--me-color-primary);
 		font-family: var(--me-font-heading);
-		font-size: 16px;
+		font-size: var(--me-fs-16);
 		font-weight: 700;
 	}
 
 	&__note {
 		color: var(--me-color-muted);
-		font-size: 13px;
-		line-height: 1.3;
+		font-size: var(--me-fs-13);
+		line-height: var(--me-lh-130);
 	}
 
 	&__form,
@@ -111,13 +112,13 @@
 		border-radius: var(--me-radius-sm);
 		box-sizing: border-box;
 		display: inline-flex;
-		font-size: 15px;
+		font-size: var(--me-fs-15);
 		font-weight: 700;
-		height: 44px;
+		height: 4.4rem;
 		justify-content: center;
-		line-height: 1;
-		min-width: 88px;
-		padding: 0 16px;
+		line-height: var(--me-lh-100);
+		min-width: 8.8rem;
+		padding: 0 var(--me-space-16);
 		text-transform: none;
 	}
 
@@ -155,7 +156,7 @@
 }
 
 // Od 768 px tři karty vedle sebe, tlačítko pod textem
-@media (width >= 768px) {
+@include bp.up(md) {
 	.ordering-process #content .me-fill {
 		&__list {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -165,13 +166,13 @@
 			grid-template-areas:
 				'image info'
 				'image action';
-			grid-template-columns: 64px minmax(0, 1fr);
+			grid-template-columns: 6.4rem minmax(0, 1fr);
 		}
 
 		&__image {
 			align-self: start;
-			height: 64px;
-			width: 64px;
+			height: 6.4rem;
+			width: 6.4rem;
 		}
 
 		&__form,

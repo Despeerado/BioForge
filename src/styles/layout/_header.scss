@@ -1,6 +1,7 @@
 // Hlavička: rozložení, logo. Vyhledávání je v _header-search.scss, akce (Oblíbené, Účet, Košík) v _header-actions.scss.
 // Selektory kopírují řetězec Shoptetu (#header .site-name a.text-logo ...), aby přepis vyhrál pořadím
 // a ne !important. Mobilní pravidla Shoptetu jsou v :where(), takže je vyhrajeme i bez ní.
+@use '../base/breakpoints' as bp;
 
 // Logo: obrázek z administrace (Editor vzhledu > Záhlaví), níže jen mobilní úprava. Textový název
 // (a.text-logo) zůstává jako záloha bez obrázku: Exo 2 v primary, výrazně větší než původních 27 px
@@ -11,25 +12,25 @@
 	.header__title {
 		color: var(--me-color-primary);
 		font-family: var(--me-font-heading);
-		font-size: 40px; // html má v Classicu font-size 10px, rem by dalo 25 px
+		font-size: var(--me-fs-40);
 		font-weight: 800;
 		letter-spacing: -0.035em;
-		line-height: 1.2; // pod 1,1 by Exo 2 uřízlo patku písmene g
+		line-height: var(--me-lh-120); // pod 1,1 by Exo 2 uřízlo patku písmene g
 		white-space: nowrap;
 	}
 }
 
 // Desktop: logo | vyhledávání (roste) | akce. Shoptet dává každému sloupci třetinu.
-@media (width >= 768px) {
+@include bp.up(md) {
 	#header .header-top {
 		align-items: center;
 		display: flex;
-		gap: 24px;
-		padding-block: 20px;
+		gap: var(--me-space-24);
+		padding-block: var(--me-space-20);
 	}
 
 	#header .site-name a.text-logo .header__title {
-		font-size: 32px; // na tabletu by logo 40 px ukrojilo místo vyhledávání
+		font-size: var(--me-fs-32); // na tabletu by logo 40 px ukrojilo místo vyhledávání
 	}
 
 	#header .site-name-wrapper {
@@ -44,7 +45,7 @@
 	#header .search {
 		flex: 1 1 auto;
 		margin-inline: auto;
-		max-width: 640px;
+		max-width: 64rem;
 		min-width: 0;
 		width: auto;
 	}
@@ -55,21 +56,58 @@
 	}
 }
 
-@media (width >= 1024px) {
-	#header .site-name a.text-logo .header__title {
-		font-size: 40px;
+@include bp.between(md, header) {
+	#header .header-top {
+		flex-wrap: wrap;
+		gap: var(--me-space-14) var(--me-space-24);
+		height: auto; // Classic tu drží pevnou výšku jednoho řádku, druhý řádek (hledání) by přetekl pod menu
+		justify-content: space-between;
+		padding-block: var(--me-space-14) 1.8rem;
 	}
 
-	#header .header-top {
-		gap: 24px 40px;
+	#header .site-name-wrapper {
+		order: 1;
+	}
+
+	#header .site-name a img {
+		max-height: 5.2rem;
+		width: auto;
+	}
+
+	#header .navigation-buttons {
+		order: 2;
+	}
+
+	#header .search {
+		flex: 1 0 100%;
+		margin-inline: 0;
+		max-width: none;
+		order: 3;
 	}
 }
 
-@media (width <= 767px) {
+@include bp.up(header) {
+	#header .site-name a.text-logo .header__title {
+		font-size: var(--me-fs-40);
+	}
+
+	#header .site-name a img {
+		max-height: 5.6rem;
+		width: auto;
+	}
+}
+
+@include bp.up(xl) {
+	#header .header-top {
+		gap: var(--me-space-24) var(--me-space-40);
+	}
+}
+
+@include bp.down(md) {
 	// Mobilní hlavička Shoptetu staví název absolutně na left: 10px. Odsazení 4 px patří odkazu (text-logo),
 	// takže text vychází na gutter kontejneru stejně jako zbytek stránky.
 	#header .site-name {
-		left: calc(var(--me-container-gutter) - 4px);
+		left: calc(var(--me-container-gutter) - var(--me-space-4));
 	}
 
 	// Na mobilu leží název vizuálně přes zelenou horní lištu, proto bílý
@@ -79,7 +117,7 @@
 	}
 
 	#header .site-name a.text-logo .header__title {
-		font-size: 28px;
+		font-size: var(--me-fs-28);
 	}
 
 	// Obrázkové logo z administrace (tmavý nápis) by na zelené liště zaniklo: bílá jednobarevná verze.
@@ -90,12 +128,12 @@
 }
 
 // Úzké telefony: logo by se přes ikonu Oblíbené překrylo, zmenší se tak, aby zbyla mezera aspoň 8 px
-@media (width < 360px) {
+@include bp.down(xxs) {
 	#header .site-name a.text-logo .header__title {
-		font-size: 22px;
+		font-size: var(--me-fs-22);
 	}
 
 	#header .site-name a img {
-		max-width: 96px;
+		max-width: 9.6rem;
 	}
 }

@@ -1,4 +1,6 @@
 // Horní lišta (telefon, odkazy) a informační proužek.
+@use '../base/breakpoints' as bp;
+
 .top-navigation-bar {
 	background-color: var(--me-color-primary);
 	border-color: var(--me-color-primary);
@@ -44,10 +46,10 @@
 	box-shadow: none;
 	color: var(--me-color-text);
 	font-family: var(--me-font-body);
-	font-size: 14px;
+	font-size: var(--me-fs-14);
 	font-weight: 700;
 	left: auto;
-	line-height: 1.3;
+	line-height: var(--me-lh-130);
 	max-width: none;
 	opacity: 1;
 	padding: 0;
@@ -60,8 +62,8 @@
 		display: flex;
 		justify-content: center;
 		max-width: none;
-		min-height: 38px;
-		padding-inline: calc(var(--me-container-gutter) + 32px); // místo pro křížek vpravo i symetricky vlevo
+		min-height: 3.8rem;
+		padding-inline: calc(var(--me-container-gutter) + var(--me-space-32)); // místo pro křížek vpravo i symetricky vlevo
 		position: relative;
 		width: 100%;
 	}
@@ -69,7 +71,7 @@
 	.text {
 		align-items: center;
 		display: inline-flex;
-		gap: 8px;
+		gap: var(--me-space-8);
 		padding-right: 0;
 		white-space: nowrap;
 
@@ -78,10 +80,10 @@
 			background-color: currentcolor;
 			content: '';
 			flex: none;
-			height: 20px;
+			height: 2rem;
 			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6h11v11H2zM13 9h4l4 4v4h-8'/%3E%3Ccircle cx='6.5' cy='18' r='2'/%3E%3Ccircle cx='17.5' cy='18' r='2'/%3E%3C/svg%3E")
 				center / contain no-repeat;
-			width: 20px;
+			width: 2rem;
 		}
 	}
 
@@ -89,15 +91,15 @@
 	.close {
 		align-items: center;
 		display: flex;
-		height: 24px;
+		height: 2.4rem;
 		justify-content: center;
-		margin-top: -12px;
+		margin-top: calc(-1 * var(--me-space-12));
 		right: var(--me-container-gutter);
-		width: 24px;
+		width: 2.4rem;
 
 		&::before {
 			color: var(--me-color-text);
-			font-size: 14px;
+			font-size: var(--me-fs-14);
 		}
 
 		&:hover::before {
@@ -109,18 +111,26 @@
 // Mobil: nahoře je pevný zelený pruh 50 px (padding-top .overall-wrapper ho rezervuje) s logem a ikonami (fixně,
 // viz _header-actions.scss). Lišta ve toku leží pod pruhem a při scrollu odjíždí se stránkou. Po zavření Shoptet
 // lištu odstraní z DOM a :has přestane platit.
-@media (width <= 767px) {
+@include bp.down(md) {
 	.overall-wrapper:has(> .site-msg.information) {
-		--me-msg-h: 36px;
+		--me-msg-h: 3.6rem;
 	}
 
 	.overall-wrapper .site-msg.information {
-		font-size: 13px;
+		font-size: var(--me-fs-13);
 
 		.container {
-			height: var(--me-msg-h, 36px);
+			height: var(--me-msg-h, 3.6rem);
 			min-height: 0;
-			padding-inline: calc(var(--me-container-gutter) + 28px);
+			padding-inline: calc(var(--me-container-gutter) + var(--me-space-28));
 		}
+	}
+}
+
+// Tablet do 991 px: Classic skrývá číslo telefonu a v liště zůstává jen ikona, proto se celá skryje.
+// Od 992 px nese číslo a zůstává (od 1200 px ji nahrazuje blok podpory, viz components/_support-contact.scss).
+@include bp.between(md, lg) {
+	.overall-wrapper .top-navigation-bar {
+		display: none;
 	}
 }

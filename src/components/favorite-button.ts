@@ -1,6 +1,6 @@
 import { hasFavorite, initFavoritesSync, subscribeFavorites, toggleFavorite } from '../core/favorites';
 import { onShoptet, type ShoptetEventName } from '../core/shoptet';
-import { createIcon } from './header-actions';
+import { HEADER_ICONS, appendIcon } from '../core/icons';
 
 // Srdíčko Oblíbené na kartách produktů (kategorie, hledání, karusely, stránka Oblíbené) a tlačítko na detailu (čtvercové, jen ikona).
 // Karta zůstává nativní: srdíčko je absolutně v rohu obrázku (žádný posun obsahu), vkládá se do `.p`
@@ -51,9 +51,7 @@ export function buildFavoriteButton(id: string, variant: FavoriteButtonVariant =
 	button.className = `${BLOCK} ${BLOCK}--${variant}`;
 	button.dataset.meFavId = id;
 	if (name) button.dataset.meFavName = name;
-	const icon = createIcon('heart');
-	icon.classList.add(`${BLOCK}__icon`);
-	button.append(icon);
+	appendIcon(button, HEADER_ICONS.heart).classList.add(`${BLOCK}__icon`);
 	applyFavoriteState(button, hasFavorite(id));
 	return button;
 }

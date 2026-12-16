@@ -5,6 +5,7 @@
 // Šířky sloupců (4 a 8) ruší grid: bannery jsou vždy stejně široké.
 // Mobilní DOM (body bez třídy desktop) vykresluje řadu bez obalu .middle-banners-wrapper, proto selektory míří na
 // .body-banners, které je v obou variantách.
+@use '../base/breakpoints' as bp;
 
 // Rozšířené texty přes obrázek. Vkládá se do odkazu banneru (rodič má position: relative a overflow: hidden).
 // Text vlevo dole na tmavém přechodu (--me-banner-scrim), popis jen od 768 px. Tlačítko je span uvnitř odkazu,
@@ -17,7 +18,7 @@
 		color: var(--me-color-white);
 		display: flex;
 		flex-direction: column;
-		gap: 8px;
+		gap: var(--me-space-8);
 		inset: auto 0 0;
 		justify-content: flex-end;
 		max-width: none;
@@ -45,9 +46,9 @@
 		color: var(--me-color-white);
 		display: block;
 		font-family: var(--me-font-heading);
-		font-size: 20px; // html má v Classicu font-size 10px
+		font-size: var(--me-fs-20);
 		font-weight: 700;
-		line-height: 1.2;
+		line-height: var(--me-lh-120);
 		margin: 0;
 		max-width: 22ch;
 		text-transform: none;
@@ -60,8 +61,8 @@
 		color: var(--me-color-white);
 		display: none; // pod 768 px jen nadpis a tlačítko
 		font-family: var(--me-font-body);
-		font-size: 16px;
-		line-height: 1.45;
+		font-size: var(--me-fs-16);
+		line-height: var(--me-lh-145);
 		margin: 0;
 		max-width: 52ch;
 		overflow: hidden;
@@ -75,12 +76,12 @@
 		color: var(--me-color-primary);
 		display: inline-flex;
 		font-family: var(--me-font-body);
-		font-size: 15px;
+		font-size: var(--me-fs-15);
 		font-weight: 600;
-		line-height: 1.2;
-		margin-top: 4px;
-		min-height: 44px;
-		padding: 10px 22px;
+		line-height: var(--me-lh-120);
+		margin-top: var(--me-space-4);
+		min-height: 4.4rem;
+		padding: var(--me-space-10) 2.2rem;
 		text-decoration: none;
 		transition:
 			background-color 0.2s,
@@ -103,19 +104,19 @@
 
 	// Výška karty (7:3) roste s šířkou, proto se text přidává postupně: tablet nadpis 22 px a tlačítko,
 	// od 1024 px nadpis 28 px, od 1200 px i popis (2 řádky)
-	@media (width >= 768px) {
+	@include bp.up(md) {
 		.extended-banner-title {
-			font-size: 22px;
+			font-size: var(--me-fs-22);
 		}
 	}
 
-	@media (width >= 1024px) {
+	@include bp.up(header) {
 		.extended-banner-title {
-			font-size: 28px;
+			font-size: var(--me-fs-28);
 		}
 	}
 
-	@media (width >= 1200px) {
+	@include bp.up(xl) {
 		.extended-banner-text:not(:empty) {
 			-webkit-box-orient: vertical;
 			display: -webkit-box;
@@ -145,7 +146,12 @@
 .middle-banners-wrapper {
 	background-color: transparent;
 	border-block: 0;
-	padding-block: 8px;
+	padding-block: var(--me-space-8);
+
+	// Tablet: karty produktů nad pásem končí cenou a tlačítkem, bez odstupu by na ně bannery doléhaly
+	@include bp.between(md, xl) {
+		padding-block-start: var(--me-space-28);
+	}
 }
 
 // .container.row Bootstrapu má záporné okraje -10 px a sloupce padding 10 px; kvůli nim přetékala titulní strana
@@ -169,7 +175,7 @@
 		width: auto;
 	}
 
-	@media (width >= 768px) {
+	@include bp.up(md) {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }

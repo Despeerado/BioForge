@@ -21,9 +21,9 @@
 .me-trust__item {
 	align-items: flex-start;
 	display: flex;
-	font-size: 15px;
-	gap: 12px;
-	line-height: 1.4;
+	font-size: var(--me-fs-15);
+	gap: var(--me-space-12);
+	line-height: var(--me-lh-140);
 	margin: 0;
 	padding: 0;
 }

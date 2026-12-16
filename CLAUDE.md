@@ -28,7 +28,10 @@ Vlastní frontend vrstva (TypeScript, SCSS, vanilla, Embla) nad Shoptet e-shopem
 ## Konvence
 
 - Vše přes tokeny `--me-*`; barvy, mezery, písma jen z `_tokens.scss`. Písma bere z `--template-font` a `--template-headings-font` (návrhář šablon: Exo 2 nadpisy, Source Sans 3 text), proto nikde `@font-face`.
+- Škály v `_tokens.scss`: mezery `--me-space-N`, písmo `--me-fs-N`, výška řádku `--me-lh-N` (N v px, u lh hodnota krát 100: `--me-lh-130` = 1.3). Hodnota mimo škálu zůstává literálem. Rozměry (width, height) se tokenizují zvlášť.
+- Rozměry v rem, 1rem = 10 px (`html { font-size: 62.5% }`). V px jen rámečky, obrysy, stíny, media a container queries a SVG v data URI.
 - Žádné `!important` (výjimka jen pro přepis Shoptetího `!important`, s komentářem). Přepis šablony vyhrává specificitou: selektory začínají `#header`, `#navigation` apod. Mobilní pravidla Classicu jsou v `:where()`.
+- Breakpointy jen přes `@use '../base/breakpoints' as bp;` a `bp.up(md)`, `bp.down(md)`, `bp.between(md, xl)`. Mapa v `base/_breakpoints.scss` odpovídá šabloně Classic (480, 768, 992, 1200, 1440, okrajově 576, 1024, 1400), vlastní je jen `xxs` 360. Jednorázová hodnota mimo škálu = pojmenovaná proměnná v souboru. Šířkové `@media` jinde zakazuje stylelint. `down` dává `max-width: X - 0,02px` (build by `<` přepsal na `not (min-width)`).
 - Bloky jsou container queries (`@container`), rozložení závisí na šířce sloupce. V buildu se `@container` řadí za `@media`, na pořadí pozor.
 - Stylelint vyžaduje BEM názvy tříd (`block__element--modifier`). Odsazení tabulátorem, Prettier.
 - Odkaz nikdy neobaluje blokové značky (TinyMCE je smaže); dlaždice mají odkaz v nadpisu.

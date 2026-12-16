@@ -1,31 +1,36 @@
 // Vyhledávání (body.type-search). Prázdný výsledek doplňuje src/components/search-empty.ts: tipy, tlačítko na sortiment
 // a dlaždice kategorií (me-tiles z obsahových bloků). Nativní hlášku Shoptetu (karta s ikonou) stylují pages/_category.scss.
+@use '../base/breakpoints' as bp;
+
+// Šířky mimo škálu breakpointů, pod kterými se mění výška rezervy výsledků hledání (skládání karet).
+$results-medium: 900px;
+$results-narrow: 520px;
 
 .me-search-empty {
 	box-sizing: border-box;
 	container-type: inline-size;
-	margin-block: 40px 48px;
+	margin-block: var(--me-space-40) var(--me-space-48);
 }
 
 .type-search #content .me-search-empty__title {
 	color: var(--me-color-primary);
 	font-family: var(--me-font-heading);
-	font-size: 24px;
+	font-size: var(--me-fs-24);
 	font-weight: 700;
-	line-height: 1.25;
-	margin: 0 0 12px;
+	line-height: var(--me-lh-125);
+	margin: 0 0 var(--me-space-12);
 	text-transform: none;
 }
 
 .type-search #content .me-search-empty__tips {
-	font-size: 16px;
-	line-height: 1.55;
-	margin: 0 0 20px;
+	font-size: var(--me-fs-16);
+	line-height: var(--me-lh-155);
+	margin: 0 0 var(--me-space-20);
 	max-width: 70ch;
 	padding-inline-start: 1.3em;
 
 	li {
-		margin-bottom: 6px;
+		margin-bottom: var(--me-space-6);
 	}
 
 	li::marker {
@@ -36,9 +41,9 @@
 .type-search #content .me-search-empty__heading {
 	color: var(--me-color-primary);
 	font-family: var(--me-font-heading);
-	font-size: 20px;
+	font-size: var(--me-fs-20);
 	font-weight: 700;
-	margin: 32px 0 16px;
+	margin: var(--me-space-32) 0 var(--me-space-16);
 	text-transform: none;
 }
 
@@ -47,8 +52,8 @@
 }
 
 .me-search-empty__contact {
-	font-size: 16px;
-	margin: 28px 0 0;
+	font-size: var(--me-fs-16);
+	margin: var(--me-space-28) 0 0;
 
 	a {
 		color: var(--me-color-fresh-strong);
@@ -72,14 +77,14 @@
 		animation: me-search-release 0s linear 2s forwards;
 		content: '';
 		display: block;
-		height: 595px;
+		height: 59.5rem;
 
-		@media (width < 900px) {
-			height: 686px;
+		@include bp.down($results-medium) {
+			height: 68.6rem;
 		}
 
-		@media (width < 520px) {
-			height: 893px;
+		@include bp.down($results-narrow) {
+			height: 89.3rem;
 		}
 	}
 }

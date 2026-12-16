@@ -1,16 +1,17 @@
 // Hodí se k tomuto produktu (src/components/similar-products.ts): karty výpisu pod záložkami detailu.
 // Mřížka jako výpis kategorie (tokeny karty), kostra drží výšku sekce (bez CLS).
+@use '../base/breakpoints' as bp;
 
 .me-similar {
-	margin-top: 40px;
+	margin-top: var(--me-space-40);
 }
 
 .me-similar__title {
 	color: var(--me-color-primary);
 	font-family: var(--me-font-heading);
-	font-size: 24px;
+	font-size: var(--me-fs-24);
 	font-weight: 700;
-	line-height: 1.2;
+	line-height: var(--me-lh-120);
 	margin: 0 0 var(--me-detail-gap-16);
 	text-transform: none;
 }
@@ -56,24 +57,24 @@
 	// Řádky názvu a ceny
 	&::after {
 		background:
-			linear-gradient(var(--me-card-surface-hover), var(--me-card-surface-hover)) 0 0 / 88% 14px no-repeat,
-			linear-gradient(var(--me-card-surface-hover), var(--me-card-surface-hover)) 0 22px / 60% 14px no-repeat,
-			linear-gradient(var(--me-card-surface-hover), var(--me-card-surface-hover)) 0 70px / 38% 22px no-repeat;
+			linear-gradient(var(--me-card-surface-hover), var(--me-card-surface-hover)) 0 0 / 88% 1.4rem no-repeat,
+			linear-gradient(var(--me-card-surface-hover), var(--me-card-surface-hover)) 0 2.2rem / 60% 1.4rem no-repeat,
+			linear-gradient(var(--me-card-surface-hover), var(--me-card-surface-hover)) 0 7rem / 38% 2.2rem no-repeat;
 		content: '';
 		display: block;
-		height: 135px;
-		margin-top: 14px;
+		height: 13.5rem;
+		margin-top: var(--me-space-14);
 	}
 }
 
-@media (width >= 768px) {
+@include bp.up(md) {
 	.me-similar .products-block,
 	.me-similar__skeleton {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 
 	.me-similar__title {
-		font-size: 28px;
+		font-size: var(--me-fs-28);
 	}
 }
 

@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { buildAccountAction, cartLabel, createIcon, decorateCart, initHeaderActions, isLoggedIn, readCartCount, readCartPrice, setFavoritesCount } from '../../src/components/header-actions';
+import { HEADER_ICONS } from '../../src/core/icons';
+import { buildAccountAction, cartLabel, decorateCart, initHeaderActions, isLoggedIn, readCartCount, readCartPrice, setFavoritesCount } from '../../src/components/header-actions';
 
 const CART_EMPTY = `<a href="/kosik/" class="btn btn-icon toggle-window cart-count" data-target="cart"><span class="sr-only">Nákupní košík</span><span class="cart-price visible-lg-inline-block">Prázdný košík</span></a>`;
 const CART_FULL = (count: number, price: string): string =>
@@ -20,9 +21,11 @@ afterEach(() => {
 	document.body.innerHTML = '';
 });
 
-describe('createIcon', () => {
-	it('vytvoří dekorativní SVG 24 px', () => {
-		const svg = createIcon('heart');
+describe('ikony hlavičky', () => {
+	it('vloží dekorativní SVG 24 px', () => {
+		const host = document.createElement('span');
+		host.insertAdjacentHTML('beforeend', HEADER_ICONS.heart);
+		const svg = host.querySelector('svg') as SVGSVGElement;
 		expect(svg.getAttribute('viewBox')).toBe('0 0 24 24');
 		expect(svg.getAttribute('aria-hidden')).toBe('true');
 		expect(svg.classList.contains('me-icon--heart')).toBe(true);

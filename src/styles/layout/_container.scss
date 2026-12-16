@@ -2,6 +2,8 @@
 // Šířka a gutter jsou v tokenech (--me-container-*). Shoptet Classic dává .container pevnou šířku
 // podle breakpointu (747 až 1418 px) a obsah odsazuje paddingem 20 px; tady je to jedno pravidlo.
 // Pořadí řeší specificitu: build se načítá po CSS šablony, .container má stejnou specificitu (0,1,0).
+@use '../base/breakpoints' as bp;
+
 .container {
 	box-sizing: border-box;
 	max-width: calc(var(--me-container-max) + 2 * var(--me-container-gutter));
@@ -22,15 +24,15 @@
 }
 
 // Mezera za postranním panelem platí jen vedle něj (od 768 px), na mobilu leží panel nad obsahem
-@media (width >= 768px) {
+@include bp.up(md) {
 	.sidebar ~ .content {
-		padding-inline-start: 24px;
+		padding-inline-start: var(--me-space-24);
 	}
 }
 
 // Pruh hlavního menu: Shoptet ho roztahuje zápornými okraji o 20 px za hranu obsahu.
 // Pozadí pruhu má začínat a končit na hraně loga, text položek zůstává odsazený paddingem odkazu.
-@media (width >= 768px) {
+@include bp.up(md) {
 	#navigation {
 		margin-inline: 0;
 	}

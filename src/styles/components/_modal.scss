@@ -1,3 +1,5 @@
+@use '../base/breakpoints' as bp;
+
 /* stylelint-disable selector-id-pattern -- ID colorboxu (cboxLoadedContent apod.) jsou camelCase */
 @use '../base/mixins' as *;
 
@@ -71,7 +73,7 @@
 	box-sizing: border-box;
 	color: var(--me-color-text);
 	font-family: var(--me-font-body);
-	font-size: 16px;
+	font-size: var(--me-fs-16);
 	margin: 0;
 	max-width: 100%;
 	padding: var(--me-modal-pad);
@@ -93,8 +95,8 @@
 	margin: 0;
 	padding: 0;
 	position: absolute;
-	right: 8px;
-	top: 8px;
+	right: var(--me-space-8);
+	top: var(--me-space-8);
 	transition: background-color 0.2s;
 	width: var(--me-modal-close);
 	z-index: 2;
@@ -104,11 +106,11 @@
 		background-color: currentcolor;
 		border-radius: var(--me-radius-line);
 		content: '';
-		height: 2px;
+		height: 0.2rem;
 		inset: auto;
 		position: absolute;
 		transform: rotate(45deg);
-		width: 20px;
+		width: 2rem;
 	}
 
 	&::after {
@@ -131,18 +133,18 @@
 	h1 {
 		color: var(--me-color-primary);
 		font-family: var(--me-font-heading);
-		font-size: 24px;
+		font-size: var(--me-fs-24);
 		font-weight: 700;
-		line-height: 1.2;
-		margin: 0 var(--me-modal-close) 16px 0; // vpravo místo pro křížek
+		line-height: var(--me-lh-120);
+		margin: 0 var(--me-modal-close) var(--me-space-16) 0; // vpravo místo pro křížek
 		text-transform: none;
 	}
 
 	p {
 		color: var(--me-color-muted);
-		font-size: 15px;
-		line-height: 1.5;
-		margin: 0 0 16px;
+		font-size: var(--me-fs-15);
+		line-height: var(--me-lh-150);
+		margin: 0 0 var(--me-space-16);
 	}
 }
 
@@ -157,22 +159,22 @@
 	}
 
 	.form-legend {
-		font-size: 14px;
-		margin: 0 0 12px;
+		font-size: var(--me-fs-14);
+		margin: 0 0 var(--me-space-12);
 		text-align: left;
 	}
 
 	.form-group {
-		margin: 0 0 16px;
+		margin: 0 0 var(--me-space-16);
 	}
 
 	label {
 		color: var(--me-color-text);
 		display: block;
-		font-size: 15px;
+		font-size: var(--me-fs-15);
 		font-weight: 600;
-		line-height: 1.3;
-		margin: 0 0 6px;
+		line-height: var(--me-lh-130);
+		margin: 0 0 var(--me-space-6);
 	}
 
 	.required-asterisk::after,
@@ -188,11 +190,11 @@
 		box-sizing: border-box;
 		color: var(--me-color-text);
 		font-family: var(--me-font-body);
-		font-size: 16px;
+		font-size: var(--me-fs-16);
 		height: auto;
-		line-height: 1.4;
+		line-height: var(--me-lh-140);
 		min-height: var(--me-form-control);
-		padding: 10px 14px;
+		padding: var(--me-space-10) var(--me-space-14);
 		transition:
 			border-color 0.2s,
 			box-shadow 0.2s;
@@ -206,7 +208,7 @@
 	}
 
 	textarea.form-control {
-		min-height: 120px;
+		min-height: 12rem;
 		resize: vertical;
 	}
 
@@ -219,16 +221,16 @@
 	.msg-error,
 	.js-validator-msg {
 		color: var(--me-color-error);
-		font-size: 14px;
-		margin-top: 6px;
+		font-size: var(--me-fs-14);
+		margin-top: var(--me-space-6);
 	}
 
 	.consents .label,
 	.consents p {
 		color: var(--me-color-muted);
-		font-size: 14px;
+		font-size: var(--me-fs-14);
 		font-weight: 400;
-		line-height: 1.5;
+		line-height: var(--me-lh-150);
 		margin: 0;
 	}
 
@@ -238,11 +240,11 @@
 	}
 
 	.submit-wrapper {
-		margin: 20px 0 0;
+		margin: var(--me-space-20) 0 0;
 	}
 
 	.submit-wrapper .btn {
-		@include pill-button(var(--me-form-control), 32px);
+		@include pill-button(var(--me-form-control), 3.2rem);
 
 		background-color: var(--me-color-fresh-strong);
 		box-shadow: none;
@@ -270,7 +272,7 @@
 	.shipping-row {
 		align-items: center;
 		border-top: 1px solid var(--me-color-border);
-		column-gap: 16px;
+		column-gap: var(--me-space-16);
 		display: grid;
 		grid-template-columns: var(--me-modal-logo-width) minmax(0, 1fr) auto;
 		padding: var(--me-modal-row-pad) 0;
@@ -335,22 +337,22 @@
 		border-radius: var(--me-radius-md);
 		color: var(--me-color-primary);
 		display: flex;
-		font-size: 15px;
-		gap: 12px;
-		margin-top: 16px;
-		min-height: 56px;
-		padding: 12px 16px;
+		font-size: var(--me-fs-15);
+		gap: var(--me-space-12);
+		margin-top: var(--me-space-16);
+		min-height: 5.6rem;
+		padding: var(--me-space-12) var(--me-space-16);
 
 		// Ikona kamionu Shoptetu je písmo kotvené absolutně vlevo (padding-left 60 px), tady je prvkem řádku
 		&::before {
 			color: var(--me-color-fresh-strong);
 			flex: none;
-			font-size: 28px;
-			height: 28px;
-			line-height: 1;
+			font-size: var(--me-fs-28);
+			height: 2.8rem;
+			line-height: var(--me-lh-100);
 			margin: 0;
 			position: static;
-			width: 28px;
+			width: 2.8rem;
 		}
 
 		> span {
@@ -364,17 +366,17 @@
 	}
 }
 
-@media (width <= 575px) {
+@include bp.down(sm) {
 	#colorbox #cboxLoadedContent {
 		padding: var(--me-modal-pad-mobile);
 	}
 
 	#cboxLoadedContent .content-modal h1 {
-		font-size: 22px;
+		font-size: var(--me-fs-22);
 	}
 
 	#cboxLoadedContent .shipping-options-popup .shipping-row {
-		column-gap: 12px;
+		column-gap: var(--me-space-12);
 		grid-template-columns: var(--me-modal-logo-width-mobile) minmax(0, 1fr) auto;
 	}
 }

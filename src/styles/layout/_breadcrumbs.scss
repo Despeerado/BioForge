@@ -1,8 +1,10 @@
 // Drobečková navigace Classicu 11 (.breadcrumbs). DOM: span#navigation-first (domů, odkaz s ikonou) a span#navigation-N
 // (odkaz, poslední úroveň bez odkazu, jen span[itemprop=name]), mezi nimi skrytý .navigation-bullet. Odsazení dává
 // kontejner (.breadcrumbs-wrapper je .container), proto se ruší záporný okraj a boční padding odkazů.
-$breadcrumb-icon-size: 16px;
-$breadcrumb-target-size: 24px;
+@use '../base/breakpoints' as bp;
+
+$breadcrumb-icon-size: 1.6rem;
+$breadcrumb-target-size: 2.4rem;
 $breadcrumb-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E");
 $breadcrumb-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11.5L12 4l9 7.5'/%3E%3Cpath d='M5.5 10v10h13V10'/%3E%3Cpath d='M10 20v-6h4v6'/%3E%3C/svg%3E");
 
@@ -15,10 +17,10 @@ $breadcrumb-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 	align-items: center;
 	color: var(--me-color-muted);
 	flex-wrap: wrap;
-	font-size: 14px;
-	line-height: 1.4;
+	font-size: var(--me-fs-14);
+	line-height: var(--me-lh-140);
 	margin: 0;
-	padding-block: 14px;
+	padding-block: var(--me-space-14);
 
 	> span {
 		align-items: center;
@@ -31,10 +33,10 @@ $breadcrumb-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 		background-color: var(--me-color-border);
 		content: '';
 		flex: none;
-		height: 12px;
-		margin-inline: 8px;
+		height: 1.2rem;
+		margin-inline: var(--me-space-8);
 		mask: $breadcrumb-chevron center / contain no-repeat;
-		width: 12px;
+		width: 1.2rem;
 	}
 
 	.navigation-bullet {
@@ -112,12 +114,12 @@ $breadcrumb-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 }
 
 // Mobil: jeden řádek. Mezilehlé úrovně se skryjí, zůstane domů, nadřazená a aktuální položka, delší názvy se zkrátí.
-@media (width <= 767px) {
+@include bp.down(md) {
 	.breadcrumbs-wrapper .breadcrumbs {
 		display: flex; // Classic drobečky na mobilu skrývá úplně
 		flex-wrap: nowrap;
 		overflow: hidden;
-		padding-top: 4px; // pod hledáním je už 12 px (margin hlavičky), dohromady cca 16 px
+		padding-top: var(--me-space-4); // pod hledáním je už 12 px (margin hlavičky), dohromady cca 16 px
 
 		> span:not(#navigation-first, :nth-last-child(-n + 2)) {
 			display: none;

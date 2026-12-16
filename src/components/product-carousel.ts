@@ -1,4 +1,5 @@
 import EmblaCarousel, { type EmblaCarouselType, type EmblaOptionsType } from 'embla-carousel';
+import { carouselPlugins } from '../core/embla';
 import { devLog } from '../core/log';
 import { attachCarouselControls, type CarouselControls } from './carousel-controls';
 
@@ -139,7 +140,7 @@ export function initProductCarousel(group: HTMLElement, index = 0): ProductCarou
 		// Když se všechny karty vejdou, není co tahat
 		watchDrag: (api) => api.canScrollPrev() || api.canScrollNext(),
 	};
-	const embla = EmblaCarousel(viewport, options);
+	const embla = EmblaCarousel(viewport, options, carouselPlugins());
 
 	const controls: CarouselControls = attachCarouselControls({
 		embla,

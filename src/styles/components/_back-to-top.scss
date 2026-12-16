@@ -1,0 +1,58 @@
+// Tlačítko Zpět nahoru (src/components/back-to-top.ts). Kulaté, vpravo dole; zobrazení řídí JS přes data-me-shown.
+// Spodní okraj = mezera + --me-btt-offset (cookie lišta, plovoucí lišta košíku; nastavuje JS) + safe-area.
+// Kontrast: bílá šipka na primary 10,6:1.
+
+.me-back-to-top {
+	align-items: center;
+	background-color: var(--me-btt-bg);
+	border: 2px solid var(--me-color-white); // obrys, aby bylo tlačítko vidět i na tmavé patičce
+	border-radius: 50%;
+	bottom: calc(var(--me-btt-gap) + var(--me-btt-offset, 0px) + env(safe-area-inset-bottom, 0px));
+	box-shadow: var(--me-btt-shadow);
+	box-sizing: border-box;
+	color: var(--me-btt-fg);
+	cursor: pointer;
+	display: flex;
+	height: var(--me-btt-size);
+	justify-content: center;
+	opacity: 0;
+	padding: 0;
+	position: fixed;
+	right: calc(var(--me-btt-gap) + env(safe-area-inset-right, 0px));
+	transform: translateY(1.2rem);
+	visibility: hidden;
+	width: var(--me-btt-size);
+	z-index: var(--me-btt-z);
+
+	@media (prefers-reduced-motion: no-preference) {
+		transition:
+			opacity 0.2s,
+			transform 0.2s ease-out,
+			background-color 0.15s,
+			visibility 0s 0.2s;
+	}
+
+	&[data-me-shown='true'] {
+		opacity: 1;
+		transform: none;
+		visibility: visible;
+
+		@media (prefers-reduced-motion: no-preference) {
+			transition-delay: 0s;
+		}
+	}
+
+	&:hover,
+	&:focus-visible {
+		background-color: var(--me-btt-bg-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--me-focus-outline);
+		outline-offset: var(--me-focus-offset);
+	}
+
+	svg {
+		pointer-events: none;
+	}
+}

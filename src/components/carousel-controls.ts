@@ -1,4 +1,5 @@
 import type { EmblaCarouselType } from 'embla-carousel';
+import { ICON_CAROUSEL_NEXT, ICON_CAROUSEL_PAUSE, ICON_CAROUSEL_PLAY, ICON_CAROUSEL_PREV } from '../core/icons';
 
 // Společné ovládání karuselů nad Emblou (bannery, produktové skupiny): šipky, tečky, stavy disabled,
 // přesun fokusu z právě skrývané šipky a úklid. Karusel si připraví Embla instanci a DOM,
@@ -37,29 +38,12 @@ export interface CarouselControls {
 	destroy(): void;
 }
 
-const SVG_NS = 'http://www.w3.org/2000/svg';
-
 export function createArrow(block: string, direction: 'prev' | 'next', label: string): HTMLButtonElement {
 	const button = document.createElement('button');
 	button.type = 'button';
 	button.className = `${block}__arrow ${block}__arrow--${direction}`;
 	button.setAttribute('aria-label', label);
-
-	const svg = document.createElementNS(SVG_NS, 'svg');
-	svg.setAttribute('viewBox', '0 0 24 24');
-	svg.setAttribute('width', '24');
-	svg.setAttribute('height', '24');
-	svg.setAttribute('aria-hidden', 'true');
-	svg.setAttribute('focusable', 'false');
-	const path = document.createElementNS(SVG_NS, 'path');
-	path.setAttribute('d', direction === 'prev' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7');
-	path.setAttribute('fill', 'none');
-	path.setAttribute('stroke', 'currentColor');
-	path.setAttribute('stroke-width', '2.5');
-	path.setAttribute('stroke-linecap', 'round');
-	path.setAttribute('stroke-linejoin', 'round');
-	svg.appendChild(path);
-	button.appendChild(svg);
+	button.insertAdjacentHTML('beforeend', direction === 'prev' ? ICON_CAROUSEL_PREV : ICON_CAROUSEL_NEXT);
 	return button;
 }
 
@@ -178,24 +162,6 @@ export interface Autoplay {
 const AUTOPLAY_LABELS = { pause: 'Zastavit automatické přehrávání', play: 'Spustit automatické přehrávání' };
 const prefersReducedMotion = (): boolean => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
-function toggleIcon(playing: boolean): SVGSVGElement {
-	const svg = document.createElementNS(SVG_NS, 'svg');
-	svg.setAttribute('viewBox', '0 0 24 24');
-	svg.setAttribute('width', '20');
-	svg.setAttribute('height', '20');
-	svg.setAttribute('aria-hidden', 'true');
-	svg.setAttribute('focusable', 'false');
-	const path = document.createElementNS(SVG_NS, 'path');
-	path.setAttribute('d', playing ? 'M8 5v14M16 5v14' : 'M8 5l11 7-11 7z');
-	path.setAttribute('fill', playing ? 'none' : 'currentColor');
-	path.setAttribute('stroke', 'currentColor');
-	path.setAttribute('stroke-width', '2.5');
-	path.setAttribute('stroke-linecap', 'round');
-	path.setAttribute('stroke-linejoin', 'round');
-	svg.appendChild(path);
-	return svg;
-}
-
 /**
  * Automatické přehrávání s tlačítkem pauza/přehrát (WCAG 2.2.2). Při prefers-reduced-motion se nespustí vůbec
  * (tlačítko se nevytvoří). Počítadlo se zastaví i při najetí myší a při fokusu uvnitř karuselu, aniž by se změnil
@@ -230,7 +196,8 @@ export function attachAutoplay(options: AutoplayOptions): Autoplay {
 	};
 	const render = (): void => {
 		button.setAttribute('aria-label', isPlaying ? labels.pause : labels.play);
-		button.replaceChildren(toggleIcon(isPlaying));
+		button.replaceChildren();
+		button.insertAdjacentHTML('beforeend', isPlaying ? ICON_CAROUSEL_PAUSE : ICON_CAROUSEL_PLAY);
 		liveRegion?.setAttribute('aria-live', isPlaying ? 'off' : 'polite');
 		root.classList.toggle(`${block}--paused`, !isPlaying);
 	};

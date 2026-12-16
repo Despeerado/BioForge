@@ -1,0 +1,68 @@
+// Jednotné breakpointy pro šířkové media queries. Šířkové @media mimo tento soubor
+// zakazuje stylelint. @container dotazy (šířka komponenty) se tím neřídí.
+// Hodnoty musí odpovídat breakpointům šablony Classic, doplněné vlastní jsou označené.
+// JS (matchMedia) musí používat stejné hodnoty, viz MOBILE_QUERY v site-footer.ts.
+@use 'sass:map';
+@use 'sass:meta';
+
+// Shoptet = breakpoint šablony Classic (main-11.less.css), vlastní = doplněný naším kódem.
+$breakpoints: (
+	// vlastní: úzké telefony
+	xxs: 360px,
+	// Shoptet
+	xs: 480px,
+	// Shoptet okrajově (Bootstrap sm)
+	sm: 576px,
+	// Shoptet: hranice mobilní a desktopové šablony
+	md: 768px,
+	// Shoptet
+	lg: 992px,
+	// Shoptet okrajově: hlavička na jednom řádku s hledáním
+	header: 1024px,
+	// Shoptet
+	xl: 1200px,
+	// Shoptet okrajově
+	wide: 1400px,
+	// Shoptet
+	xxl: 1440px,
+);
+
+/// Hodnota breakpointu. $bp je klíč mapy, výjimečně délka v px (jednorázové hodnoty).
+@function value($bp) {
+	@if meta.type-of($bp) == 'number' {
+		@return $bp;
+	}
+
+	@if not map.has-key($breakpoints, $bp) {
+		@error 'Neznámý breakpoint `#{$bp}`. Dostupné: #{map.keys($breakpoints)}.';
+	}
+
+	@return map.get($breakpoints, $bp);
+}
+
+/// Od šířky $bp včetně: (width >= $bp).
+@mixin up($bp) {
+	@media (width >= #{value($bp)}) {
+		@content;
+	}
+}
+
+// Horní mez o 0,02 px níž (jako Bootstrap): build by `width < X` přepsal na `not (min-width: X)`, které starší
+// Safari nezná, `max-width` se zlomkem funguje všude a nenechá mezeru na zlomkových šířkách okna.
+@function -below($bp) {
+	@return value($bp) - 0.02px;
+}
+
+/// Pod šířku $bp (výlučně).
+@mixin down($bp) {
+	@media (width <= #{-below($bp)}) {
+		@content;
+	}
+}
+
+/// Od $from včetně do $to výlučně.
+@mixin between($from, $to) {
+	@media (width >= #{value($from)}) and (width <= #{-below($to)}) {
+		@content;
+	}
+}

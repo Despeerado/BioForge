@@ -2,6 +2,8 @@
 // Mixin se vkládá do `&__arrow` bloku karuselu, umístění (left, right, top) si určuje každý karusel sám.
 // Barvy jsou v tokenech --me-carousel-*: ikona primary na bílé 10,6:1, při hoveru bílá na primary,
 // focus ring ve dvou barvách (bílá + primary) je vidět na světlém i tmavém podkladu (nad 3:1).
+@use '../base/breakpoints' as bp;
+
 @mixin arrow {
 	align-items: center;
 	background-color: var(--me-carousel-arrow-bg);
@@ -11,16 +13,16 @@
 	color: var(--me-carousel-arrow-fg);
 	cursor: pointer;
 	display: none;
-	height: 48px;
+	height: 4.8rem;
 	justify-content: center;
-	margin-top: -24px;
+	margin-top: calc(-1 * var(--me-space-24));
 	padding: 0;
 	position: absolute;
 	top: 50%;
-	width: 48px;
+	width: 4.8rem;
 	z-index: 1;
 
-	@media (width >= 768px) {
+	@include bp.up(md) {
 		display: flex;
 	}
 

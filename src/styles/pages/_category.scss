@@ -1,6 +1,8 @@
 // Kategorie (body.type-category) a výsledky hledání (body.type-search).
 // Hlavička kategorie, podkategorie, filtry, řazení, mřížka produktů, stránkování, prázdné stavy.
 // Selektory začínají třídou těla, aby přebily plochy v layout/_surfaces.scss a pravidla Classicu.
+@use '../base/breakpoints' as bp;
+
 /* stylelint-disable selector-class-pattern -- třídy Shoptetu jsou camelCase (listSorting__control) */
 @use '../base/mixins' as *;
 
@@ -13,10 +15,10 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 	padding-top: 0;
 }
 
-@media (width >= 768px) {
+@include bp.up(md) {
 	.type-category .content-wrapper-in,
 	.type-search .content-wrapper-in {
-		padding-top: 16px;
+		padding-top: var(--me-space-16);
 	}
 }
 
@@ -25,7 +27,7 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 .type-category .category-top {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
-	margin-bottom: 20px;
+	margin-bottom: var(--me-space-20);
 	position: relative;
 
 	&::before {
@@ -45,12 +47,12 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 	.category-title {
 		color: var(--me-color-primary);
 		font-family: var(--me-font-heading);
-		font-size: 28px;
+		font-size: var(--me-fs-28);
 		font-weight: 700;
 		grid-row: 1;
-		line-height: 1.2;
+		line-height: var(--me-lh-120);
 		margin: 0;
-		padding: var(--me-cat-hero-pad) var(--me-cat-hero-pad) 12px;
+		padding: var(--me-cat-hero-pad) var(--me-cat-hero-pad) var(--me-space-12);
 
 		// Bez perexu končí pruh nadpisem
 		&:not(:has(+ .category-perex)) {
@@ -60,14 +62,14 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 
 	.category-perex {
 		color: var(--me-color-text);
-		font-size: 16px;
+		font-size: var(--me-fs-16);
 		grid-row: 2;
-		line-height: 1.55;
+		line-height: var(--me-lh-155);
 		max-width: none;
 		padding: 0 var(--me-cat-hero-pad) var(--me-cat-hero-pad);
 
 		p {
-			margin: 0 0 8px;
+			margin: 0 0 var(--me-space-8);
 			max-width: var(--me-cat-text-width);
 		}
 
@@ -98,9 +100,9 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 	}
 }
 
-@media (width >= 768px) {
+@include bp.up(md) {
 	.type-category .category-top .category-title {
-		font-size: 32px;
+		font-size: var(--me-fs-32);
 	}
 }
 
@@ -111,11 +113,11 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 	flex-wrap: wrap;
 	gap: var(--me-cat-gap);
 	list-style: none;
-	margin: var(--me-cat-gap) 0 4px;
+	margin: var(--me-cat-gap) 0 var(--me-space-4);
 	padding: 0;
 
 	li {
-		flex: 0 1 150px;
+		flex: 0 1 15rem;
 		float: none;
 		margin: 0;
 		padding: 0;
@@ -128,8 +130,8 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 
 		a {
 			flex-direction: row;
-			min-height: 44px;
-			padding: 10px 20px;
+			min-height: 4.4rem;
+			padding: var(--me-space-10) var(--me-space-20);
 		}
 
 		.image {
@@ -146,11 +148,11 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 		display: flex;
 		flex-direction: column;
 		font-weight: 700;
-		gap: 12px;
+		gap: var(--me-space-12);
 		height: 100%;
 		justify-content: center;
-		min-height: 120px;
-		padding: 18px 12px;
+		min-height: 12rem;
+		padding: 1.8rem var(--me-space-12);
 		text-align: center;
 		text-decoration: none;
 		transition:
@@ -189,7 +191,7 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 		margin: 0;
 		overflow: hidden;
 		position: relative;
-		width: 64px;
+		width: 6.4rem;
 
 		img {
 			height: 100%;
@@ -210,7 +212,7 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 
 @media (prefers-reduced-motion: no-preference) {
 	.type-category .subcategories li a:hover {
-		transform: translateY(-2px);
+		transform: translateY(-0.2rem);
 	}
 }
 
@@ -223,11 +225,11 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 	background-color: var(--me-color-surface);
 	border: 1px solid var(--me-color-border);
 	border-radius: var(--me-cat-radius);
-	padding: 8px 20px;
+	padding: var(--me-space-8) var(--me-space-20);
 }
 
 .type-category .box-filters {
-	padding-block: 12px;
+	padding-block: var(--me-space-12);
 }
 
 // Mřížka: hero (.category-top) leží přes celou šířku, filtry a výpis až pod ním. DOM Shoptetu má sidebar
@@ -253,7 +255,7 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 	align-self: start;
 	grid-column: 1;
 	grid-row: 2;
-	margin-bottom: 20px;
+	margin-bottom: var(--me-space-20);
 	position: relative;
 	width: auto;
 	z-index: 1;
@@ -270,7 +272,7 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 	min-width: 0;
 }
 
-@media (width >= 1200px) {
+@include bp.up(xl) {
 	.type-category .content-wrapper-in:has(> .sidebar) {
 		grid-template-columns: var(--me-cat-sidebar) minmax(0, 1fr);
 		grid-template-rows: auto 1fr;
@@ -286,16 +288,16 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 	}
 }
 
-@media (width >= 768px) and (width < 1200px) {
+@include bp.between(md, xl) {
 	.type-category .slider-wrapper {
-		max-width: 520px;
+		max-width: 52rem;
 	}
 }
 
 // Mobil: filtry jsou za tlačítkem (Classic ho rozbaluje přes data-unveil)
-@media (width < 768px) {
+@include bp.down(md) {
 	.type-category .sidebar {
-		margin-bottom: 16px;
+		margin-bottom: var(--me-space-16);
 	}
 
 	.type-category .sidebar-inner {
@@ -307,7 +309,7 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 		margin: 0;
 
 		&:not(:last-child) {
-			margin-bottom: 12px;
+			margin-bottom: var(--me-space-12);
 		}
 
 		.unveil-button {
@@ -335,7 +337,7 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 		background-color: var(--me-color-surface);
 		border: 1px solid var(--me-color-border);
 		border-radius: var(--me-cat-radius);
-		padding: 16px 20px;
+		padding: var(--me-space-16) var(--me-space-20);
 	}
 }
 
@@ -345,28 +347,28 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 	.filter-section h4 {
 		color: var(--me-color-primary);
 		font-family: var(--me-font-heading);
-		font-size: 18px;
+		font-size: var(--me-fs-18);
 		font-weight: 700;
 		letter-spacing: 0;
-		margin: 0 0 8px;
+		margin: 0 0 var(--me-space-8);
 		text-transform: none;
 	}
 
 	.slider-header {
 		color: var(--me-color-text);
 		display: flex;
-		font-size: 14px;
+		font-size: var(--me-fs-14);
 		font-weight: 600;
 		justify-content: space-between;
-		padding-bottom: 14px;
+		padding-bottom: var(--me-space-14);
 	}
 
 	#slider {
 		background-color: var(--me-color-border);
 		border: 0;
 		border-radius: var(--me-radius-pill);
-		height: 6px;
-		margin-inline: 10px;
+		height: 0.6rem;
+		margin-inline: var(--me-space-10);
 	}
 
 	.ui-slider-range {
@@ -378,14 +380,14 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 		background-color: var(--me-color-white);
 		border: 3px solid var(--me-color-primary);
 		border-radius: 50%;
-		height: 22px;
-		top: -8px;
-		width: 22px;
+		height: 2.2rem;
+		top: calc(-1 * var(--me-space-8));
+		width: 2.2rem;
 
 		// Neviditelná cílová plocha 44 px kolem 22px úchytu
 		&::after {
 			content: '';
-			inset: -11px;
+			inset: -1.1rem;
 			position: absolute;
 		}
 
@@ -397,8 +399,8 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 
 	.filter-section {
 		border-top: 1px solid var(--me-color-border);
-		margin-top: 16px;
-		padding-top: 16px;
+		margin-top: var(--me-space-16);
+		padding-top: var(--me-space-16);
 
 		&:empty {
 			display: none;
@@ -422,9 +424,9 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 	background-color: transparent;
 	border-radius: 0;
 	flex-wrap: wrap;
-	gap: 10px 16px;
+	gap: var(--me-space-10) var(--me-space-16);
 	justify-content: space-between;
-	margin-bottom: 20px;
+	margin-bottom: var(--me-space-20);
 
 	.listSorting {
 		max-width: 100%;
@@ -434,7 +436,7 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 	.listSorting__controls {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 8px;
+		gap: var(--me-space-8);
 		list-style: none;
 		margin: 0;
 		padding: 0;
@@ -447,7 +449,7 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 		color: var(--me-color-primary);
 		font-weight: 600;
 		min-height: var(--me-cat-control);
-		padding: 0 18px;
+		padding: 0 1.8rem;
 		transition:
 			background-color 0.2s,
 			border-color 0.2s,
@@ -469,7 +471,7 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 
 	.listItemsTotal {
 		color: var(--me-color-muted);
-		font-size: 14px;
+		font-size: var(--me-fs-14);
 		margin: 0;
 		padding: 0;
 
@@ -494,13 +496,13 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 	}
 }
 
-@media (width >= 768px) {
+@include bp.up(md) {
 	.type-category .products-page.products-block > .product {
 		width: 33.3333%;
 	}
 }
 
-@media (width >= 1400px) {
+@include bp.up(wide) {
 	.type-category .products-page.products-block > .product {
 		width: 25%;
 	}
@@ -509,16 +511,16 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 // Stránkování (standardní DOM Classicu: odkazy, aktuální stránka jako strong/.current, tečky)
 .type-category .pagination-wrapper,
 .type-search .pagination-wrapper {
-	margin-block: 24px 8px;
+	margin-block: var(--me-space-24) var(--me-space-8);
 }
 
 .pagination {
 	align-items: center;
 	display: flex;
 	flex-wrap: wrap;
-	gap: 8px;
+	gap: var(--me-space-8);
 	justify-content: center;
-	margin-block: 24px 8px;
+	margin-block: var(--me-space-24) var(--me-space-8);
 
 	a,
 	strong,
@@ -533,7 +535,7 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 		margin: 0;
 		min-height: var(--me-cat-control);
 		min-width: var(--me-cat-control);
-		padding: 0 14px;
+		padding: 0 var(--me-space-14);
 		text-decoration: none;
 	}
 
@@ -562,7 +564,7 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 	.dots {
 		color: var(--me-color-muted);
 		min-width: 0;
-		padding: 0 4px;
+		padding: 0 var(--me-space-4);
 	}
 }
 
@@ -573,7 +575,7 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 	border-radius: var(--me-cat-radius);
 	color: var(--me-color-muted);
 	margin: 0;
-	padding: 40px 24px;
+	padding: var(--me-space-40) var(--me-space-24);
 	text-align: center;
 }
 
@@ -581,10 +583,10 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 .type-search .content > :is(h1, h2) {
 	color: var(--me-color-primary);
 	font-family: var(--me-font-heading);
-	font-size: 24px;
+	font-size: var(--me-fs-24);
 	font-weight: 700;
-	line-height: 1.25;
-	margin: 0 0 20px;
+	line-height: var(--me-lh-125);
+	margin: 0 0 var(--me-space-20);
 
 	.highlight {
 		color: var(--me-color-fresh-strong);
@@ -594,16 +596,16 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 
 .type-search .search-results-groups {
 	display: grid;
-	gap: 16px;
+	gap: var(--me-space-16);
 	grid-template-columns: 1fr;
-	margin-bottom: 28px;
+	margin-bottom: var(--me-space-28);
 
 	&:empty {
 		display: none;
 	}
 }
 
-@media (width >= 768px) {
+@include bp.up(md) {
 	.type-search .search-results-groups {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
@@ -613,14 +615,14 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 	background-color: var(--me-color-surface);
 	border: 1px solid var(--me-color-border);
 	border-radius: var(--me-cat-radius);
-	padding: 18px 20px;
+	padding: 1.8rem var(--me-space-20);
 
 	h4 {
 		color: var(--me-color-primary);
 		font-family: var(--me-font-heading);
-		font-size: 18px;
+		font-size: var(--me-fs-18);
 		font-weight: 700;
-		margin: 0 0 10px;
+		margin: 0 0 var(--me-space-10);
 		text-transform: none;
 	}
 
@@ -633,7 +635,7 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 	li a {
 		color: var(--me-color-text);
 		display: block;
-		padding-block: 6px;
+		padding-block: var(--me-space-6);
 		text-decoration: none;
 
 		&:hover,
@@ -647,7 +649,7 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 		color: var(--me-color-primary);
 		display: inline-block;
 		font-weight: 600;
-		margin-top: 8px;
+		margin-top: var(--me-space-8);
 		text-decoration: underline;
 		text-underline-offset: 2px;
 	}
@@ -656,9 +658,9 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 .type-search .search-products-heading {
 	color: var(--me-color-primary);
 	font-family: var(--me-font-heading);
-	font-size: 22px;
+	font-size: var(--me-fs-22);
 	font-weight: 700;
-	margin: 0 0 16px;
+	margin: 0 0 var(--me-space-16);
 	text-transform: none;
 }
 
@@ -669,17 +671,17 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 	border-radius: var(--me-cat-radius);
 	color: var(--me-color-text);
 	margin: 0;
-	padding: 40px 24px;
+	padding: var(--me-space-40) var(--me-space-24);
 	text-align: center;
 
 	&::before {
 		background-color: var(--me-color-fresh);
 		content: '';
 		display: block;
-		height: 44px;
-		margin: 0 auto 12px;
+		height: 4.4rem;
+		margin: 0 auto var(--me-space-12);
 		mask: $cat-search-icon center / contain no-repeat;
-		width: 44px;
+		width: 4.4rem;
 	}
 
 	&::after {
@@ -687,10 +689,10 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 		content: 'Zkontrolujte překlepy, zkuste obecnější slovo nebo projděte kategorie v menu.';
 		display: block;
 		font-family: var(--me-font-body);
-		font-size: 16px;
+		font-size: var(--me-fs-16);
 		font-weight: 400;
-		line-height: 1.5;
-		margin: 8px auto 0;
+		line-height: var(--me-lh-150);
+		margin: var(--me-space-8) auto 0;
 		max-width: 46ch;
 	}
 }

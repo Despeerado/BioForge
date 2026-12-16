@@ -65,3 +65,7 @@ Události: `ShoptetDOMContentLoaded`, `ShoptetDOMContentChanged`, `ShoptetDOMPag
 15. `html` má v Shoptetu `font-size: 10px`, takže `rem` je 10 px. Tokeny `--me-space-*` v rem vychází menší, než vypadají; detail produktu proto používá px tokeny `--me-detail-*`.
 16. Shoptet má na řadě prvků `transition` i na padding, výšku a font-size. Naše styly nastupují až po jeho, takže bez opatření se načtení animuje. Řeší `base/_preload.scss` (přechody vypnuté do `html[data-me-ready]`, nastavuje `src/core/ready.ts`).
 17. Detail produktu: Classic skrývá `.p-code-label` a staví kód inline za H1; `.availability-label` má inline `color: #3c840f` (přebito `!important`).
+18. Okna košíku a přihlášení (`#cart-widget`, `#login`) leží v `.overall-wrapper > .user-action` mimo `.container`: pro ukotvení pod ikony v hlavičce musí obal dostat šířku a gutter hlavičky (`components/_header-popups.scss`).
+19. Na mobilu (UA) ikona Košík v hlavičce (`a.cart-count[data-redirect]`) rovnou přejde na `/kosik/`, rozbalovací okno se neotevře.
+20. Tablet: Classic drží `.header-top` v pevné výšce jednoho řádku (zalomené hledání přeteče pod menu, nutné `height: auto`) a pod 992 px v `.top-navigation-bar` skrývá číslo telefonu, zůstane jen ikona.
+21. `.homepage-box.welcome-wrapper` má boční padding 19 px navíc ke gutteru kontejneru: sekce úvodního textu jsou užší než zbytek titulní strany (od 768 px srovnáno v `pages/_index.scss`).

@@ -1,4 +1,5 @@
 import { readPhone } from '../core/contact';
+import { FOOTER_ICONS, ICON_LOGO, type FooterIconName } from '../core/icons';
 import { buildSupportContact } from './support-contact';
 import { CONTACT_FALLBACK, PAYMENT_METHODS, SHIPPING_METHODS, SOCIALS } from '../data/contact';
 
@@ -8,8 +9,8 @@ import { CONTACT_FALLBACK, PAYMENT_METHODS, SHIPPING_METHODS, SOCIALS } from '..
 // funkční). Spodní lišta (copyright, cookies, #signature) je nativní, jen přestylovaná. Styly:
 // src/styles/layout/_footer.scss. Kontakty a sítě: src/data/contact.ts.
 
-const SVG_NS = 'http://www.w3.org/2000/svg';
-const MOBILE_QUERY = '(max-width: 767px)';
+// Odpovídá bp.down(md) ze src/styles/base/_breakpoints.scss (md = 768 px). Při změně breakpointu upravit obě místa.
+const MOBILE_QUERY = '(width < 768px)';
 
 export interface FooterLink {
 	label: string;
@@ -74,64 +75,6 @@ const FALLBACK_CATEGORIES: readonly FooterLink[] = [
 	{ label: 'Zdraví a vitalita', href: '/zdravi-a-vitalita/' },
 	{ label: 'Zdravé potraviny', href: '/zdrave-potraviny/' },
 ];
-
-export type FooterIconName = 'facebook' | 'instagram' | 'youtube' | 'phone' | 'mail' | 'clock' | 'chevron';
-
-// Jednoduché obrysové glyfy, 24px, stroke 1.75 (stejná sada pravidel jako ikony hlavičky)
-const ICON_PATHS: Record<FooterIconName, string[]> = {
-	facebook: ['M14.5 20v-7.5h2.6l.4-3h-3V7.7c0-.9.3-1.4 1.5-1.4h1.6V3.6c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.1H9v3h2.5V20'],
-	instagram: ['M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5z', 'M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z', 'M17.2 6.8h.01'],
-	youtube: ['M3 8.5A3.5 3.5 0 0 1 6.5 5h11A3.5 3.5 0 0 1 21 8.5v7a3.5 3.5 0 0 1-3.5 3.5h-11A3.5 3.5 0 0 1 3 15.5v-7z', 'M10 9.5v5l4.5-2.5-4.5-2.5z'],
-	phone: ['M5 4h3.5l1.5 4-2 1.3a11 11 0 0 0 5.7 5.7L15 13l4 1.5V18a2 2 0 0 1-2 2A13 13 0 0 1 3 6a2 2 0 0 1 2-2z'],
-	mail: ['M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z', 'M3.5 6.5 12 13l8.5-6.5'],
-	clock: ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', 'M12 7.5V12l3 2'],
-	chevron: ['M6 9.5l6 6 6-6'],
-};
-
-export function createFooterIcon(name: FooterIconName): SVGSVGElement {
-	const svg = document.createElementNS(SVG_NS, 'svg');
-	svg.setAttribute('viewBox', '0 0 24 24');
-	svg.setAttribute('width', '24');
-	svg.setAttribute('height', '24');
-	svg.setAttribute('fill', 'none');
-	svg.setAttribute('stroke', 'currentColor');
-	svg.setAttribute('stroke-width', '1.75');
-	svg.setAttribute('stroke-linecap', 'round');
-	svg.setAttribute('stroke-linejoin', 'round');
-	svg.setAttribute('aria-hidden', 'true');
-	svg.setAttribute('focusable', 'false');
-	svg.classList.add('me-icon', `me-icon--${name}`);
-	for (const d of ICON_PATHS[name]) {
-		const path = document.createElementNS(SVG_NS, 'path');
-		path.setAttribute('d', d);
-		svg.append(path);
-	}
-	return svg;
-}
-
-// Ikona loga (šestiúhelník, list, jiskra), zdroj ~/Desktop/BioForge/logo/bioforge-icon.svg. Barvy dává CSS.
-const LOGO_ICON_LINES =
-	'M5.46 148V218.75L128 289.5L250.54 218.75V77.25L128 6.5C70 40 5.46 70 5.46 148M128 6.5V82C128 128 70 148 5.46 148' +
-	'M13.46 140C45 105 70 70 98 52M70.84 148V181L128 214L185.16 181V115L128 82M185.16 115L250.54 77.25' +
-	'M185.16 181L250.54 218.75M128 214V289.5M70.84 181L5.46 218.75M156.58 98.5L189.27 41.88M185.16 148H250.54' +
-	'M156.58 197.5L189.27 254.12M99.42 197.5L66.73 254.13M70.84 148H5.46';
-const LOGO_ICON_STAR = 'M128 106C131.52 135.92 142.08 146.48 172 150C142.08 153.52 131.52 164.08 128 194' + 'C124.48 164.08 113.92 153.52 84 150C113.92 146.48 124.48 135.92 128 106Z';
-
-export function createLogoIcon(): SVGSVGElement {
-	const svg = document.createElementNS(SVG_NS, 'svg');
-	svg.setAttribute('viewBox', '0 0 256 296');
-	svg.setAttribute('aria-hidden', 'true');
-	svg.setAttribute('focusable', 'false');
-	svg.classList.add('me-footer__logo-icon');
-	const lines = document.createElementNS(SVG_NS, 'path');
-	lines.setAttribute('d', LOGO_ICON_LINES);
-	lines.classList.add('me-footer__logo-lines');
-	const star = document.createElementNS(SVG_NS, 'path');
-	star.setAttribute('d', LOGO_ICON_STAR);
-	star.classList.add('me-footer__logo-star');
-	svg.append(lines, star);
-	return svg;
-}
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: string): HTMLElementTagNameMap[K] {
 	const node = document.createElement(tag);
@@ -233,7 +176,8 @@ function buildBrand(): HTMLElement {
 	logo.setAttribute('aria-label', 'BioForge, domů');
 	const text = el('span', 'me-footer__logo-text');
 	text.append(el('span', 'me-footer__logo-bio', 'Bio'), 'Forge');
-	logo.append(createLogoIcon(), text);
+	logo.insertAdjacentHTML('beforeend', ICON_LOGO);
+	logo.append(text);
 	const tagline = el('p', 'me-footer__tagline', 'Funkční doplňky stravy pro sport a každodenní zdraví.');
 
 	const socialTitle = el('h3', 'me-footer__subheading', 'Sledujte nás');
@@ -245,7 +189,7 @@ function buildBrand(): HTMLElement {
 		anchor.target = '_blank';
 		anchor.rel = 'noopener noreferrer';
 		anchor.setAttribute('aria-label', social.ariaLabel);
-		anchor.append(createFooterIcon(social.id));
+		anchor.insertAdjacentHTML('beforeend', FOOTER_ICONS[social.id]);
 		item.append(anchor);
 		list.append(item);
 	}
@@ -256,7 +200,7 @@ function buildBrand(): HTMLElement {
 function buildContactRow(icon: FooterIconName, content: Node): HTMLLIElement {
 	const item = el('li', 'me-footer__contact-item');
 	const iconWrap = el('span', 'me-footer__contact-icon');
-	iconWrap.append(createFooterIcon(icon));
+	iconWrap.insertAdjacentHTML('beforeend', FOOTER_ICONS[icon]);
 	item.append(iconWrap, content);
 	return item;
 }
@@ -304,7 +248,8 @@ export function setAccordionMode(section: HTMLElement, accordion: boolean): void
 	button.type = 'button';
 	button.setAttribute('aria-controls', panel.id);
 	button.setAttribute('aria-expanded', String(section.classList.contains('is-open')));
-	button.append(el('span', 'me-footer__toggle-text', title), createFooterIcon('chevron'));
+	button.append(el('span', 'me-footer__toggle-text', title));
+	button.insertAdjacentHTML('beforeend', FOOTER_ICONS.chevron);
 	button.addEventListener('click', () => {
 		const open = !section.classList.contains('is-open');
 		section.classList.toggle('is-open', open);

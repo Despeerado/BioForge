@@ -8,8 +8,9 @@
 
 @use 'carousel-controls' as controls;
 @use 'middle-banners' as mb;
+@use '../base/breakpoints' as bp;
 
-$dots-height: 40px; // rezerva pod karuselem: 12 px odsazení + 24 px tečka + 4 px na focus ring
+$dots-height: 4rem; // rezerva pod karuselem: 12 px odsazení + 24 px tečka + 4 px na focus ring
 
 @mixin card {
 	aspect-ratio: 2 / 3;
@@ -30,16 +31,16 @@ $dots-height: 40px; // rezerva pod karuselem: 12 px odsazení + 24 px tečka + 4
 // Shoptet dává .wide-carousel overflow: hidden a odsazení vlevo. Ořez jen vodorovně, aby stíny
 // a focus ring nebyly seříznuté shora ani zdola.
 .wide-carousel {
-	--bc-gap: 12px;
-	--bc-slide-width: 280px;
+	--bc-gap: var(--me-space-12);
+	--bc-slide-width: 28rem;
 
 	overflow: visible;
 	overflow-x: clip;
 	padding-inline: 0;
 
-	@media (width >= 768px) {
-		--bc-gap: 20px;
-		--bc-slide-width: 380px;
+	@include bp.up(md) {
+		--bc-gap: var(--me-space-20);
+		--bc-slide-width: 38rem;
 	}
 }
 
@@ -179,6 +180,17 @@ $dots-height: 40px; // rezerva pod karuselem: 12 px odsazení + 24 px tečka + 4
 		&--next {
 			right: var(--me-container-edge);
 		}
+
+		// Tablet: šipka o kus dovnitř banneru, ne na jeho hranu
+		@include bp.between(md, xl) {
+			&--prev {
+				left: calc(var(--me-container-edge) + var(--me-space-12));
+			}
+
+			&--next {
+				right: calc(var(--me-container-edge) + var(--me-space-12));
+			}
+		}
 	}
 
 	&__dots {
@@ -186,9 +198,9 @@ $dots-height: 40px; // rezerva pod karuselem: 12 px odsazení + 24 px tečka + 4
 		flex-wrap: wrap;
 		gap: 0;
 		justify-content: center;
-		margin-top: 12px;
-		min-height: 24px;
-		padding-bottom: 4px;
+		margin-top: var(--me-space-12);
+		min-height: 2.4rem;
+		padding-bottom: var(--me-space-4);
 	}
 
 	// Pauza/přehrát (WCAG 2.2.2): vlevo od teček, v řadě pod karuselem (výška řady $dots-height)
@@ -201,12 +213,12 @@ $dots-height: 40px; // rezerva pod karuselem: 12 px odsazení + 24 px tečka + 4
 		color: var(--me-carousel-dot-active);
 		cursor: pointer;
 		display: flex;
-		height: 32px;
+		height: 3.2rem;
 		justify-content: center;
 		left: var(--me-container-edge);
 		padding: 0;
 		position: absolute;
-		width: 32px;
+		width: 3.2rem;
 
 		&:hover {
 			background-color: var(--me-color-surface-fresh);
@@ -232,16 +244,16 @@ $dots-height: 40px; // rezerva pod karuselem: 12 px odsazení + 24 px tečka + 4
 		color: var(--me-carousel-dot);
 		cursor: pointer;
 		display: flex;
-		height: 24px;
+		height: 2.4rem;
 		justify-content: center;
 		padding: 0;
 		position: relative;
-		width: 24px;
+		width: 2.4rem;
 
 		// Neviditelná cílová plocha 24 x 44 px (výška přes okraje, aby se sousední tečky nepřekrývaly)
 		&::after {
 			content: '';
-			inset: -10px 0;
+			inset: calc(-1 * var(--me-space-10)) 0;
 			position: absolute;
 		}
 
@@ -249,15 +261,15 @@ $dots-height: 40px; // rezerva pod karuselem: 12 px odsazení + 24 px tečka + 4
 			background-color: currentcolor;
 			border-radius: var(--me-radius-xs);
 			content: '';
-			height: 10px;
-			width: 10px;
+			height: 1rem;
+			width: 1rem;
 		}
 
 		&--active {
 			color: var(--me-carousel-dot-active);
 
 			&::before {
-				width: 20px;
+				width: 2rem;
 			}
 		}
 

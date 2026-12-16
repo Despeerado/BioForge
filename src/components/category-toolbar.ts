@@ -1,4 +1,6 @@
-// Mobilní toolbar kategorie (pod 1200 px): tlačítko Zobrazit filtr (panel přes celou obrazovku) a Řadit (rozbalovací seznam).
+import { ICON_CHEVRON_DOWN, ICON_CLOSE, ICON_FILTER } from '../core/icons';
+
+// Mobilní toolbar kategorie (pod 1200 px): tlačítko Zobrazit filtr (panel přes celou obrazovku) a tlačítko řazení s aktuální volbou (rozbalovací seznam).
 // Nativní prvky Shoptetu zůstávají: řazení jsou jeho .listSorting__control (Ajax handler), filtry jeho .filters-wrapper.
 // Shoptet po změně filtru, ceny nebo řazení přepisuje #filters a výpis, proto stav "co je otevřené" žije v modulové
 // proměnné a po každém re-initu se obnoví do DOM. Handlery jsou delegované na document (navázané jednou).
@@ -11,13 +13,6 @@ const FILTERS_OPEN_CLASS = 'me-cat-filters--open';
 const SORT_OPEN_CLASS = 'me-cat-sort--open';
 const LOCK_CLASS = 'me-cat-lock';
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])';
-
-const FUNNEL_ICON =
-	'<svg class="me-cat-toolbar__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>';
-const CHEVRON_ICON =
-	'<svg class="me-cat-toolbar__chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>';
-const CLOSE_ICON =
-	'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
 type PanelName = 'filters' | 'sorting';
 
@@ -59,14 +54,21 @@ export function readTotal(root: ParentNode = document): string {
 	return total;
 }
 
+/** Text aktuální volby řazení (nativní .listSorting__control--current), jinak prázdný řetězec. */
+export function readSortLabel(root: ParentNode = document): string {
+	return root.querySelector(`${SORT_CONTROL_SELECTOR}--current`)?.textContent?.trim().replace(/\s+/g, ' ') ?? '';
+}
+
 export function buildToolbar(hasFilters: boolean, hasSorting: boolean): HTMLElement {
 	const bar = document.createElement('div');
 	bar.className = TOOLBAR_CLASS;
 	bar.innerHTML =
 		(hasFilters
-			? `<button type="button" class="me-cat-toolbar__filters" data-me-cat-toggle="filters" aria-haspopup="dialog" aria-expanded="false">${FUNNEL_ICON}<span>Zobrazit filtr</span><span class="me-cat-toolbar__badge" hidden></span></button>`
+			? `<button type="button" class="me-cat-toolbar__filters" data-me-cat-toggle="filters" aria-haspopup="dialog" aria-expanded="false">${ICON_FILTER}<span>Zobrazit filtr</span><span class="me-cat-toolbar__badge" hidden></span></button>`
 			: '') +
-		(hasSorting ? `<button type="button" class="me-cat-toolbar__sort" data-me-cat-toggle="sorting" aria-haspopup="true" aria-expanded="false"><span>Řadit</span>${CHEVRON_ICON}</button>` : '');
+		(hasSorting
+			? `<button type="button" class="me-cat-toolbar__sort" data-me-cat-toggle="sorting" aria-haspopup="true" aria-expanded="false"><span class="me-cat-toolbar__sort-label">Řadit</span>${ICON_CHEVRON_DOWN}</button>`
+			: '');
 	return bar;
 }
 
@@ -74,7 +76,7 @@ function buildFiltersChrome(wrapper: HTMLElement): void {
 	if (!wrapper.querySelector('.me-cat-filters__head')) {
 		const head = document.createElement('div');
 		head.className = 'me-cat-filters__head';
-		head.innerHTML = `<h2 class="me-cat-filters__title" id="me-cat-filters-title">Filtrace</h2><button type="button" class="me-cat-filters__x" data-me-cat-close aria-label="Zavřít filtr">${CLOSE_ICON}</button>`;
+		head.innerHTML = `<h2 class="me-cat-filters__title" id="me-cat-filters-title">Filtrace</h2><button type="button" class="me-cat-filters__x" data-me-cat-close aria-label="Zavřít filtr">${ICON_CLOSE}</button>`;
 		wrapper.prepend(head);
 	}
 	if (!wrapper.querySelector('.me-cat-filters__foot')) {
@@ -112,6 +114,12 @@ export function syncState(): void {
 		badge.textContent = String(active);
 		badge.hidden = active === 0;
 		toggleButton('filters')?.setAttribute('aria-label', active ? `Zobrazit filtr, aktivních filtrů: ${active}` : 'Zobrazit filtr');
+	}
+	const sortLabel = document.querySelector<HTMLElement>('.me-cat-toolbar__sort-label');
+	if (sortLabel) {
+		const current = readSortLabel();
+		sortLabel.textContent = current || 'Řadit';
+		toggleButton('sorting')?.setAttribute('aria-label', current ? `Řazení: ${current}` : 'Řazení');
 	}
 	const apply = document.querySelector<HTMLElement>('.me-cat-filters__apply');
 	if (apply) {

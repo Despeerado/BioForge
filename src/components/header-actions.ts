@@ -1,4 +1,5 @@
 import { FAVORITES_COUNT_EVENT, getFavorites, initFavoritesSync } from '../core/favorites';
+import { HEADER_ICONS, type HeaderIconName } from '../core/icons';
 import { onShoptet } from '../core/shoptet';
 
 // Akce v hlavičce: Oblíbené, Účet, Košík (a lupa ve vyhledávání). Košík i účet zůstávají nativní prvky
@@ -6,40 +7,8 @@ import { onShoptet } from '../core/shoptet';
 // ikony a popisky. Oblíbené Shoptet nemá: odkaz na /oblibene/ s odznakem počtu, počet se nastavuje
 // přes `setFavoritesCount()` a událost `me:favorites-count` (vysílá src/core/favorites.ts). Styly: src/styles/layout/_header-actions.scss.
 
-const SVG_NS = 'http://www.w3.org/2000/svg';
 const FAVORITES_URL = '/oblibene/';
 const SEARCH_PLACEHOLDER = 'Hledat protein, kreatin, vitamín…';
-
-export type HeaderIconName = 'heart' | 'user' | 'cart' | 'search';
-
-// Jednotná sada: 24px, stroke 1.75, kulaté zakončení
-const ICON_PATHS: Record<HeaderIconName, string[]> = {
-	heart: ['M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z'],
-	user: ['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M4.5 20.5a7.5 7.5 0 0 1 15 0'],
-	cart: ['M3 4h2.4l2.1 11.2h9.9L19.5 8H6.2', 'M9 19.6a.9.9 0 1 0 0 .1', 'M17 19.6a.9.9 0 1 0 0 .1'],
-	search: ['M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13z', 'M15.3 15.3 20 20'],
-};
-
-export function createIcon(name: HeaderIconName): SVGSVGElement {
-	const svg = document.createElementNS(SVG_NS, 'svg');
-	svg.setAttribute('viewBox', '0 0 24 24');
-	svg.setAttribute('width', '24');
-	svg.setAttribute('height', '24');
-	svg.setAttribute('fill', 'none');
-	svg.setAttribute('stroke', 'currentColor');
-	svg.setAttribute('stroke-width', '1.75');
-	svg.setAttribute('stroke-linecap', 'round');
-	svg.setAttribute('stroke-linejoin', 'round');
-	svg.setAttribute('aria-hidden', 'true');
-	svg.setAttribute('focusable', 'false');
-	svg.classList.add('me-icon', `me-icon--${name}`);
-	for (const d of ICON_PATHS[name]) {
-		const path = document.createElementNS(SVG_NS, 'path');
-		path.setAttribute('d', d);
-		svg.append(path);
-	}
-	return svg;
-}
 
 /** Počet kusů v košíku z nativního odznaku `<i data-testid="headerCartCount">`; prázdný košík nemá odznak. */
 export function readCartCount(cart: Element | null): number {
@@ -84,7 +53,7 @@ function label(text: string): HTMLSpanElement {
 function iconWrap(name: HeaderIconName, badge = false): HTMLSpanElement {
 	const wrap = document.createElement('span');
 	wrap.className = 'me-header-action__icon';
-	wrap.append(createIcon(name));
+	wrap.insertAdjacentHTML('beforeend', HEADER_ICONS[name]);
 	if (badge) {
 		const badgeEl = document.createElement('span');
 		badgeEl.className = 'me-header-action__badge';
@@ -163,7 +132,9 @@ function decorateSearch(): void {
 		const text = document.createElement('span');
 		text.className = 'me-search-submit-text';
 		text.textContent = button.textContent;
-		button.replaceChildren(createIcon('search'), text);
+		button.replaceChildren();
+		button.insertAdjacentHTML('beforeend', HEADER_ICONS.search);
+		button.append(text);
 	}
 }
 

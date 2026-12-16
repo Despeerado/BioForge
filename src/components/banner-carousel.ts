@@ -1,4 +1,5 @@
 import EmblaCarousel, { type EmblaCarouselType, type EmblaOptionsType } from 'embla-carousel';
+import { carouselPlugins } from '../core/embla';
 import { devLog } from '../core/log';
 import { attachAutoplay, attachCarouselControls, type Autoplay, type CarouselControls } from './carousel-controls';
 
@@ -138,7 +139,7 @@ export function initBannerCarousel(root: HTMLElement | null = document.querySele
 	const { stage, viewport, container, slides } = dom;
 
 	const options: EmblaOptionsType = { align: 'start', containScroll: 'trimSnaps', loop: false };
-	const embla = EmblaCarousel(viewport, options);
+	const embla = EmblaCarousel(viewport, options, carouselPlugins());
 	// Měření před vložením ovládání (zápisů do DOM), aby nevzniklo druhé vynucené rozvržení
 	const visibleIndexes = visibleSlideIndexes(viewport, slides);
 	// Při přehrávání se změny neohlašují (autoplay by čtečku zahlcoval), při pauze a bez autoplaye ano

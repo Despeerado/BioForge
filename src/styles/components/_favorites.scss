@@ -1,3 +1,5 @@
+@use '../base/breakpoints' as bp;
+
 /* stylelint-disable selector-class-pattern -- třída Shoptetu pageArticleDetail je camelCase */
 @use '../base/mixins' as *;
 
@@ -97,7 +99,7 @@
 	// Neviditelná cílová plocha 44 px kolem 40px kruhu
 	&::after {
 		content: '';
-		inset: -2px;
+		inset: calc(-1 * var(--me-space-2));
 		position: absolute;
 	}
 
@@ -117,8 +119,8 @@
 	}
 
 	.me-fav-toggle__icon {
-		height: 22px;
-		width: 22px;
+		height: 2.2rem;
+		width: 2.2rem;
 	}
 }
 
@@ -169,7 +171,7 @@
 }
 
 .in-oblibene #content .pageArticleDetail [itemprop='about'] > p {
-	margin-bottom: 24px;
+	margin-bottom: var(--me-space-24);
 	max-width: var(--me-article-width);
 }
 
@@ -189,9 +191,9 @@
 	}
 }
 
-@media (width >= 768px) {
+@include bp.up(md) {
 	.me-favorites .products-block {
-		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
 	}
 }
 
@@ -225,19 +227,19 @@
 	// Řádky názvu (2 řádky) a ceny
 	&::after {
 		background:
-			linear-gradient(var(--me-card-surface-hover), var(--me-card-surface-hover)) 0 0 / 88% 14px no-repeat,
-			linear-gradient(var(--me-card-surface-hover), var(--me-card-surface-hover)) 0 22px / 60% 14px no-repeat,
-			linear-gradient(var(--me-card-surface-hover), var(--me-card-surface-hover)) 0 70px / 38% 22px no-repeat;
+			linear-gradient(var(--me-card-surface-hover), var(--me-card-surface-hover)) 0 0 / 88% 1.4rem no-repeat,
+			linear-gradient(var(--me-card-surface-hover), var(--me-card-surface-hover)) 0 2.2rem / 60% 1.4rem no-repeat,
+			linear-gradient(var(--me-card-surface-hover), var(--me-card-surface-hover)) 0 7rem / 38% 2.2rem no-repeat;
 		content: '';
 		display: block;
-		height: 135px;
-		margin-top: 14px;
+		height: 13.5rem;
+		margin-top: var(--me-space-14);
 	}
 }
 
-@media (width >= 768px) {
+@include bp.up(md) {
 	.me-favorites__skeleton {
-		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
 	}
 }
 
@@ -257,7 +259,7 @@
 	background-color: var(--me-color-surface-fresh);
 	border-radius: var(--me-banner-radius);
 	max-width: var(--me-article-width);
-	padding: 24px;
+	padding: var(--me-space-24);
 
 	&:focus-visible {
 		outline: 2px solid var(--me-color-primary);
@@ -270,42 +272,42 @@
 	@include brand-flat(true);
 
 	max-width: none;
-	padding: 32px 24px;
+	padding: var(--me-space-32) var(--me-space-24);
 }
 
 .in-oblibene #content .me-favorites__message--empty .me-favorites__message-text {
 	color: var(--me-color-primary);
 	font-family: var(--me-font-heading);
-	font-size: 22px;
+	font-size: var(--me-fs-22);
 	font-weight: 700;
-	line-height: 1.3;
+	line-height: var(--me-lh-130);
 	max-width: 44ch;
 }
 
 .me-favorites__actions {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 12px;
+	gap: var(--me-space-12);
 }
 
 .in-oblibene #content .me-favorites__message-text,
 .in-oblibene #content .me-favorites__message-note {
-	margin: 0 0 16px;
+	margin: 0 0 var(--me-space-16);
 }
 
 .me-favorites__link {
 	align-items: center;
 	display: inline-flex;
-	min-height: 44px;
+	min-height: 4.4rem;
 }
 
 // Tlačítka stavu (nativní .btn Classicu přebíjíme specificitou přes #content)
 .in-oblibene #content .me-favorites__link {
 	border: 2px solid var(--me-color-primary);
 	border-radius: var(--me-radius-pill);
-	font-size: 16px;
+	font-size: var(--me-fs-16);
 	font-weight: 600;
-	padding: 10px 26px;
+	padding: var(--me-space-10) 2.6rem;
 	text-transform: none;
 }
 
@@ -336,13 +338,13 @@
 .me-favorites__recommended-title {
 	color: var(--me-color-primary);
 	font-family: var(--me-font-heading);
-	font-size: 24px;
+	font-size: var(--me-fs-24);
 	font-weight: 700;
-	line-height: 1.2;
-	margin: 0 0 20px;
+	line-height: var(--me-lh-120);
+	margin: 0 0 var(--me-space-20);
 	text-transform: none;
 }
 
 .me-favorites__recommended {
-	margin-top: 40px;
+	margin-top: var(--me-space-40);
 }

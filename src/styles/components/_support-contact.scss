@@ -1,4 +1,5 @@
 @use '../base/mixins' as *;
+@use '../base/breakpoints' as bp;
 
 // Blok zákaznické podpory (src/components/support-contact.ts): fotka 48 px se stavovou tečkou, telefon, hodiny.
 // Varianta header: jen od 1200 px (užší hlavička nemá místo vedle hledání a ikon). Varianta footer: tmavé pozadí.
@@ -7,7 +8,7 @@
 	align-items: center;
 	display: flex;
 	flex: 0 0 auto;
-	gap: 12px;
+	gap: var(--me-space-12);
 	min-width: 0;
 }
 
@@ -40,8 +41,8 @@
 
 .me-support__placeholder-icon {
 	display: block;
-	height: 26px;
-	width: 26px;
+	height: 2.6rem;
+	width: 2.6rem;
 }
 
 .me-support__dot {
@@ -49,11 +50,11 @@
 	border: 2px solid var(--me-color-white);
 	border-radius: 50%;
 	box-sizing: border-box;
-	height: 14px;
+	height: 1.4rem;
 	position: absolute;
 	right: -1px;
 	top: -1px;
-	width: 14px;
+	width: 1.4rem;
 }
 
 .me-support__dot--open {
@@ -67,16 +68,16 @@
 .me-support__body {
 	display: flex;
 	flex-direction: column;
-	gap: 1px;
+	gap: 0.1rem;
 	min-width: 0;
 }
 
 .me-support__phone {
 	color: var(--me-color-text);
 	font-family: var(--me-font-body);
-	font-size: 18px;
+	font-size: var(--me-fs-18);
 	font-weight: 700;
-	line-height: 1.25;
+	line-height: var(--me-lh-125);
 	text-decoration: none;
 	white-space: nowrap;
 
@@ -94,8 +95,8 @@
 
 .me-support__hours {
 	color: var(--me-color-muted);
-	font-size: 14px;
-	line-height: 1.3;
+	font-size: var(--me-fs-14);
+	line-height: var(--me-lh-130);
 	white-space: nowrap;
 }
 
@@ -109,7 +110,7 @@
 	display: none;
 }
 
-@media (width >= 1200px) {
+@include bp.up(xl) {
 	// Shoptet dává dětem .header-top flex-basis 33,33 %, blok by bral místo vyhledávání
 	#header .header-top > .me-support--header {
 		display: flex;
@@ -122,33 +123,35 @@
 // (nástroje mají výšku 0), proto celá lišta pryč hned v CSS (jinak by stránka po vložení bloku skočila o výšku
 // lišty). Místo bloku podpory drží do jeho vložení rezervu ::after stejné šířky, takže se hledání neposune.
 // Bez JS (scripting: none) blok nevznikne a lišta s nativním telefonem zůstane. Objednávka blok nemá.
-@media (width >= 1200px) and (scripting: enabled) {
-	body:not(.ordering-process) {
-		.overall-wrapper .top-navigation-bar {
+@include bp.up(xl) {
+	@media (scripting: enabled) {
+		body:not(.ordering-process) {
+			.overall-wrapper .top-navigation-bar {
+				display: none;
+			}
+
+			#header .header-top {
+				&::after {
+					content: '';
+					flex: 0 0 var(--me-support-header-width);
+					order: 1;
+				}
+
+				> .navigation-buttons {
+					order: 2;
+				}
+			}
+		}
+
+		html[data-me-support-ready] #header .header-top::after {
 			display: none;
 		}
-
-		#header .header-top {
-			&::after {
-				content: '';
-				flex: 0 0 var(--me-support-header-width);
-				order: 1;
-			}
-
-			> .navigation-buttons {
-				order: 2;
-			}
-		}
-	}
-
-	html[data-me-support-ready] #header .header-top::after {
-		display: none;
 	}
 }
 
 // Patička: bílý text na tmavé, prstenec tečky v barvě pozadí patičky
 .me-support--footer {
-	margin-bottom: 8px;
+	margin-bottom: var(--me-space-8);
 
 	.me-support__dot {
 		border-color: var(--me-color-footer-bg);
@@ -165,7 +168,7 @@
 
 	.me-support__phone {
 		color: var(--me-color-white);
-		font-size: 20px;
+		font-size: var(--me-fs-20);
 		min-height: var(--me-header-control);
 		align-items: center;
 		display: inline-flex;

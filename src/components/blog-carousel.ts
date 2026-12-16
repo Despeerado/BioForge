@@ -1,4 +1,6 @@
 import EmblaCarousel, { type EmblaCarouselType, type EmblaOptionsType } from 'embla-carousel';
+import { carouselPlugins } from '../core/embla';
+import { ICON_BLOG_PLACEHOLDER } from '../core/icons';
 import { devLog } from '../core/log';
 import { attachCarouselControls, type CarouselControls } from './carousel-controls';
 import { findProductGroups } from './product-carousel';
@@ -12,7 +14,6 @@ import { findProductGroups } from './product-carousel';
 const BLOCK = 'me-blog';
 const LIST_URL = '/nase-novinky/';
 export const MAX_ARTICLES = 10;
-const SVG_NS = 'http://www.w3.org/2000/svg';
 
 export interface BlogArticle {
 	title: string;
@@ -76,14 +77,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, te
 function placeholder(): HTMLElement {
 	const wrap = el('div', `${BLOCK}__media ${BLOCK}__media--empty`);
 	wrap.setAttribute('aria-hidden', 'true');
-	const svg = document.createElementNS(SVG_NS, 'svg');
-	svg.setAttribute('class', `${BLOCK}__placeholder`);
-	svg.setAttribute('viewBox', '0 0 24 24');
-	svg.setAttribute('focusable', 'false');
-	const path = document.createElementNS(SVG_NS, 'path');
-	path.setAttribute('d', 'M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z');
-	svg.appendChild(path);
-	wrap.appendChild(svg);
+	wrap.insertAdjacentHTML('beforeend', ICON_BLOG_PLACEHOLDER);
 	return wrap;
 }
 
@@ -173,7 +167,7 @@ export function initBlogEmbla(root: HTMLElement): BlogCarouselHandle | null {
 		loop: false,
 		watchDrag: (api) => api.canScrollPrev() || api.canScrollNext(),
 	};
-	const embla = EmblaCarousel(viewport, options);
+	const embla = EmblaCarousel(viewport, options, carouselPlugins());
 
 	const controls: CarouselControls = attachCarouselControls({
 		embla,

@@ -39,11 +39,23 @@ describe('initCategoryToolbar', () => {
 		toolbar.initCategoryToolbar();
 		expect(q('.category-content-wrapper').firstElementChild).toBe(q('.me-cat-toolbar'));
 		expect(q('[data-me-cat-toggle="filters"]').textContent).toContain('Zobrazit filtr');
-		expect(q('[data-me-cat-toggle="sorting"]').textContent).toContain('Řadit');
+		expect(q('[data-me-cat-toggle="sorting"]').textContent).toContain('Doporučujeme');
+		expect(q('[data-me-cat-toggle="sorting"]').getAttribute('aria-label')).toBe('Řazení: Doporučujeme');
 		expect(q('.filters-wrapper').getAttribute('role')).toBe('dialog');
 		expect(q('.filters-wrapper').getAttribute('aria-modal')).toBe('true');
 		expect(document.documentElement.hasAttribute('data-me-cat-toolbar')).toBe(true);
 		expect(q('.me-cat-filters__apply').textContent).toBe('Zobrazit produkty (10)');
+	});
+
+	it('po změně řazení ukáže novou volbu, bez aktuální volby Řadit', () => {
+		toolbar.initCategoryToolbar();
+		q('.listSorting__control--current').classList.remove('listSorting__control--current');
+		toolbar.initCategoryToolbar();
+		expect(q('.me-cat-toolbar__sort-label').textContent).toBe('Řadit');
+		q('[data-sort="priority"]').classList.add('listSorting__control--current');
+		q('[data-sort="priority"]').textContent = '  Nejlevnější ';
+		toolbar.initCategoryToolbar();
+		expect(q('.me-cat-toolbar__sort-label').textContent).toBe('Nejlevnější');
 	});
 
 	it('je idempotentní', () => {

@@ -1,3 +1,4 @@
+import { ICON_FREE_SHIPPING_TRUCK } from '../core/icons';
 import { FREE_SHIPPING_FROM, formatCzk } from '../data/shop';
 
 // Lišta „Do dopravy zdarma zbývá X“ s progress barem na začátku košíku (krok 1). Shoptet sám vypisuje zbývající
@@ -7,8 +8,6 @@ import { FREE_SHIPPING_FROM, formatCzk } from '../data/shop';
 // při ShoptetDOMCartContentLoaded. Bez JS zůstává nativní blok. Styly: src/styles/pages/_cart.scss.
 
 const BLOCK = 'me-free-shipping';
-const SVG_NS = 'http://www.w3.org/2000/svg';
-const TRUCK_PATHS = ['M2.5 6.5h10.5v9H2.5z', 'M13 9.5h4l3.5 3.5v2.5H13', 'M7 19.2a1.7 1.7 0 1 0 0-.1', 'M17 19.2a1.7 1.7 0 1 0 0-.1'];
 
 export interface FreeShippingState {
 	/** Celkem za zboží (Kč). */
@@ -48,31 +47,6 @@ export function progressPercent(state: FreeShippingState): number {
 	return Math.max(0, Math.min(100, Math.floor((state.total / state.threshold) * 100)));
 }
 
-function createTruck(): SVGSVGElement {
-	const svg = document.createElementNS(SVG_NS, 'svg');
-	for (const [name, value] of Object.entries({
-		viewBox: '0 0 24 24',
-		width: '28',
-		height: '28',
-		fill: 'none',
-		stroke: 'currentColor',
-		'stroke-width': '1.75',
-		'stroke-linecap': 'round',
-		'stroke-linejoin': 'round',
-		'aria-hidden': 'true',
-		focusable: 'false',
-	})) {
-		svg.setAttribute(name, value);
-	}
-	svg.setAttribute('class', `${BLOCK}__icon`);
-	for (const d of TRUCK_PATHS) {
-		const path = document.createElementNS(SVG_NS, 'path');
-		path.setAttribute('d', d);
-		svg.append(path);
-	}
-	return svg;
-}
-
 export function buildFreeShippingBar(state: FreeShippingState): HTMLElement {
 	const free = state.remaining <= 0;
 	const percent = progressPercent(state);
@@ -108,7 +82,8 @@ export function buildFreeShippingBar(state: FreeShippingState): HTMLElement {
 	const body = document.createElement('div');
 	body.className = `${BLOCK}__body`;
 	body.append(text, track);
-	root.append(createTruck(), body);
+	root.insertAdjacentHTML('beforeend', ICON_FREE_SHIPPING_TRUCK);
+	root.append(body);
 	return root;
 }
 

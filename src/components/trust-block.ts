@@ -1,3 +1,4 @@
+import { TRUST_ICONS, type TrustIconName } from '../core/icons';
 import { PAYMENT_METHODS, SHIPPING_METHODS } from '../data/contact';
 import { FREE_SHIPPING_FROM, formatCzk } from '../data/shop';
 
@@ -8,16 +9,8 @@ import { FREE_SHIPPING_FROM, formatCzk } from '../data/shop';
 // jen při zapnutém skriptování. Styly: src/styles/components/_trust-block.scss.
 
 const BLOCK = 'me-trust';
-const SVG_NS = 'http://www.w3.org/2000/svg';
 const RETURN_DAYS = 14;
 const SHIPPING_SHOWN = 3;
-
-type TrustIconName = 'truck' | 'wallet';
-
-const ICON_PATHS: Record<TrustIconName, readonly string[]> = {
-	truck: ['M3 6h11v10H3z', 'M14 9h4l3 3v4h-7', 'M7 19a1.75 1.75 0 1 0 0-3.5A1.75 1.75 0 0 0 7 19z', 'M17 19a1.75 1.75 0 1 0 0-3.5A1.75 1.75 0 0 0 17 19z'],
-	wallet: ['M3 7a2 2 0 0 1 2-2h13v4', 'M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z', 'M16 14h2'],
-};
 
 export interface TrustItem {
 	icon: TrustIconName;
@@ -47,25 +40,6 @@ export function trustItems(): TrustItem[] {
 	];
 }
 
-function buildIcon(name: TrustIconName): SVGSVGElement {
-	const svg = document.createElementNS(SVG_NS, 'svg');
-	svg.setAttribute('viewBox', '0 0 24 24');
-	svg.setAttribute('fill', 'none');
-	svg.setAttribute('stroke', 'currentColor');
-	svg.setAttribute('stroke-width', '1.75');
-	svg.setAttribute('stroke-linecap', 'round');
-	svg.setAttribute('stroke-linejoin', 'round');
-	svg.setAttribute('aria-hidden', 'true');
-	svg.setAttribute('focusable', 'false');
-	svg.classList.add(`${BLOCK}__icon`);
-	for (const d of ICON_PATHS[name]) {
-		const path = document.createElementNS(SVG_NS, 'path');
-		path.setAttribute('d', d);
-		svg.append(path);
-	}
-	return svg;
-}
-
 export function buildTrustBlock(items: readonly TrustItem[] = trustItems()): HTMLElement {
 	const root = document.createElement('div');
 	root.className = BLOCK;
@@ -79,7 +53,8 @@ export function buildTrustBlock(items: readonly TrustItem[] = trustItems()): HTM
 		const text = document.createElement('span');
 		text.className = `${BLOCK}__text`;
 		text.textContent = item.text;
-		li.append(buildIcon(item.icon), text);
+		li.insertAdjacentHTML('beforeend', TRUST_ICONS[item.icon]);
+		li.append(text);
 		list.append(li);
 	}
 	root.append(list);

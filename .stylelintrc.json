@@ -3,6 +3,16 @@
 	"rules": {
 		"selector-class-pattern": ["^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$", { "message": "Expected BEM class name (block__element--modifier)" }],
 		"scss/at-mixin-pattern": null,
-		"scss/dollar-variable-pattern": null
-	}
+		"scss/dollar-variable-pattern": null,
+		"media-feature-name-disallowed-list": [
+			["width", "min-width", "max-width"],
+			{ "message": "Šířkové media queries patří jen do base/_breakpoints.scss, jinde použij @include bp.up/down/between." }
+		]
+	},
+	"overrides": [
+		{
+			"files": ["src/styles/base/_breakpoints.scss"],
+			"rules": { "media-feature-name-disallowed-list": null }
+		}
+	]
 }

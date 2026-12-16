@@ -1,4 +1,5 @@
 import { readPhone } from '../core/contact';
+import { ICON_HEADSET } from '../core/icons';
 import { CONTACT_FALLBACK, SUPPORT_HOURS, SUPPORT_PHOTO, type SupportHours } from '../data/contact';
 
 // Blok zákaznické podpory: kulatá fotka se stavovou tečkou, telefon (tel:) a otevírací doba. Stav (otevřeno,
@@ -6,7 +7,6 @@ import { CONTACT_FALLBACK, SUPPORT_HOURS, SUPPORT_PHOTO, type SupportHours } fro
 // (vedle hledání, jen desktop) a patička (staví ji site-footer přes buildSupportContact, tmavá varianta).
 // Bez JS zůstává nativní telefon Shoptetu v horní liště. Styly: src/styles/components/_support-contact.scss.
 
-const SVG_NS = 'http://www.w3.org/2000/svg';
 const TIME_ZONE = 'Europe/Prague';
 const CLOSING_WINDOW_MINUTES = 60;
 const REFRESH_MS = 60_000;
@@ -44,30 +44,6 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, te
 	node.className = className;
 	if (text !== undefined) node.textContent = text;
 	return node;
-}
-
-// Sluchátko s mikrofonem, 24px, stejná pravidla jako ostatní ikony (stroke 1.75)
-function createHeadsetIcon(): SVGSVGElement {
-	const svg = document.createElementNS(SVG_NS, 'svg');
-	for (const [name, value] of Object.entries({
-		viewBox: '0 0 24 24',
-		fill: 'none',
-		stroke: 'currentColor',
-		'stroke-width': '1.75',
-		'stroke-linecap': 'round',
-		'stroke-linejoin': 'round',
-		'aria-hidden': 'true',
-		focusable: 'false',
-	})) {
-		svg.setAttribute(name, value);
-	}
-	svg.classList.add('me-support__placeholder-icon');
-	for (const d of ['M4 14v-2a8 8 0 0 1 16 0v2', 'M4 14h2.5v4.5H5A1 1 0 0 1 4 17.5V14z', 'M20 14h-2.5v4.5H19a1 1 0 0 0 1-1V14z', 'M18 18.5c0 1.4-1.5 2-4 2']) {
-		const path = document.createElementNS(SVG_NS, 'path');
-		path.setAttribute('d', d);
-		svg.append(path);
-	}
-	return svg;
 }
 
 export interface SupportContactOptions {
@@ -109,7 +85,7 @@ export function buildSupportContact(options: SupportContactOptions): HTMLElement
 		avatar.append(img);
 	} else {
 		const placeholder = el('span', 'me-support__placeholder');
-		placeholder.append(createHeadsetIcon());
+		placeholder.insertAdjacentHTML('beforeend', ICON_HEADSET);
 		avatar.append(placeholder);
 	}
 	avatar.append(el('span', 'me-support__dot'));

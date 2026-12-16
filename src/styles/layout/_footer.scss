@@ -1,4 +1,6 @@
 // Patička. Shoptet barví jen #footer>.container, proto nastavujeme obě úrovně.
+@use '../base/breakpoints' as bp;
+
 #footer {
 	background-color: var(--me-color-footer-bg); // záloha bez podpory gradientu
 	background-image: var(--me-footer-gradient);
@@ -53,9 +55,9 @@
 #footer .me-footer {
 	color: var(--me-color-footer-text);
 	font-family: var(--me-font-body);
-	font-size: 16px; // html má v Classicu font-size 10px
-	line-height: 1.5;
-	padding-block: 48px 8px;
+	font-size: var(--me-fs-16);
+	line-height: var(--me-lh-150);
+	padding-block: var(--me-space-48) var(--me-space-8);
 	text-align: left;
 
 	ul {
@@ -67,7 +69,7 @@
 
 #footer .me-footer__grid {
 	display: grid;
-	gap: 32px 24px;
+	gap: var(--me-space-32) var(--me-space-24);
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -82,14 +84,14 @@
 }
 
 #footer .me-footer__heading {
-	font-size: 18px;
-	line-height: 1.3;
-	margin: 0 0 16px;
+	font-size: var(--me-fs-18);
+	line-height: var(--me-lh-130);
+	margin: 0 0 var(--me-space-16);
 }
 
 #footer .me-footer__subheading {
-	font-size: 15px;
-	margin: 0 0 12px;
+	font-size: var(--me-fs-15);
+	margin: 0 0 var(--me-space-12);
 }
 
 // Odkazy: podtržení zůstává (rozlišení odkazu nespoléhá jen na barvu), na hoveru a fokusu bílá
@@ -112,22 +114,22 @@
 
 #footer .me-footer__list {
 	display: grid;
-	gap: 8px;
+	gap: var(--me-space-8);
 }
 
 // Cílová plocha odkazu min. 24 px (WCAG 2.5.8); řádek 24 + mezera 8 dává stejný rytmus jako dřív 22 + 10
 #footer .me-footer__link {
 	align-items: center;
 	display: inline-flex;
-	min-height: 24px;
+	min-height: 2.4rem;
 }
 
 // Brand
 #footer .me-footer__logo {
 	align-items: center;
 	display: inline-flex;
-	gap: 12px;
-	margin-bottom: 16px;
+	gap: var(--me-space-12);
+	margin-bottom: var(--me-space-16);
 	text-decoration: none;
 
 	&:hover,
@@ -139,15 +141,15 @@
 #footer .me-footer__logo-text {
 	color: var(--me-color-white);
 	font-family: var(--me-font-heading);
-	font-size: 32px;
+	font-size: var(--me-fs-32);
 	font-weight: 800;
 	letter-spacing: -0.035em;
-	line-height: 1.2;
+	line-height: var(--me-lh-120);
 }
 
 #footer .me-footer__logo-icon {
 	flex: none;
-	height: 48px;
+	height: 4.8rem;
 	width: auto;
 }
 
@@ -169,13 +171,13 @@
 
 #footer .me-footer__tagline {
 	color: var(--me-color-footer-muted);
-	margin: 0 0 24px;
+	margin: 0 0 var(--me-space-24);
 	max-width: 32ch;
 }
 
 #footer .me-footer__socials {
 	display: flex;
-	gap: 8px;
+	gap: var(--me-space-8);
 }
 
 #footer .me-footer__social {
@@ -203,14 +205,14 @@
 // Zákaznická podpora
 #footer .me-footer__contact-list {
 	display: grid;
-	gap: 4px;
+	gap: var(--me-space-4);
 }
 
 #footer .me-footer__contact-item {
 	align-items: center;
 	display: flex;
-	gap: 12px;
-	min-height: 32px;
+	gap: var(--me-space-12);
+	min-height: 3.2rem;
 }
 
 #footer .me-footer__contact-icon {
@@ -227,16 +229,16 @@
 #footer .me-footer__services {
 	border-top: 1px solid var(--me-color-footer-border);
 	display: grid;
-	gap: 24px 48px;
-	margin-top: 40px;
-	padding-block: 24px;
+	gap: var(--me-space-24) var(--me-space-48);
+	margin-top: var(--me-space-40);
+	padding-block: var(--me-space-24);
 }
 
 // Dopravci a platby jako text oddělený tečkou, ne pilulky (nic neklikají ani nerozlišují)
 #footer .me-footer__chip-list {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 4px 0;
+	gap: var(--me-space-4) 0;
 	list-style: none;
 	margin: 0;
 	padding: 0;
@@ -244,8 +246,8 @@
 
 #footer .me-footer__chip {
 	color: var(--me-color-footer-text);
-	font-size: 14px;
-	line-height: 1.4;
+	font-size: var(--me-fs-14);
+	line-height: var(--me-lh-140);
 	margin: 0;
 	padding: 0;
 }
@@ -253,7 +255,7 @@
 #footer .me-footer__chip + .me-footer__chip::before {
 	color: var(--me-color-footer-muted);
 	content: '\00b7';
-	margin-inline: 8px;
+	margin-inline: var(--me-space-8);
 }
 
 // Nadpis sloupce je na desktopu text, na mobilu tlačítko akordeonu
@@ -289,7 +291,7 @@
 }
 
 // Tablet: 2 sloupce, brand přes celou šířku
-@media (width >= 768px) {
+@include bp.up(md) {
 	#footer .me-footer__grid > .me-footer__brand {
 		grid-column: 1 / -1;
 	}
@@ -300,9 +302,9 @@
 }
 
 // Desktop: brand | 3 sloupce odkazů | podpora
-@media (width >= 1024px) {
+@include bp.up(header) {
 	#footer .me-footer__grid {
-		gap: 32px;
+		gap: var(--me-space-32);
 		grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)) minmax(0, 1.3fr);
 	}
 
@@ -312,9 +314,9 @@
 }
 
 // Mobil: brand a podpora nahoře, sloupce odkazů jako akordeon (zavřené, dokud je JS neotevře)
-@media (width <= 767px) {
+@include bp.down(md) {
 	#footer .me-footer {
-		padding-block-start: 32px;
+		padding-block-start: var(--me-space-32);
 	}
 
 	#footer .me-footer__grid {
@@ -323,12 +325,12 @@
 	}
 
 	#footer .me-footer__brand {
-		margin-bottom: 24px;
+		margin-bottom: var(--me-space-24);
 		order: 1;
 	}
 
 	#footer .me-footer__contact {
-		margin-bottom: 24px;
+		margin-bottom: var(--me-space-24);
 		order: 2;
 	}
 
@@ -349,7 +351,7 @@
 
 		&.is-open .me-footer__panel {
 			display: block;
-			padding-bottom: 12px;
+			padding-bottom: var(--me-space-12);
 		}
 
 		.me-footer__list {
@@ -360,7 +362,7 @@
 		.me-footer__link {
 			align-items: center;
 			display: flex;
-			min-height: 34px;
+			min-height: 3.4rem;
 		}
 	}
 
@@ -380,9 +382,9 @@
 	align-items: center;
 	display: flex;
 	flex-flow: row-reverse wrap;
-	gap: 8px 24px;
+	gap: var(--me-space-8) var(--me-space-24);
 	justify-content: space-between;
-	padding-block: 20px;
+	padding-block: var(--me-space-20);
 	text-align: left;
 
 	// Clearfix Shoptetu by se ve flexu stal prázdnou položkou a přidal mezeru
@@ -408,12 +410,12 @@
 	}
 
 	.copyright a.cookies-settings {
-		margin-inline-start: 12px;
+		margin-inline-start: var(--me-space-12);
 		text-decoration: underline;
 	}
 }
 
-@media (width <= 767px) {
+@include bp.down(md) {
 	// Tři vycentrované řádky: copyright, odkaz na cookies (v nativním DOM uvnitř .copyright, proto display: block), Shoptet
 	#footer .container.footer-bottom {
 		align-items: center;
@@ -427,7 +429,7 @@
 
 		.copyright a.cookies-settings {
 			display: block;
-			margin: 8px 0 0;
+			margin: var(--me-space-8) 0 0;
 		}
 	}
 }

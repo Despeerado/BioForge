@@ -9,6 +9,7 @@
 // karet se scroll-snap) i po ní (Embla DOM), takže se layout neposune.
 
 @use 'carousel-controls' as controls;
+@use '../base/breakpoints' as bp;
 
 // Skupiny podle struktury Shoptetu (stejný výběr jako v product-carousel.ts)
 $group: "[data-testid^='productGroup_'], .products-block[class*='homepage-products-']";
@@ -17,28 +18,28 @@ $group: "[data-testid^='productGroup_'], .products-block[class*='homepage-produc
 // bez rámečku a odsazení (_product-card.scss), šířka karty je tedy šířka plochy obrázku. Cena (18 px) a kulaté
 // tlačítko 44 px se vejdou vedle sebe i na 150 px.
 .type-index {
-	--pc-gap: 12px;
+	--pc-gap: var(--me-space-12);
 	--pc-card-width: 42vw;
 
-	@media (width >= 576px) {
-		--pc-card-width: 200px;
+	@include bp.up(sm) {
+		--pc-card-width: 20rem;
 	}
 
-	@media (width >= 768px) {
-		--pc-gap: 20px;
-		--pc-card-width: 230px;
+	@include bp.up(md) {
+		--pc-gap: var(--me-space-20);
+		--pc-card-width: 23rem;
 	}
 
-	@media (width >= 992px) {
-		--pc-card-width: 260px;
+	@include bp.up(lg) {
+		--pc-card-width: 26rem;
 	}
 
-	@media (width >= 1200px) {
-		--pc-gap: 24px;
+	@include bp.up(xl) {
+		--pc-gap: var(--me-space-24);
 	}
 
-	@media (width >= 1400px) {
-		--pc-card-width: 300px;
+	@include bp.up(wide) {
+		--pc-card-width: 30rem;
 	}
 }
 
@@ -127,11 +128,22 @@ $group: "[data-testid^='productGroup_'], .products-block[class*='homepage-produc
 
 		// Střed šipky leží na hraně kontejneru, procenta odkazují na šířku .product-carousel__stage
 		&--prev {
-			left: calc(var(--me-container-edge) - 24px);
+			left: calc(var(--me-container-edge) - var(--me-space-24));
 		}
 
 		&--next {
-			right: calc(var(--me-container-edge) - 24px);
+			right: calc(var(--me-container-edge) - var(--me-space-24));
+		}
+
+		// Tablet: s úzkým odsazením by šipka přesáhla okraj okna, proto leží uvnitř karty
+		@include bp.between(md, xl) {
+			&--prev {
+				left: calc(var(--me-container-edge) + var(--me-space-8));
+			}
+
+			&--next {
+				right: calc(var(--me-container-edge) + var(--me-space-8));
+			}
 		}
 	}
 }

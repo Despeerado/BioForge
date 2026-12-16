@@ -1,4 +1,5 @@
 @use '../base/mixins' as *;
+@use '../base/breakpoints' as bp;
 
 // Hlavní menu kategorií (Classic 11): `nav#navigation > .navigation-in > ul.menu-level-1`, podmenu `ul.menu-level-2`.
 // Desktop (od 768 px): bílý pruh s linkami, odkazy s podtržením při hover/fokusu/aktivní kategorii, podmenu jako
@@ -16,11 +17,11 @@
 // Šipka podkategorií: glyph fontu Shoptetu, na obou zařízeních jen otáčení
 #navigation .submenu-arrow {
 	color: currentcolor;
-	font-size: 10px;
-	line-height: 1;
+	font-size: 1rem; // glyph ikony, mimo škálu písma
+	line-height: var(--me-lh-100);
 }
 
-@media (width <= 767px) {
+@include bp.down(md) {
 	#navigation {
 		background-color: var(--me-color-white);
 	}
@@ -75,14 +76,14 @@
 		font-family: var(--me-font-body);
 		min-height: var(--me-nav-row);
 		padding-block: 0;
-		padding-inline: 20px 0;
+		padding-inline: var(--me-space-20) 0;
 	}
 
 	#navigation .navigation-in > ul > li > a {
 		color: var(--me-color-primary);
-		font-size: 16px;
+		font-size: var(--me-fs-16);
 		font-weight: 600;
-		line-height: 1.25;
+		line-height: var(--me-lh-125);
 	}
 
 	#navigation .navigation-in > ul > li > a b {
@@ -125,9 +126,9 @@
 	#navigation .navigation-in ul.menu-level-2 li > div > a,
 	#navigation .navigation-in ul.menu-level-2 li > a:not([aria-hidden='true']) {
 		color: var(--me-color-text);
-		font-size: 15px;
+		font-size: var(--me-fs-15);
 		font-weight: 500;
-		padding-inline: 36px 20px;
+		padding-inline: 3.6rem var(--me-space-20);
 	}
 
 	#navigation .navigation-in ul.menu-level-2 li > div > a:hover,
@@ -138,9 +139,9 @@
 	// Přihlášení pod kategoriemi
 	#navigation .navigation-in > ul:not(.menu-level-1) li > a {
 		color: var(--me-color-primary);
-		font-size: 15px;
+		font-size: var(--me-fs-15);
 		font-weight: 500;
-		padding-inline: 20px;
+		padding-inline: var(--me-space-20);
 	}
 
 	#navigation .navigation-in a:focus-visible,
@@ -150,7 +151,7 @@
 	}
 }
 
-@media (width >= 768px) {
+@include bp.up(md) {
 	// Pruh menu: bílý, jemné linky nahoře a dole (inset stín nezabírá místo, takže podmenu navazuje na spodní hranu)
 	#navigation {
 		background-color: var(--me-color-white);
@@ -163,8 +164,8 @@
 	#navigation .navigation-in {
 		background-color: transparent;
 		font-family: var(--me-font-body);
-		font-size: 16px;
-		line-height: 1.25;
+		font-size: var(--me-fs-16);
+		line-height: var(--me-lh-125);
 	}
 
 	#navigation .navigation-in > ul {
@@ -190,7 +191,7 @@
 		box-sizing: border-box;
 		color: var(--me-color-primary);
 		display: flex;
-		font-size: var(--me-nav-font, 16px);
+		font-size: var(--me-nav-font, var(--me-fs-16));
 		font-weight: 600;
 		height: var(--me-nav-height);
 		margin: 0;
@@ -246,19 +247,19 @@
 		background-color: var(--me-color-fresh-strong);
 		content: '';
 		flex: 0 0 auto;
-		height: 18px;
-		margin-inline-end: 10px;
+		height: 1.8rem;
+		margin-inline-end: var(--me-space-10);
 		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Crect x='3.5' y='3.5' width='7' height='7' rx='1.5'/%3E%3Crect x='13.5' y='3.5' width='7' height='7' rx='1.5'/%3E%3Crect x='3.5' y='13.5' width='7' height='7' rx='1.5'/%3E%3Crect x='13.5' y='13.5' width='7' height='7' rx='1.5'/%3E%3C/svg%3E")
 			center / contain no-repeat;
-		width: 18px;
+		width: 1.8rem;
 	}
 
 	// Malá šipka u položek s podmenu (Shoptet ji na desktopu skrývá)
 	#navigation .navigation-in > ul > li.ext > a > .submenu-arrow {
 		align-items: center;
 		display: flex;
-		font-size: 8px;
-		padding-left: 7px;
+		font-size: 0.8rem; // glyph ikony, mimo škálu písma
+		padding-left: 0.7rem;
 	}
 
 	// Podmenu: bílý panel pod položkou, jeden sloupec
@@ -270,8 +271,8 @@
 		box-sizing: border-box;
 		left: 0;
 		margin: 0;
-		min-width: 260px;
-		padding: 8px;
+		min-width: 26rem;
+		padding: var(--me-space-8);
 		text-align: left;
 		top: 100%;
 		width: max-content;
@@ -319,10 +320,10 @@
 		box-sizing: border-box;
 		color: var(--me-color-text);
 		display: block;
-		font-size: 15px;
+		font-size: var(--me-fs-15);
 		font-weight: 500;
-		line-height: 1.3;
-		padding: 10px 14px;
+		line-height: var(--me-lh-130);
+		padding: var(--me-space-10) var(--me-space-14);
 		transition:
 			background-color 0.15s,
 			color 0.15s;
@@ -354,14 +355,16 @@
 
 // Tlačítko "Více" (burger vpravo): Shoptet ho zobrazí jen tehdy, když se položky nevejdou (`.visible`).
 // Obsahuje kopie přetékajících položek, proto dostane stejný vzhled panelu jako podmenu.
-@media (width >= 768px) {
+@include bp.up(md) {
 	// Shoptet kotví tlačítko na pravý okraj .navigation-wrapper (right: 0), tedy do bočního odsazení kontejneru,
 	// a nad hranu obsahu přesahovalo o gutter. Odsazení ho vrací na hranu obsahu.
 	.navigation-wrapper .menu-helper {
 		color: var(--me-color-primary);
 		font-family: var(--me-font-body);
+		bottom: 0; // Classic kotví shora (top: 98px = výška jednoho řádku hlavičky), při hledání na vlastním řádku by ležel přes něj
 		height: var(--me-nav-height);
 		right: var(--me-container-gutter);
+		top: auto;
 	}
 
 	.navigation-wrapper .menu-helper::after {
@@ -369,11 +372,11 @@
 		border: 1px solid var(--me-color-border);
 		border-radius: var(--me-form-radius);
 		color: var(--me-color-primary);
-		font-size: 20px;
-		height: 40px;
-		line-height: 40px;
+		font-size: var(--me-fs-20);
+		height: 4rem;
+		line-height: 4rem;
 		transition: background-color 0.15s;
-		width: 40px;
+		width: 4rem;
 	}
 
 	.navigation-wrapper .menu-helper:hover::after,
@@ -397,7 +400,7 @@
 		border-radius: var(--me-radius-lg);
 		box-shadow: var(--me-shadow-popup);
 		box-sizing: border-box;
-		padding: 8px;
+		padding: var(--me-space-8);
 		top: 100%;
 	}
 
@@ -408,8 +411,8 @@
 	.navigation-wrapper .menu-helper > ul > li > a,
 	.navigation-wrapper .menu-helper .menu-level-2 a {
 		border-radius: var(--me-radius-sm);
-		font-size: 15px;
-		padding: 11px 14px;
+		font-size: var(--me-fs-15);
+		padding: 1.1rem var(--me-space-14);
 		text-decoration: none;
 	}
 
@@ -421,7 +424,7 @@
 	.navigation-wrapper .menu-helper .menu-level-2 a {
 		color: var(--me-color-text);
 		font-weight: 500;
-		padding-inline-start: 28px;
+		padding-inline-start: var(--me-space-28);
 	}
 
 	.navigation-wrapper .menu-helper > ul > li > a:hover,
@@ -437,14 +440,14 @@
 	}
 
 	.navigation-wrapper .menu-helper .submenu-arrow {
-		font-size: 8px;
+		font-size: 0.8rem; // glyph ikony, mimo škálu písma
 	}
 }
 
-@media (width >= 768px) and (width <= 1199px) {
+@include bp.between(md, xl) {
 	#navigation {
-		--me-nav-font: 15px;
-		--me-nav-pad: 15px;
+		--me-nav-font: var(--me-fs-15);
+		--me-nav-pad: 1.5rem;
 	}
 }
 
@@ -465,7 +468,7 @@
 // Mega menu (desktop od 1200 px): panel přes celou šířku obsahu, vlevo podkategorie ve sloupcích, vpravo promo
 // dlaždice na plné barvě značky (bez gradientu). Od 768 do 1199 px zůstává jednoduchý sloupcový panel pod položkou.
 // Položka li.ext přestává být kotvou (static), panel se kotví k .navigation-in (absolute, šířka obsahu).
-@media (width >= 1200px) {
+@include bp.up(xl) {
 	#navigation .navigation-in > ul > li.ext {
 		position: static;
 	}
@@ -474,12 +477,12 @@
 		border-radius: 0 0 var(--me-radius-2xl) var(--me-radius-2xl);
 		border-top: 0;
 		box-sizing: border-box;
-		column-gap: 32px;
-		grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(280px, 380px);
+		column-gap: var(--me-space-32);
+		grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(28rem, 38rem);
 		grid-auto-rows: min-content;
 		left: 0;
 		min-width: 0;
-		padding: 28px 32px 32px;
+		padding: var(--me-space-28) var(--me-space-32) var(--me-space-32);
 		width: 100%;
 	}
 
@@ -501,17 +504,17 @@
 	#navigation .navigation-in > ul > li.ext > ul > li > div > a,
 	#navigation .navigation-in > ul > li.ext > ul > li > a:not([aria-hidden='true']) {
 		font-family: var(--me-font-heading);
-		font-size: 18px;
+		font-size: var(--me-fs-18);
 		font-weight: 600;
-		padding: 14px;
+		padding: var(--me-space-14);
 	}
 
 	#navigation .navigation-in > ul > li.ext > ul > li > div > a span::after {
 		content: '→';
 		display: inline-block;
-		margin-inline-start: 8px;
+		margin-inline-start: var(--me-space-8);
 		opacity: 0;
-		transform: translateX(-4px);
+		transform: translateX(-0.4rem);
 		transition:
 			opacity 0.15s,
 			transform 0.15s;
@@ -530,24 +533,24 @@
 		align-content: end;
 		border-radius: var(--me-radius-lg);
 		display: grid;
-		gap: 10px;
+		gap: var(--me-space-10);
 		grid-column: 3;
 		grid-row: 1 / span 6;
-		min-height: 200px;
-		padding: 24px;
+		min-height: 20rem;
+		padding: var(--me-space-24);
 	}
 
 	.me-mega-promo__title {
 		font-family: var(--me-font-heading);
-		font-size: 24px;
+		font-size: var(--me-fs-24);
 		font-weight: 700;
-		line-height: 1.15;
+		line-height: var(--me-lh-115);
 	}
 
 	.me-mega-promo__text {
 		color: var(--me-brand-gradient-muted);
-		font-size: 15px;
-		line-height: 1.4;
+		font-size: var(--me-fs-15);
+		line-height: var(--me-lh-140);
 	}
 
 	#navigation .navigation-in > ul > li.ext > ul > li.me-mega-promo > a.me-mega-promo__link {
@@ -556,12 +559,12 @@
 		border-radius: var(--me-radius-pill);
 		color: var(--me-color-primary);
 		display: inline-flex;
-		font-size: 15px;
+		font-size: var(--me-fs-15);
 		font-weight: 700;
 		justify-self: start;
-		margin-top: 6px;
-		min-height: 44px;
-		padding: 0 22px;
+		margin-top: var(--me-space-6);
+		min-height: 4.4rem;
+		padding: 0 2.2rem;
 		transition: background-color 0.15s;
 		width: auto;
 	}
@@ -576,9 +579,11 @@
 	}
 }
 
-@media (width >= 1200px) and (prefers-reduced-motion: reduce) {
-	#navigation .navigation-in > ul > li.ext > ul > li > div > a span::after,
-	#navigation .navigation-in > ul > li.ext > ul > li.me-mega-promo > a.me-mega-promo__link {
-		transition: none;
+@include bp.up(xl) {
+	@media (prefers-reduced-motion: reduce) {
+		#navigation .navigation-in > ul > li.ext > ul > li > div > a span::after,
+		#navigation .navigation-in > ul > li.ext > ul > li.me-mega-promo > a.me-mega-promo__link {
+			transition: none;
+		}
 	}
 }

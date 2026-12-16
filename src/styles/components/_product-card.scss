@@ -1,4 +1,5 @@
 @use '../base/mixins' as *;
+@use '../base/breakpoints' as bp;
 
 // Produktová karta: měkká dlaždice (rozhodnutí 2026-12-11). Jediná definice pro výpis kategorie, hledání,
 // karusely na úvodní stránce (_product-carousel.scss) i stránku Oblíbené (_favorites.scss), ty mění jen rozložení.
@@ -22,7 +23,7 @@
 // (flex-wrap, 33,33 % od 1200 px). Selektor má specificitu 0,3,0, aby přebil .columns-4 .products-block > div.
 // Pod 1400 px platí počty Shoptetu. Poslední neúplná řada zůstává vlevo, buňky mají pevnou šířku.
 // Úvodní stránka sem nepatří: skupiny produktů jsou tam karusely (_product-carousel.scss).
-@media (width >= 1400px) {
+@include bp.up(wide) {
 	.multiple-columns-body .products-page.products-block > .product {
 		width: 20%;
 	}
@@ -49,7 +50,7 @@ $icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 		background-color: var(--me-card-surface);
 		border-radius: var(--me-card-radius);
 		display: block;
-		margin: 0 0 14px;
+		margin: 0 0 var(--me-space-14);
 		overflow: hidden;
 		position: relative;
 		width: 100%;
@@ -93,7 +94,7 @@ $icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 		color: var(--me-color-primary);
 		display: flex;
 		flex-direction: column;
-		gap: 6px;
+		gap: var(--me-space-6);
 		inset: 0;
 		justify-content: flex-end;
 		overflow: hidden;
@@ -107,25 +108,25 @@ $icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 		-webkit-line-clamp: 3;
 		display: -webkit-box;
 		font-family: var(--me-font-heading);
-		font-size: 16px;
+		font-size: var(--me-fs-16);
 		font-weight: 600;
-		line-height: 1.25;
+		line-height: var(--me-lh-125);
 		overflow: hidden;
 	}
 
 	.me-sample__pack {
 		border-top: 1px solid var(--me-color-primary);
 		font-family: var(--me-font-heading);
-		font-size: 24px;
+		font-size: var(--me-fs-24);
 		font-weight: 800;
-		line-height: 1.2;
-		padding-top: 8px;
+		line-height: var(--me-lh-120);
+		padding-top: var(--me-space-8);
 	}
 
 	.me-sample__value {
 		color: var(--me-color-muted);
-		font-size: 14px;
-		line-height: 1.3;
+		font-size: var(--me-fs-14);
+		line-height: var(--me-lh-130);
 	}
 
 	// Kód produktu je v kartě šum (zůstává v DOM pro Shoptet)
@@ -193,15 +194,15 @@ $icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 	}
 
 	.ratings-wrapper {
-		margin: 6px 0 0;
-		min-height: 20px;
+		margin: var(--me-space-6) 0 0;
+		min-height: 2rem;
 		padding: 0;
 	}
 
 	// Dostupnost jako tečka a text, barva podle stavu (inline style Shoptetu)
 	.availability {
 		font-size: var(--me-card-meta-size);
-		line-height: 20px;
+		line-height: 2rem;
 		margin: 0;
 		text-align: left;
 
@@ -209,7 +210,7 @@ $icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 			align-items: center;
 			display: inline-flex;
 			font-weight: 600;
-			gap: 6px;
+			gap: var(--me-space-6);
 		}
 
 		> span::before {
@@ -217,8 +218,8 @@ $icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 			border-radius: 50%;
 			content: '';
 			flex: none;
-			height: 8px;
-			width: 8px;
+			height: 0.8rem;
+			width: 0.8rem;
 		}
 	}
 
@@ -235,7 +236,7 @@ $icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 	// Spodní řádek: cena vlevo, kulaté tlačítko vpravo. Název má pevnou výšku, takže řádek leží v řadě stejně.
 	.p-bottom {
 		border: 0;
-		margin: 12px 0 0;
+		margin: var(--me-space-12) 0 0;
 		padding: 0;
 
 		// Shoptet dává řádku flex-wrap a prvkům flex-basis 50 %, na mobilu display a zarovnání (.columns-mobile-2)
@@ -243,7 +244,7 @@ $icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 			align-items: center;
 			display: flex;
 			flex-wrap: nowrap;
-			gap: 8px;
+			gap: var(--me-space-8);
 			justify-content: space-between;
 		}
 	}
@@ -254,7 +255,7 @@ $icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 		display: flex;
 		flex: 1 1 0;
 		flex-wrap: wrap;
-		gap: 0 6px;
+		gap: 0 var(--me-space-6);
 		margin: 0;
 		min-height: var(--me-card-control);
 		min-width: 0;
@@ -267,22 +268,22 @@ $icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 		font-family: var(--me-font-heading);
 		font-size: var(--me-card-price-size);
 		font-weight: 700;
-		line-height: 1.2;
+		line-height: var(--me-lh-120);
 		white-space: nowrap;
 	}
 
 	.price-final small {
 		color: var(--me-color-muted);
 		font-family: var(--me-font-body);
-		font-size: 12px;
+		font-size: var(--me-fs-12);
 		font-weight: 600;
-		margin-right: 2px;
+		margin-right: var(--me-space-2);
 	}
 
 	// Původní cena, jen pokud ji Shoptet v kartě vypíše
 	.prices .price-standard {
 		color: var(--me-color-muted);
-		font-size: 13px;
+		font-size: var(--me-fs-13);
 		text-decoration: line-through;
 	}
 
@@ -291,7 +292,7 @@ $icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 	.price-additional {
 		color: var(--me-color-muted);
 		flex-basis: 100%;
-		font-size: 12px;
+		font-size: var(--me-fs-12);
 	}
 
 	.p-tools {
@@ -347,12 +348,12 @@ $icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 				content: '';
 				display: block;
 				font-size: 0;
-				height: 22px;
+				height: 2.2rem;
 				margin: 0;
 				mask: $icon-cart center / contain no-repeat;
 				position: static;
 				transform: none;
-				width: 22px;
+				width: 2.2rem;
 			}
 
 			&:hover,

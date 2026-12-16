@@ -2,21 +2,22 @@
 // přidán do nákupního košíku" po Do košíku z karty nebo detailu. Classic je roztáhne přes celou šířku okna nahoře
 // (zelený pruh přes hlavičku), tady se z nich stane plovoucí karta v rohu. Shoptet hlášku po několika sekundách
 // vyprázdní, DOM a texty zůstávají jeho. Kontejner nechytá kliky, jen karta.
+@use '../base/breakpoints' as bp;
 
 .messages {
 	display: flex;
 	flex-direction: column;
-	gap: 8px;
+	gap: var(--me-space-8);
 	left: var(--me-toast-gap);
 	padding: 0;
 	pointer-events: none;
 	right: var(--me-toast-gap);
-	top: calc(var(--me-msg-top) + env(safe-area-inset-top, 0px));
+	top: calc(var(--me-msg-top) + env(safe-area-inset-top, 0));
 
-	@media (width >= 768px) {
+	@include bp.up(md) {
 		align-items: flex-end;
 		left: auto;
-		top: calc(var(--me-msg-top) + 100px);
+		top: calc(var(--me-msg-top) + 10rem);
 		width: min(var(--me-toast-width), calc(100vw - 2 * var(--me-toast-gap)));
 	}
 }
@@ -30,10 +31,10 @@
 	box-sizing: border-box;
 	color: var(--me-color-text);
 	font-family: var(--me-font-body);
-	font-size: 16px;
-	line-height: 1.4;
+	font-size: var(--me-fs-16);
+	line-height: var(--me-lh-140);
 	margin: 0;
-	padding: 14px 18px;
+	padding: var(--me-space-14) 1.8rem;
 	pointer-events: auto;
 	text-align: start;
 	width: 100%;
@@ -85,7 +86,7 @@
 @keyframes me-msg-in {
 	from {
 		opacity: 0;
-		transform: translateY(-12px);
+		transform: translateY(-1.2rem);
 	}
 }
 
@@ -94,18 +95,18 @@
 	align-items: center;
 	border-top: 1px solid var(--me-color-border);
 	display: flex;
-	gap: 12px;
-	margin-top: 10px;
-	padding-top: 10px;
+	gap: var(--me-space-12);
+	margin-top: var(--me-space-10);
+	padding-top: var(--me-space-10);
 }
 
 .messages .msg .me-msg-preview__image {
 	background-color: var(--me-color-white);
 	border-radius: var(--me-radius-sm);
 	flex: none;
-	height: 48px;
+	height: 4.8rem;
 	object-fit: contain;
-	width: 48px;
+	width: 4.8rem;
 }
 
 .messages .msg .me-msg-preview__name {

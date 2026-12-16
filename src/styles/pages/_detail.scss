@@ -2,6 +2,10 @@
 // Třídy a skrývání variant (.choose-variant, .no-display) řídí Shoptet JS, display na nich se nemění.
 
 @use '../base/mixins' as *;
+@use '../base/breakpoints' as bp;
+
+// Šířka mimo škálu breakpointů: do 400 px včetně (proto 401 px) se zmenšuje ovládání množství.
+$detail-narrow: 401px;
 
 // Hlavička: nadpis, štítky, kód
 .type-detail .p-detail-inner-header {
@@ -10,9 +14,9 @@
 	h1 {
 		color: var(--me-color-primary);
 		font-family: var(--me-font-heading);
-		font-size: 24px;
+		font-size: var(--me-fs-24);
 		font-weight: 700;
-		line-height: 1.2;
+		line-height: var(--me-lh-120);
 		margin: 0 0 var(--me-detail-gap-4);
 		text-transform: none;
 	}
@@ -21,7 +25,7 @@
 	.p-code {
 		color: var(--me-color-muted);
 		display: block;
-		font-size: 13px;
+		font-size: var(--me-fs-13);
 		margin-bottom: var(--me-detail-gap-8);
 	}
 
@@ -117,7 +121,7 @@
 
 // Informační panel
 .type-detail .p-detail .p-info-wrapper {
-	font-size: 16px;
+	font-size: var(--me-fs-16);
 	padding-inline: 0;
 
 	// Cena
@@ -129,15 +133,15 @@
 	.price-final-holder {
 		color: var(--me-color-primary);
 		font-family: var(--me-font-heading);
-		font-size: 32px;
+		font-size: var(--me-fs-32);
 		font-weight: 700;
-		line-height: 1.15;
+		line-height: var(--me-lh-115);
 	}
 
 	.pr-list-unit {
 		color: var(--me-color-muted);
 		font-family: var(--me-font-body);
-		font-size: 16px;
+		font-size: var(--me-fs-16);
 		font-weight: 400;
 	}
 
@@ -155,7 +159,7 @@
 		align-items: center;
 		color: var(--me-color-muted);
 		display: inline-flex;
-		font-size: 15px;
+		font-size: var(--me-fs-15);
 		font-weight: 600;
 		gap: var(--me-detail-gap-8);
 	}
@@ -169,8 +173,8 @@
 			border-radius: 50%;
 			content: '';
 			flex: none;
-			height: 8px;
-			width: 8px;
+			height: 0.8rem;
+			width: 0.8rem;
 		}
 	}
 
@@ -192,7 +196,7 @@
 
 		th {
 			color: var(--me-color-text);
-			font-size: 14px;
+			font-size: var(--me-fs-14);
 			font-weight: 600;
 			margin-bottom: var(--me-detail-gap-4);
 		}
@@ -257,7 +261,7 @@
 	.me-variants__label,
 	.me-qty__label {
 		color: var(--me-color-text);
-		font-size: 14px;
+		font-size: var(--me-fs-14);
 		font-weight: 600;
 	}
 
@@ -294,7 +298,7 @@
 		box-sizing: border-box;
 		color: var(--me-color-text);
 		display: inline-flex;
-		font-size: 15px;
+		font-size: var(--me-fs-15);
 		font-weight: 600;
 		justify-content: center;
 		min-height: var(--me-detail-chip);
@@ -351,7 +355,7 @@
 
 	.me-qty__option {
 		flex: 1;
-		max-width: 96px;
+		max-width: 9.6rem;
 	}
 
 	.me-qty__text {
@@ -383,18 +387,18 @@
 	.delivery-time {
 		color: var(--me-color-muted);
 		display: inline;
-		font-size: 14px;
+		font-size: var(--me-fs-14);
 	}
 
 	// Odkazy v textu: cíl min. 24 px na výšku (WCAG 2.5.8), záporný margin drží původní rozložení
 	.shipping-options {
 		color: var(--me-color-fresh-strong);
 		display: inline-block;
-		font-size: 14px;
+		font-size: var(--me-fs-14);
 		font-weight: 600;
-		margin-block: -4px;
+		margin-block: calc(-1 * var(--me-space-4));
 		margin-left: var(--me-detail-gap-8);
-		padding-block: 4px;
+		padding-block: var(--me-space-4);
 		text-decoration: underline;
 		text-underline-offset: 3px;
 
@@ -406,8 +410,8 @@
 
 	a.chevron-down-after {
 		display: inline-block;
-		margin-block: -2px;
-		padding-block: 2px;
+		margin-block: calc(-1 * var(--me-space-2));
+		padding-block: var(--me-space-2);
 	}
 
 	// Množství, Do košíku a srdce (src/components/favorite-button.ts) v jednom řádku, ovládací prvky se neroztahují přes celý sloupec
@@ -433,7 +437,7 @@
 			pointer-events: none;
 			position: absolute;
 			top: 0;
-			width: 20px;
+			width: 2rem;
 		}
 
 		.increase-tooltip {
@@ -483,7 +487,7 @@
 		border-radius: var(--me-detail-radius);
 		color: var(--me-color-white);
 		flex: 1;
-		font-size: 16px;
+		font-size: var(--me-fs-16);
 		font-weight: 700;
 		height: var(--me-detail-control);
 		margin: 0;
@@ -508,8 +512,8 @@
 	// Krátký popis
 	.p-short-description {
 		color: var(--me-color-text);
-		font-size: 16px;
-		line-height: 1.6;
+		font-size: var(--me-fs-16);
+		line-height: var(--me-lh-160);
 
 		p {
 			margin: 0 0 var(--me-detail-gap-8);
@@ -555,7 +559,7 @@
 		color: var(--me-color-primary);
 		display: inline-flex;
 		flex-direction: row;
-		font-size: 15px;
+		font-size: var(--me-fs-15);
 		font-weight: 600;
 		gap: var(--me-detail-gap-8);
 		justify-content: center;
@@ -584,9 +588,9 @@
 }
 
 // Desktop: informační sloupec jako panel
-@media (width >= 992px) {
+@include bp.up(lg) {
 	.type-detail .p-detail-inner-header h1 {
-		font-size: 32px;
+		font-size: var(--me-fs-32);
 	}
 
 	// Řádek přechází na flex, sloupce bez bočního paddingu Bootstrapu (panel si nese vlastní)
@@ -618,25 +622,25 @@
 }
 
 // Mobil
-@media (width <= 400px) {
+@include bp.down($detail-narrow) {
 	.type-detail .p-detail .p-info-wrapper {
 		.quantity {
-			--me-detail-amount: 32px;
-			--me-detail-step: 36px;
+			--me-detail-amount: 3.2rem;
+			--me-detail-step: 3.6rem;
 		}
 
 		.add-to-cart-button {
-			font-size: 15px;
+			font-size: var(--me-fs-15);
 			padding-inline: var(--me-detail-gap-8);
 			white-space: normal; // text tlačítka se nesmí vylévat ven
 		}
 	}
 }
 
-@media (width <= 767px) {
+@include bp.down(md) {
 	.type-detail .p-detail .p-info-wrapper .price-final,
 	.type-detail .p-detail .p-info-wrapper .price-final-holder {
-		font-size: 28px;
+		font-size: var(--me-fs-28);
 	}
 }
 
@@ -645,7 +649,7 @@
 	margin-top: var(--me-detail-gap-24);
 
 	// Mobil: pod tlačítkem Zeptat se zbývá po okraji panelu jen malá mezera (dřív přes 50 px před záložkou Popis)
-	@media (width <= 767px) {
+	@include bp.down(md) {
 		margin-top: var(--me-detail-gap-8);
 	}
 
@@ -672,7 +676,7 @@
 		border-bottom: 3px solid transparent;
 		color: var(--me-color-muted);
 		font-family: var(--me-font-heading);
-		font-size: 16px;
+		font-size: var(--me-fs-16);
 		font-weight: 700;
 		margin-bottom: -1px;
 		padding: var(--me-detail-gap-8) var(--me-detail-gap-16);
@@ -708,11 +712,11 @@
 	}
 
 	.basic-description {
-		font-size: 16px;
-		line-height: 1.65;
+		font-size: var(--me-fs-16);
+		line-height: var(--me-lh-165);
 
 		p {
-			line-height: 1.65;
+			line-height: var(--me-lh-165);
 			margin-bottom: var(--me-detail-gap-16);
 		}
 
@@ -735,8 +739,8 @@
 	.basic-description table {
 		border: 0;
 		border-collapse: collapse;
-		font-size: 15px;
-		line-height: 1.4;
+		font-size: var(--me-fs-15);
+		line-height: var(--me-lh-140);
 		margin: 0 0 var(--me-detail-gap-24);
 		max-width: 100%;
 		table-layout: auto;
@@ -746,7 +750,7 @@
 			caption-side: top;
 			color: var(--me-color-primary);
 			font-family: var(--me-font-heading);
-			font-size: 17px;
+			font-size: var(--me-fs-17);
 			font-weight: 700;
 			padding: 0 0 var(--me-detail-gap-8);
 			text-align: left;
@@ -778,7 +782,7 @@
 		thead th {
 			border-bottom: 2px solid var(--me-color-primary);
 			color: var(--me-color-muted);
-			font-size: 13px;
+			font-size: var(--me-fs-13);
 			font-weight: 600;
 		}
 
@@ -796,7 +800,7 @@
 	h3 {
 		color: var(--me-color-primary);
 		font-family: var(--me-font-heading);
-		font-size: 20px;
+		font-size: var(--me-fs-20);
 		font-weight: 700;
 		margin: 0 0 var(--me-detail-gap-16);
 		text-transform: none;
@@ -807,7 +811,7 @@
 		background-color: var(--me-color-surface);
 		border: 1px solid var(--me-color-border);
 		border-radius: var(--me-detail-radius);
-		font-size: 16px; // stejný základ jako popis, ať se max-width v ch kryje
+		font-size: var(--me-fs-16); // stejný základ jako popis, ať se max-width v ch kryje
 		padding: var(--me-detail-gap-16) var(--me-detail-gap-24);
 
 		.detail-parameters {
@@ -849,17 +853,35 @@
 }
 
 // Tablet: obrázek přes celou šířku by v poměru 4/3 odsunul cenu a košík pod první obrazovku
-@media (width >= 576px) and (width < 992px) {
+@include bp.between(sm, lg) {
 	.type-detail .p-detail .p-image {
 		aspect-ratio: 16 / 9;
 	}
 }
 
 // Desktop: popis vlevo, doplňkové parametry vpravo (zarovnané s informačním panelem nad nimi)
-@media (width >= 992px) {
+@include bp.up(lg) {
 	.type-detail .p-detail-tabs-wrapper .description-inner {
 		align-items: start;
-		grid-template-columns: minmax(0, var(--me-detail-text-width)) minmax(300px, 420px);
+		grid-template-columns: minmax(0, var(--me-detail-text-width)) minmax(30rem, 42rem);
 		justify-content: space-between;
+	}
+}
+
+// Tablet (768 až 1199 px): popis a Doplňkové parametry drží šířku zbytku stránky. Do 991 px jsou pod sebou přes celou
+// šířku, od 992 px ve stejných dvou sloupcích jako obrázek a informační panel nad nimi (jinak vpravo zůstávalo prázdné místo).
+@include bp.between(md, xl) {
+	.type-detail .p-detail-tabs-wrapper {
+		.basic-description,
+		.extended-description {
+			max-width: none;
+		}
+	}
+}
+
+@include bp.between(lg, xl) {
+	.type-detail .p-detail-tabs-wrapper .description-inner {
+		column-gap: var(--me-space-32);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }

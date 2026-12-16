@@ -1,3 +1,5 @@
+@use '../base/breakpoints' as bp;
+
 /* stylelint-disable selector-id-pattern -- ID Shoptetu jsou camelCase (checkoutContent, checkoutSidebar) */
 // Košík a objednávka (body.ordering-process): prázdný košík, položky, doprava a platba, údaje.
 // Jen vzhled: pořadí polí, povinnost, souhlasy ani ceny se nemění. Html má v Shoptetu 10 px, proto px.
@@ -37,17 +39,17 @@
 	.cart-content .h4,
 	.order-summary-inner .h4 {
 		color: var(--me-color-primary);
-		font-size: 20px;
+		font-size: var(--me-fs-20);
 		font-weight: 700;
 		letter-spacing: 0;
-		line-height: 1.25;
+		line-height: var(--me-lh-125);
 		margin: 0 0 var(--me-cart-gap);
 		text-transform: none;
 	}
 
 	h1.cart-heading {
-		font-size: 28px;
-		margin: 8px 0 24px;
+		font-size: var(--me-fs-28);
+		margin: var(--me-space-8) 0 var(--me-space-24);
 		padding: 0;
 	}
 
@@ -60,7 +62,7 @@
 
 	.empty-cart-boxes {
 		display: grid;
-		gap: 32px;
+		gap: var(--me-space-32);
 		grid-template-columns: minmax(0, 1fr);
 		margin: 0;
 		text-align: center;
@@ -79,10 +81,10 @@
 		h2 {
 			color: var(--me-color-primary);
 			font-family: var(--me-font-heading);
-			font-size: 22px;
+			font-size: var(--me-fs-22);
 			font-weight: 700;
-			line-height: 1.3;
-			margin: 0 0 12px;
+			line-height: var(--me-lh-130);
+			margin: 0 0 var(--me-space-12);
 			text-transform: none;
 
 			&::after {
@@ -94,7 +96,7 @@
 		ul {
 			display: flex;
 			flex-wrap: wrap;
-			gap: 4px 28px;
+			gap: var(--me-space-4) var(--me-space-28);
 			justify-content: center;
 			list-style: none;
 			margin: 0;
@@ -115,9 +117,9 @@
 			color: var(--me-color-primary);
 			display: inline-flex;
 			font-family: var(--me-font-heading);
-			font-size: 18px;
+			font-size: var(--me-fs-18);
 			font-weight: 700;
-			min-height: 44px;
+			min-height: 4.4rem;
 			text-decoration: underline;
 			text-decoration-color: var(--me-color-fresh);
 			text-decoration-thickness: 2px;
@@ -136,14 +138,14 @@
 
 		.search {
 			margin-inline: auto;
-			max-width: 560px;
+			max-width: 56rem;
 		}
 
 		form,
 		fieldset {
 			align-items: stretch;
 			display: flex;
-			gap: 8px;
+			gap: var(--me-space-8);
 		}
 
 		.form-control,
@@ -162,7 +164,7 @@
 			font-weight: 700;
 			height: var(--me-cart-control);
 			margin: 0;
-			padding: 0 20px;
+			padding: 0 var(--me-space-20);
 			position: static;
 
 			&:hover,
@@ -183,10 +185,10 @@
 		box-sizing: border-box;
 		color: var(--me-color-primary);
 		display: flex;
-		gap: 14px;
+		gap: var(--me-space-14);
 		height: var(--me-free-shipping-h);
 		margin: 0 0 var(--me-cart-gap);
-		padding: 12px 16px;
+		padding: var(--me-space-12) var(--me-space-16);
 
 		&__icon {
 			flex: none;
@@ -196,14 +198,14 @@
 			display: flex;
 			flex: 1;
 			flex-direction: column;
-			gap: 8px;
+			gap: var(--me-space-8);
 			min-width: 0;
 		}
 
 		&__text {
-			font-size: 16px;
+			font-size: var(--me-fs-16);
 			font-weight: 600;
-			line-height: 1.3;
+			line-height: var(--me-lh-130);
 			margin: 0;
 
 			strong {
@@ -215,7 +217,7 @@
 			background-color: var(--me-color-white);
 			border: 1px solid var(--me-cart-field-border);
 			border-radius: var(--me-radius-pill);
-			height: 10px;
+			height: 1rem;
 			overflow: hidden;
 		}
 
@@ -268,29 +270,29 @@
 		grid-template-columns: minmax(0, 1fr);
 		justify-items: center;
 		margin-inline: auto;
-		max-width: 1000px;
-		padding: 24px 0 56px;
+		max-width: 100rem;
+		padding: var(--me-space-24) 0 var(--me-space-56);
 
 		.cart-heading {
 			grid-row: 1;
-			margin: 0 0 16px;
+			margin: 0 0 var(--me-space-16);
 			padding: 0;
 			text-align: center;
 		}
 
 		h1.cart-heading {
 			font-family: var(--me-font-heading);
-			font-size: clamp(28px, 4vw, 40px);
-			line-height: 1.2;
+			font-size: clamp(var(--me-fs-28), 4vw, var(--me-fs-40));
+			line-height: var(--me-lh-120);
 		}
 
 		.me-empty-cart__cta {
-			@include pill-button(var(--me-cart-control), 28px);
+			@include pill-button(var(--me-cart-control), 2.8rem);
 
 			background-color: var(--me-color-primary);
 			color: var(--me-color-white);
 			grid-row: 2;
-			margin-bottom: 40px;
+			margin-bottom: var(--me-space-40);
 			text-decoration: none;
 			transition: background-color 0.2s;
 
@@ -317,12 +319,12 @@
 		.cart-row > .col-md-4 {
 			float: none;
 			margin-inline: auto;
-			max-width: 760px;
+			max-width: 76rem;
 			width: 100%;
 		}
 
 		.cart-row > .col-md-4 {
-			margin-top: 40px;
+			margin-top: var(--me-space-40);
 			padding-left: 0;
 			text-align: center;
 		}
@@ -331,7 +333,7 @@
 	// Než JS vloží tlačítko, drží místo okraj pod nadpisem (bez CLS)
 	@media (scripting: enabled) {
 		.cart-inner.cart-empty:not(:has(> .me-empty-cart__cta)) .cart-heading {
-			margin-bottom: calc(var(--me-cart-control) + 16px);
+			margin-bottom: calc(var(--me-cart-control) + var(--me-space-16));
 		}
 	}
 
@@ -368,13 +370,13 @@
 				align-items: center;
 				color: var(--me-color-muted);
 				display: flex;
-				font-size: 14px;
+				font-size: var(--me-fs-14);
 				font-weight: 700;
-				gap: 10px;
+				gap: var(--me-space-10);
 				height: auto;
-				line-height: 1.25;
-				min-height: 60px;
-				padding: 12px 16px;
+				line-height: var(--me-lh-125);
+				min-height: 6rem;
+				padding: var(--me-space-12) var(--me-space-16);
 				text-decoration: none;
 				width: auto;
 			}
@@ -403,12 +405,12 @@
 				color: var(--me-color-muted);
 				display: inline-flex;
 				flex: none;
-				font-size: 14px;
+				font-size: var(--me-fs-14);
 				font-weight: 700;
-				height: 30px;
+				height: 3rem;
 				justify-content: center;
-				margin: 0 10px 0 0;
-				width: 30px;
+				margin: 0 var(--me-space-10) 0 0;
+				width: 3rem;
 			}
 
 			&.completed span::before {
@@ -451,21 +453,21 @@
 		td {
 			background: transparent;
 			border: 0;
-			padding: 16px 8px;
+			padding: var(--me-space-16) var(--me-space-8);
 			vertical-align: middle;
 		}
 
 		.cart-p-image {
 			padding-left: 0;
-			width: 88px;
+			width: 8.8rem;
 
 			img {
 				background-color: var(--me-color-surface);
 				border-radius: var(--me-cart-radius);
 				display: block;
-				height: 72px;
+				height: 7.2rem;
 				object-fit: cover;
-				width: 72px;
+				width: 7.2rem;
 			}
 
 			// Bez fotografie: placeholder Shoptetu (fotoaparát) se skryje, plochu vyplní logo značky
@@ -473,9 +475,9 @@
 				background-color: var(--me-card-surface);
 				border-radius: var(--me-cart-radius);
 				display: block;
-				height: 72px;
+				height: 7.2rem;
 				position: relative;
-				width: 72px;
+				width: 7.2rem;
 
 				img {
 					opacity: 0;
@@ -488,12 +490,12 @@
 		}
 
 		.p-name {
-			padding-left: 8px;
+			padding-left: var(--me-space-8);
 		}
 
 		.main-link {
 			color: var(--me-color-text);
-			font-size: 16px;
+			font-size: var(--me-fs-16);
 			font-weight: 700;
 			text-decoration: none;
 			text-transform: none;
@@ -508,14 +510,14 @@
 		.main-link-variant {
 			color: var(--me-color-muted);
 			display: block;
-			font-size: 14px;
+			font-size: var(--me-fs-14);
 			font-weight: 400;
-			margin-top: 2px;
+			margin-top: var(--me-space-2);
 			text-transform: none;
 		}
 
 		.availability-label {
-			font-size: 14px;
+			font-size: var(--me-fs-14);
 		}
 
 		.p-price,
@@ -530,19 +532,19 @@
 
 		.price-final {
 			color: var(--me-color-text);
-			font-size: 16px;
+			font-size: var(--me-fs-16);
 			font-weight: 700;
 		}
 
 		.p-total .price-final {
 			color: var(--me-color-primary);
-			font-size: 18px;
-			margin-right: 4px;
+			font-size: var(--me-fs-18);
+			margin-right: var(--me-space-4);
 		}
 
 		.unit-value {
 			color: var(--me-color-muted);
-			font-size: 14px;
+			font-size: var(--me-fs-14);
 		}
 
 		.p-total form {
@@ -562,7 +564,7 @@
 		}
 
 		.amount {
-			@include quantity-amount(44px);
+			@include quantity-amount(4.4rem);
 		}
 
 		.increase,
@@ -591,21 +593,21 @@
 		border-radius: 50%;
 		color: var(--me-color-muted);
 		display: inline-grid;
-		height: 44px;
-		margin-left: 4px;
+		height: 4.4rem;
+		margin-left: var(--me-space-4);
 		padding: 0;
 		place-items: center;
 		transition:
 			background-color 0.2s,
 			color 0.2s;
 		vertical-align: middle;
-		width: 44px;
+		width: 4.4rem;
 
 		&::before {
 			color: inherit;
-			font-size: 16px;
+			font-size: var(--me-fs-16);
 			height: auto;
-			line-height: 1;
+			line-height: var(--me-lh-100);
 			width: auto;
 		}
 
@@ -626,15 +628,15 @@
 		border-radius: var(--me-cart-radius);
 		color: var(--me-color-text);
 		display: block;
-		margin: 16px auto 0;
+		margin: var(--me-space-16) auto 0;
 		max-width: 100%;
-		padding: 12px 16px;
+		padding: var(--me-space-12) var(--me-space-16);
 		text-align: center;
 		width: fit-content;
 	}
 
 	.cart-summary {
-		padding-top: 24px;
+		padding-top: var(--me-space-24);
 
 		.extras-wrapper {
 			display: block;
@@ -653,24 +655,24 @@
 			border-radius: var(--me-cart-radius);
 			color: var(--me-color-primary);
 			display: flex;
-			gap: 12px;
-			min-height: 56px;
-			padding: 12px 16px 12px 64px;
+			gap: var(--me-space-12);
+			min-height: 5.6rem;
+			padding: var(--me-space-12) var(--me-space-16) var(--me-space-12) var(--me-space-64);
 
 			&::before {
 				flex: none;
-				font-size: 32px;
-				height: 32px;
+				font-size: var(--me-fs-32);
+				height: 3.2rem;
 				left: auto;
-				margin-left: -48px;
+				margin-left: calc(-1 * var(--me-space-48));
 				position: static;
 				top: auto;
-				width: 32px;
+				width: 3.2rem;
 			}
 
 			strong {
 				color: var(--me-color-primary);
-				font-size: 16px;
+				font-size: var(--me-fs-16);
 			}
 		}
 	}
@@ -685,7 +687,7 @@
 	.sidebar-in-cart,
 	#checkoutSidebar {
 		.cart-content {
-			padding: 24px;
+			padding: var(--me-space-24);
 		}
 	}
 
@@ -751,14 +753,14 @@
 
 	.price-wrapper {
 		align-items: baseline;
-		gap: 12px;
+		gap: var(--me-space-12);
 		justify-content: space-between;
-		margin-bottom: 20px;
+		margin-bottom: var(--me-space-20);
 
 		.price-label {
 			color: var(--me-color-text);
 			flex: 1;
-			font-size: 16px;
+			font-size: var(--me-fs-16);
 			font-weight: 700;
 		}
 
@@ -766,9 +768,9 @@
 			color: var(--me-color-primary);
 			flex: none;
 			font-family: var(--me-font-heading);
-			font-size: 28px;
+			font-size: var(--me-fs-28);
 			font-weight: 700;
-			line-height: 1.1;
+			line-height: var(--me-lh-110);
 			white-space: nowrap;
 		}
 	}
@@ -778,15 +780,15 @@
 		align-items: stretch;
 		display: flex;
 		flex-direction: column-reverse;
-		gap: 8px;
+		gap: var(--me-space-8);
 		margin: 0;
 
 		.btn {
 			border-radius: var(--me-cart-radius);
-			font-size: 16px;
+			font-size: var(--me-fs-16);
 			font-weight: 700;
 			height: auto;
-			line-height: 1.25;
+			line-height: var(--me-lh-125);
 			margin: 0;
 			min-height: var(--me-cart-control);
 			text-align: center;
@@ -800,9 +802,9 @@
 			color: var(--me-color-white);
 			display: flex;
 			flex-wrap: wrap;
-			gap: 0 8px;
+			gap: 0 var(--me-space-8);
 			justify-content: center;
-			padding: 12px 20px;
+			padding: var(--me-space-12) var(--me-space-20);
 			transition: background-color 0.2s;
 
 			&:hover,
@@ -817,14 +819,14 @@
 			}
 
 			.order-button-text {
-				font-size: 16px;
-				line-height: 1.3;
+				font-size: var(--me-fs-16);
+				line-height: var(--me-lh-130);
 			}
 
 			.order-button-suffix {
 				flex-basis: 100%;
-				font-size: 13px;
-				line-height: 1.3;
+				font-size: var(--me-fs-13);
+				line-height: var(--me-lh-130);
 				font-weight: 400;
 				text-transform: none;
 			}
@@ -835,8 +837,8 @@
 			border: 0;
 			color: var(--me-color-muted);
 			font-weight: 600;
-			min-height: 44px;
-			padding: 8px 12px;
+			min-height: 4.4rem;
+			padding: var(--me-space-8) var(--me-space-12);
 			text-decoration: underline;
 			text-underline-offset: 3px;
 
@@ -859,11 +861,11 @@
 		border-radius: var(--me-cart-radius);
 		color: var(--me-color-primary);
 		cursor: pointer;
-		font-size: 15px;
+		font-size: var(--me-fs-15);
 		font-weight: 700;
-		line-height: 1.4;
-		margin-bottom: 20px;
-		padding: 10px 16px;
+		line-height: var(--me-lh-140);
+		margin-bottom: var(--me-space-20);
+		padding: var(--me-space-10) var(--me-space-16);
 		text-transform: none;
 		transition: background-color 0.2s;
 
@@ -883,12 +885,12 @@
 		.cart-item,
 		.recapitulation-single,
 		.order-summary-item.helper {
-			font-size: 14px;
+			font-size: var(--me-fs-14);
 		}
 
 		.cart-item {
 			border-bottom: 1px solid var(--me-color-border);
-			padding-block: 10px;
+			padding-block: var(--me-space-10);
 
 			a {
 				color: var(--me-color-text);
@@ -905,15 +907,15 @@
 		}
 
 		.order-summary-item.helper {
-			padding-block: 12px;
+			padding-block: var(--me-space-12);
 		}
 
 		.order-summary-item.price {
 			background-color: var(--me-color-surface-fresh);
 			border: 0;
 			border-radius: var(--me-cart-radius);
-			margin: 16px 0 0;
-			padding: 16px;
+			margin: var(--me-space-16) 0 0;
+			padding: var(--me-space-16);
 		}
 
 		.price-wrapper {
@@ -922,15 +924,15 @@
 
 		.consents,
 		& ~ .consents {
-			font-size: 14px;
+			font-size: var(--me-fs-14);
 		}
 	}
 
 	.consents {
 		color: var(--me-color-text);
-		font-size: 14px;
-		line-height: 1.5;
-		margin: 16px 0;
+		font-size: var(--me-fs-14);
+		line-height: var(--me-lh-150);
+		margin: var(--me-space-16) 0;
 
 		a {
 			color: var(--me-color-fresh-strong);
@@ -986,15 +988,15 @@
 	.co-box > h2,
 	fieldset.box > h2 {
 		color: var(--me-color-primary);
-		font-size: 20px;
+		font-size: var(--me-fs-20);
 		font-weight: 700;
 		letter-spacing: 0;
-		line-height: 1.25;
+		line-height: var(--me-lh-125);
 		align-items: center;
 		display: flex;
-		margin: 0 0 20px;
-		min-height: 40px;
-		padding: 0 0 0 56px;
+		margin: 0 0 var(--me-space-20);
+		min-height: 4rem;
+		padding: 0 0 0 var(--me-space-56);
 		text-transform: none;
 
 		&::before {
@@ -1018,30 +1020,30 @@
 
 	.form-legend {
 		color: var(--me-color-muted);
-		font-size: 14px;
-		margin: 0 0 12px;
+		font-size: var(--me-fs-14);
+		margin: 0 0 var(--me-space-12);
 		text-align: left;
 	}
 
 	// Pole formuláře: popisek nad polem, výška 48 px
 	.form-group--inline {
 		display: block;
-		margin: 0 0 16px;
+		margin: 0 0 var(--me-space-16);
 		width: auto;
 
 		> label,
 		> .label {
 			display: block;
-			font-size: 14px;
+			font-size: var(--me-fs-14);
 			font-weight: 600;
-			line-height: 1.4;
-			margin: 0 0 6px;
+			line-height: var(--me-lh-140);
+			margin: 0 0 var(--me-space-6);
 			padding: 0;
 			width: auto;
 		}
 
 		.form-control-wrapper {
-			max-width: 520px;
+			max-width: 52rem;
 			width: 100%;
 		}
 
@@ -1071,9 +1073,9 @@
 		border-radius: var(--me-cart-radius);
 		box-shadow: none;
 		color: var(--me-color-text);
-		font-size: 16px;
+		font-size: var(--me-fs-16);
 		height: var(--me-cart-control);
-		padding: 0 14px;
+		padding: 0 var(--me-space-14);
 		transition:
 			border-color 0.2s,
 			box-shadow 0.2s;
@@ -1095,19 +1097,19 @@
 		}
 
 		&.short {
-			max-width: 160px;
+			max-width: 16rem;
 		}
 	}
 
 	textarea.form-control {
 		height: auto;
-		line-height: 1.5;
-		min-height: 120px;
-		padding: 12px 14px;
+		line-height: var(--me-lh-150);
+		min-height: 12rem;
+		padding: var(--me-space-12) var(--me-space-14);
 	}
 
 	select.form-control {
-		padding-right: 40px;
+		padding-right: var(--me-space-40);
 	}
 
 	// Chyba pole
@@ -1128,18 +1130,18 @@
 
 	.validator-msg {
 		color: var(--me-cart-error);
-		font-size: 14px;
+		font-size: var(--me-fs-14);
 		font-weight: 600;
-		line-height: 1.4;
-		margin-top: 6px;
+		line-height: var(--me-lh-140);
+		margin-top: var(--me-space-6);
 	}
 
 	// Telefon s předvolbou: stejná výška jako ostatní pole
 	.phone-combined-input {
 		align-items: stretch;
 		display: flex;
-		gap: 8px;
-		max-width: 520px;
+		gap: var(--me-space-8);
+		max-width: 52rem;
 
 		.country-flags {
 			align-items: center;
@@ -1148,7 +1150,7 @@
 			border-radius: var(--me-cart-radius);
 			flex: none;
 			height: var(--me-cart-control);
-			padding: 0 10px;
+			padding: 0 var(--me-space-10);
 		}
 
 		.form-control {
@@ -1181,23 +1183,23 @@
 		color: var(--me-color-text);
 		cursor: pointer;
 		display: inline-block;
-		font-size: 15px;
-		line-height: 1.5;
-		min-height: 24px;
-		padding: 0 0 0 36px;
+		font-size: var(--me-fs-15);
+		line-height: var(--me-lh-150);
+		min-height: 2.4rem;
+		padding: 0 0 0 3.6rem;
 
 		&::before {
 			background-color: var(--me-color-white);
 			border: 1px solid var(--me-cart-field-border);
 			border-radius: var(--me-radius-xs);
-			height: 22px;
+			height: 2.2rem;
 			left: 0;
 			top: 0;
 			transform: none;
 			transition:
 				background-color 0.2s,
 				border-color 0.2s;
-			width: 22px;
+			width: 2.2rem;
 		}
 
 		&::after {
@@ -1205,12 +1207,12 @@
 			border: solid var(--me-color-white);
 			border-radius: 0;
 			border-width: 0 3px 3px 0;
-			height: 11px;
-			left: 8px;
+			height: 1.1rem;
+			left: var(--me-space-8);
 			opacity: 0;
-			top: 4px;
+			top: var(--me-space-4);
 			transform: rotate(45deg);
-			width: 6px;
+			width: 0.6rem;
 		}
 	}
 
@@ -1237,13 +1239,13 @@
 
 	.co-box-additional > .form-group,
 	.co-box-additional > fieldset.stay-in-touch {
-		padding-inline: 4px;
+		padding-inline: var(--me-space-4);
 	}
 
 	// Doprava a platba: velké volitelné karty
 	.shipping-billing-table {
 		display: grid;
-		gap: 12px;
+		gap: var(--me-space-12);
 	}
 
 	.radio-wrapper {
@@ -1258,11 +1260,11 @@
 			cursor: pointer;
 			display: flex;
 			flex-wrap: wrap;
-			gap: 4px 16px;
+			gap: var(--me-space-4) var(--me-space-16);
 			justify-content: space-between;
 			margin: 0;
-			min-height: 68px;
-			padding: 16px 16px 16px 56px;
+			min-height: 6.8rem;
+			padding: var(--me-space-16) var(--me-space-16) var(--me-space-16) var(--me-space-56);
 			position: relative;
 			transition:
 				background-color 0.2s,
@@ -1277,22 +1279,22 @@
 			&::before {
 				background-color: var(--me-color-white);
 				border: 2px solid var(--me-cart-field-border);
-				height: 22px;
-				left: 18px;
+				height: 2.2rem;
+				left: 1.8rem;
 				top: 50%;
 				transform: translateY(-50%);
-				width: 22px;
+				width: 2.2rem;
 			}
 
 			&::after {
 				background-color: var(--me-color-fresh-strong);
 				border: 0;
-				height: 10px;
-				left: 24px;
+				height: 1rem;
+				left: var(--me-space-24);
 				opacity: 0;
 				top: 50%;
 				transform: translateY(-50%);
-				width: 10px;
+				width: 1rem;
 			}
 		}
 
@@ -1333,20 +1335,20 @@
 			display: flex;
 			flex: 1;
 			flex-wrap: wrap;
-			gap: 4px 12px;
+			gap: var(--me-space-4) var(--me-space-12);
 			min-width: 0;
 
 			img {
 				height: auto;
-				max-height: 32px;
-				max-width: 96px;
+				max-height: 3.2rem;
+				max-width: 9.6rem;
 				object-fit: contain;
 			}
 		}
 
 		.shipping-billing-name {
 			color: var(--me-color-text);
-			font-size: 16px;
+			font-size: var(--me-fs-16);
 			font-weight: 700;
 			text-transform: none;
 		}
@@ -1354,14 +1356,14 @@
 		.not-possible-info {
 			color: var(--me-cart-error);
 			flex-basis: 100%;
-			font-size: 14px;
+			font-size: var(--me-fs-14);
 			font-style: normal;
 		}
 
 		.payment-shipping-price {
 			color: var(--me-color-primary);
 			flex: none;
-			font-size: 16px;
+			font-size: var(--me-fs-16);
 			font-weight: 700;
 			text-align: right;
 			width: auto;
@@ -1386,13 +1388,13 @@
 		tr {
 			align-items: center;
 			display: grid;
-			gap: 8px 16px;
+			gap: var(--me-space-8) var(--me-space-16);
 			grid-template-areas:
 				'image name name'
 				'image avail avail'
 				'qty qty total';
-			grid-template-columns: 72px 1fr auto;
-			padding: 16px 0;
+			grid-template-columns: 7.2rem 1fr auto;
+			padding: var(--me-space-16) 0;
 		}
 
 		td {
@@ -1432,7 +1434,7 @@
 		.p-label {
 			color: var(--me-color-muted);
 			display: block;
-			font-size: 12px;
+			font-size: var(--me-fs-12);
 			font-weight: 400;
 			text-transform: none;
 		}
@@ -1444,13 +1446,13 @@
 	}
 }
 
-@media (width <= 767px) {
+@include bp.down(md) {
 	.ordering-process #content {
 		.cart-content,
 		.co-box,
 		fieldset.box {
 			border-radius: var(--me-cart-radius);
-			padding: 16px;
+			padding: var(--me-space-16);
 		}
 
 		.co-box-additional,
@@ -1463,7 +1465,7 @@
 			padding-inline: 0;
 
 			.cart-content {
-				padding: 16px;
+				padding: var(--me-space-16);
 			}
 		}
 
@@ -1471,23 +1473,23 @@
 			a,
 			strong {
 				flex-direction: column;
-				font-size: 12px;
-				gap: 4px;
+				font-size: var(--me-fs-12);
+				gap: var(--me-space-4);
 				justify-content: center;
-				min-height: 64px;
-				padding: 8px 4px;
+				min-height: 6.4rem;
+				padding: var(--me-space-8) var(--me-space-4);
 				text-align: center;
 			}
 
 			span::before {
-				margin: 0 0 2px;
+				margin: 0 0 var(--me-space-2);
 			}
 		}
 
 		.co-box > h2,
 		fieldset.box > h2 {
-			font-size: 18px;
-			padding-left: 48px;
+			font-size: var(--me-fs-18);
+			padding-left: var(--me-space-48);
 		}
 
 		.form-group--inline .form-control-wrapper,
@@ -1515,7 +1517,7 @@
 
 		// Fakturační adresa: vnější .co-box dostával padding karty (28 px) k 16 px ostatních karet, pole byla užší
 		.co-box.co-billing-address {
-			padding: 16px;
+			padding: var(--me-space-16);
 		}
 
 		// Poznámka a registrace: jedna karta stejně jako ostatní boxy (dřív volné řádky u levého okraje, odsazení 4 px)
@@ -1524,7 +1526,7 @@
 			border: 1px solid var(--me-color-border);
 			border-radius: var(--me-cart-radius);
 			margin: 0 0 var(--me-cart-gap);
-			padding: 16px 16px 4px;
+			padding: var(--me-space-16) var(--me-space-16) var(--me-space-4);
 
 			> .form-group,
 			> fieldset.stay-in-touch {
@@ -1548,12 +1550,12 @@
 		}
 
 		.consents {
-			margin-block: 16px 20px;
+			margin-block: var(--me-space-16) var(--me-space-20);
 			padding-inline: 0;
 		}
 
 		.price-wrapper .price {
-			font-size: 24px;
+			font-size: var(--me-fs-24);
 		}
 	}
 }

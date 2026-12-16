@@ -3,24 +3,28 @@
 // bloku .me-usp: ikona v kruhu, nadpis a text, mřížka 1, 2 a 4 sloupce.
 // Položka: .benefitBanner__item > a.benefitBanner__link (jen s cílovou URL) > obrázek + .benefitBanner__content.
 // Prefix .content-wrapper (0,2,0 a víc) přebíjí výchozí flex rozložení šablony.
+@use '../base/breakpoints' as bp;
+
+// Od této šířky (mimo škálu breakpointů) jsou výhody ve dvou sloupcích.
+$benefits-two-columns: 520px;
 
 /* stylelint-disable selector-class-pattern -- třídy Shoptetu jsou camelCase (benefitBanner__item) */
 
 .content-wrapper .benefitBanner {
 	display: grid;
 	font-family: var(--me-font-body);
-	font-size: 16px;
-	gap: 20px 24px;
+	font-size: var(--me-fs-16);
+	gap: var(--me-space-20) var(--me-space-24);
 	grid-template-columns: minmax(0, 1fr);
-	line-height: 1.55;
-	margin-block: 32px;
+	line-height: var(--me-lh-155);
+	margin-block: var(--me-space-32);
 }
 
 .content-wrapper .benefitBanner__item,
 .content-wrapper .benefitBanner__link {
 	align-items: flex-start;
 	display: flex;
-	gap: 14px;
+	gap: var(--me-space-14);
 	margin: 0;
 	max-width: none;
 	padding: 0;
@@ -43,15 +47,15 @@
 	border-radius: 50%;
 	box-sizing: border-box;
 	flex: none;
-	height: 52px;
+	height: 5.2rem;
 	object-fit: contain;
-	padding: 12px;
-	width: 52px;
+	padding: var(--me-space-12);
+	width: 5.2rem;
 }
 
 .content-wrapper .benefitBanner__content {
 	display: grid;
-	gap: 2px;
+	gap: var(--me-space-2);
 	min-width: 0;
 	text-align: start;
 }
@@ -59,24 +63,24 @@
 .content-wrapper .benefitBanner__title {
 	color: var(--me-color-text);
 	font-family: var(--me-font-heading);
-	font-size: 16px;
+	font-size: var(--me-fs-16);
 	font-weight: 700;
-	line-height: 1.25;
+	line-height: var(--me-lh-125);
 }
 
 .content-wrapper .benefitBanner__data {
 	color: var(--me-color-muted);
-	font-size: 16px;
-	line-height: 1.55;
+	font-size: var(--me-fs-16);
+	line-height: var(--me-lh-155);
 }
 
-@media (width >= 520px) {
+@include bp.up($benefits-two-columns) {
 	.content-wrapper .benefitBanner {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
-@media (width >= 1024px) {
+@include bp.up(header) {
 	.content-wrapper .benefitBanner {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
@@ -87,7 +91,7 @@
 .content-wrapper .benefitBanner__item {
 	background-color: var(--me-color-surface-fresh);
 	border-radius: var(--me-banner-radius);
-	padding: 16px 18px;
+	padding: var(--me-space-16) 1.8rem;
 
 	// Odkaz zabere celou kartu
 	> .benefitBanner__link {
@@ -102,10 +106,10 @@
 		border-radius: 50%;
 		content: '';
 		flex: none;
-		height: 40px;
+		height: 4rem;
 		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M12 20.5l5.5 5.5L28 15' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
 			center / contain no-repeat;
-		width: 40px;
+		width: 4rem;
 	}
 
 	// Obrázek v kartě dostane bílý kruh, aby se oddělil od plochy

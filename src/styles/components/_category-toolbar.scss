@@ -1,7 +1,9 @@
 // Mobilní toolbar kategorie (src/components/category-toolbar.ts), jen pod 1200 px a jen když komponenta běží
 // (html[data-me-cat-toolbar]); bez JS zůstává nativní tlačítko Otevřít filtr a pilulky řazení.
 // Filtry jsou nativní .filters-wrapper Shoptetu přestylované na panel přes celou obrazovku, řazení nativní
-// .listSorting jako rozbalovací seznam pod tlačítkem Řadit.
+// .listSorting jako rozbalovací seznam pod tlačítkem řazení.
+@use '../base/breakpoints' as bp;
+
 /* stylelint-disable selector-class-pattern -- třídy Shoptetu jsou camelCase (listSorting__control) */
 
 $cat-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
@@ -12,7 +14,7 @@ $cat-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 	display: none;
 }
 
-@media (width < 1200px) {
+@include bp.down(xl) {
 	// Zámek scrollu pod otevřeným panelem
 	body.me-cat-lock {
 		overflow: hidden;
@@ -21,9 +23,9 @@ $cat-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 	.me-cat-toolbar {
 		align-items: center;
 		display: flex;
-		gap: 12px;
+		gap: var(--me-space-12);
 		justify-content: space-between;
-		margin-bottom: 12px;
+		margin-bottom: var(--me-space-12);
 	}
 
 	.me-cat-toolbar__filters {
@@ -34,12 +36,12 @@ $cat-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 		color: var(--me-color-white);
 		cursor: pointer;
 		display: inline-flex;
-		font-size: 15px;
+		font-size: var(--me-fs-15);
 		font-weight: 700;
-		gap: 8px;
-		line-height: 1;
+		gap: var(--me-space-8);
+		line-height: var(--me-lh-100);
 		min-height: var(--me-cat-control);
-		padding: 0 18px;
+		padding: 0 1.8rem;
 		transition: background-color 0.2s;
 
 		&:hover,
@@ -60,11 +62,11 @@ $cat-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 		border-radius: var(--me-radius-pill);
 		color: var(--me-color-primary);
 		display: inline-flex;
-		font-size: 13px;
-		height: 22px;
+		font-size: var(--me-fs-13);
+		height: 2.2rem;
 		justify-content: center;
-		min-width: 22px;
-		padding: 0 6px;
+		min-width: 2.2rem;
+		padding: 0 var(--me-space-6);
 
 		&[hidden] {
 			display: none;
@@ -78,12 +80,12 @@ $cat-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 		color: var(--me-color-primary);
 		cursor: pointer;
 		display: inline-flex;
-		font-size: 15px;
+		font-size: var(--me-fs-15);
 		font-weight: 700;
-		gap: 6px;
+		gap: var(--me-space-6);
 		margin-inline-start: auto;
 		min-height: var(--me-cat-control);
-		padding: 0 4px;
+		padding: 0 var(--me-space-4);
 
 		&:focus-visible {
 			border-radius: var(--me-radius-sm);
@@ -128,7 +130,7 @@ $cat-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 			position: relative;
 		}
 
-		// Řazení: seznam pod tlačítkem Řadit, zarovnaný doprava
+		// Řazení: seznam pod tlačítkem řazení, zarovnaný doprava
 		.category-header .listSorting:not(.me-cat-sort--open) {
 			display: none;
 		}
@@ -138,10 +140,10 @@ $cat-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 			border: 1px solid var(--me-color-border);
 			border-radius: var(--me-cat-radius);
 			box-shadow: var(--me-shadow-popup);
-			inset-block-start: calc(var(--me-cat-control) + 4px);
+			inset-block-start: calc(var(--me-cat-control) + var(--me-space-4));
 			inset-inline-end: 0;
-			min-width: 240px;
-			padding: 6px;
+			min-width: 24rem;
+			padding: var(--me-space-6);
 			position: absolute;
 			z-index: 5;
 		}
@@ -183,14 +185,14 @@ $cat-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 				background-color: currentcolor;
 				content: '';
 				flex: none;
-				height: 18px;
+				height: 1.8rem;
 				mask: $cat-check-icon center / contain no-repeat;
-				width: 18px;
+				width: 1.8rem;
 			}
 		}
 
 		.category-header {
-			margin-bottom: 12px;
+			margin-bottom: var(--me-space-12);
 		}
 
 		// Filtry: panel přes celou obrazovku
@@ -223,7 +225,7 @@ $cat-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 				min-height: 0;
 				overflow-y: auto;
 				overscroll-behavior: contain;
-				padding: 16px 20px;
+				padding: var(--me-space-16) var(--me-space-20);
 			}
 		}
 
@@ -233,8 +235,8 @@ $cat-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 			background-color: var(--me-color-white);
 			display: flex;
 			flex: none;
-			gap: 12px;
-			padding: 12px 20px;
+			gap: var(--me-space-12);
+			padding: var(--me-space-12) var(--me-space-20);
 		}
 
 		.filters-wrapper .me-cat-filters__head {
@@ -244,14 +246,14 @@ $cat-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 
 		.filters-wrapper .me-cat-filters__foot {
 			border-top: 1px solid var(--me-color-border);
-			padding-bottom: max(12px, env(safe-area-inset-bottom));
+			padding-bottom: max(var(--me-space-12), env(safe-area-inset-bottom));
 		}
 	}
 
 	.me-cat-filters__title {
 		color: var(--me-color-primary);
 		font-family: var(--me-font-heading);
-		font-size: 20px;
+		font-size: var(--me-fs-20);
 		font-weight: 700;
 		margin: 0;
 	}
@@ -288,10 +290,10 @@ $cat-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 		border: 1px solid var(--me-color-primary);
 		border-radius: var(--me-radius-pill);
 		cursor: pointer;
-		font-size: 15px;
+		font-size: var(--me-fs-15);
 		font-weight: 700;
 		min-height: var(--me-cat-control);
-		padding: 0 20px;
+		padding: 0 var(--me-space-20);
 		transition:
 			background-color 0.2s,
 			color 0.2s;

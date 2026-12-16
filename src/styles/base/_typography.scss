@@ -1,3 +1,10 @@
+// Kořenová velikost písma: 62,5 % z výchozích 16 px dává 10 px, tedy 1rem = 10 px (stejně jako
+// Classic, který nastavuje pevných 10px). Procenta respektují uživatelské nastavení velikosti písma
+// v prohlížeči, pevné px by ho potlačilo. Všechny rozměry v SCSS jsou kvůli tomu v rem (hodnota v px / 10).
+html {
+	font-size: 62.5%;
+}
+
 // Základ: barvy textu, tlumeného textu a okrajů. Shoptet Classic 11 řídí barvy přes
 // CSS proměnné na :root, přepis proměnných dosáhne všech míst najednou bez zvyšování specifičnosti.
 :root {

@@ -1,4 +1,5 @@
 import './styles/main.scss';
+import { initBackToTop } from './components/back-to-top';
 import { initCartConfirm } from './components/cart-confirm';
 import { initCartWidget } from './components/cart-widget';
 import { initCookieReserve } from './components/cookie-reserve';
@@ -30,6 +31,7 @@ initSupportContact();
 initFavoriteButtons();
 initModalA11y();
 initToast();
+initBackToTop();
 initCartConfirm();
 initCartWidget();
 initCookieReserve();

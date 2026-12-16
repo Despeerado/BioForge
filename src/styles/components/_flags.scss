@@ -43,13 +43,13 @@
 	.flag {
 		border-radius: var(--me-radius-hairline);
 		font-family: var(--me-font-body);
-		font-size: 12px;
+		font-size: var(--me-fs-12);
 		font-weight: 700;
 		height: auto;
 		letter-spacing: 0;
-		line-height: 1.2;
+		line-height: var(--me-lh-120);
 		margin: 0;
-		padding: 4px 10px;
+		padding: var(--me-space-4) var(--me-space-10);
 		position: static;
 		text-transform: none;
 		white-space: nowrap;
@@ -78,7 +78,7 @@
 .prices .price-standard.me-price-old {
 	color: var(--me-color-muted);
 	font-family: var(--me-font-body);
-	font-size: 13px;
+	font-size: var(--me-fs-13);
 	font-weight: 400;
 	text-decoration: line-through;
 }
@@ -97,7 +97,7 @@
 		color: var(--me-card-flag-discount-fg);
 		display: inline-flex;
 		flex-flow: row wrap;
-		gap: 0 4px;
+		gap: 0 var(--me-space-4);
 		justify-content: center;
 		max-width: 100%;
 		min-width: 0;
@@ -108,7 +108,7 @@
 	.price-standard,
 	.price-save {
 		color: inherit;
-		font-size: 12px;
+		font-size: var(--me-fs-12);
 		font-weight: 700;
 		margin: 0;
 		white-space: nowrap;
