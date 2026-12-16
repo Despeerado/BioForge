@@ -15,7 +15,7 @@ $cart-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 	align-items: center;
 	background: transparent;
 	border: 0;
-	border-radius: var(--me-radius-md);
+	border-radius: var(--me-radius-xs);
 	color: var(--me-color-primary);
 	cursor: pointer;
 	display: inline-flex;
@@ -241,7 +241,7 @@ html[data-me-header-actions] .top-navigation-bar .top-nav-button-login {
 
 		// Burger v stylu ostatních ikon hlavičky: bílé linky 24 px bez šedého kruhu Classicu (cíl kliku zůstává odkaz .toggle-window)
 		.top-navigation-bar .responsive-tools > a[data-target='navigation'] {
-			border-radius: var(--me-radius-md);
+			border-radius: var(--me-radius-xs);
 			transition: background-color 0.15s;
 
 			&:hover,

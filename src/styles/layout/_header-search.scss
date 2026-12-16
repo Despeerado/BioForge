@@ -132,7 +132,7 @@ $search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
 	.search-whisperer {
 		background-color: var(--me-color-white);
 		border: 1px solid var(--me-color-border);
-		border-radius: var(--me-radius-xl);
+		border-radius: var(--me-radius-sm);
 		box-shadow: var(--me-shadow-popup);
 		box-sizing: border-box;
 		left: 0; // leží ve fieldsetu (static), bez left by se posunul o jeho okraj a odsazení
@@ -352,7 +352,7 @@ $search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
 // Mobil: našeptávač přes šířku obrazovky pod hlavičkou, menší miniatury
 @include bp.down(md) {
 	#header .search-form .search-whisperer {
-		border-radius: var(--me-radius-lg);
+		border-radius: var(--me-radius-sm);
 		max-height: 60vh;
 	}
 

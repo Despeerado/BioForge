@@ -43,7 +43,7 @@ const CFG = {
 const pack = process.argv[2];
 const cfg = CFG[pack];
 const want = process.argv.slice(3);
-const prods = data.products.filter((p) => p.pack === pack && (!want.length || want.includes(p.slug)));
+const prods = [...data.products, ...(data.backs ?? [])].filter((p) => p.pack === pack && (want.length ? want.includes(p.slug) : !p.template));
 // Kontrola argumentů před spuštěním prohlížeče (otevření PSD trvá minuty)
 if (!cfg) {
 	console.error(`Použití: npm run images:render -- <${Object.keys(CFG).join('|')}> [slug...]`);

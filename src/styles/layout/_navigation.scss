@@ -266,7 +266,7 @@
 	#navigation .navigation-in ul.menu-level-2 {
 		background-color: var(--me-color-white);
 		border: 1px solid var(--me-color-border);
-		border-radius: var(--me-radius-lg);
+		border-radius: var(--me-radius-sm);
 		box-shadow: var(--me-shadow-popup);
 		box-sizing: border-box;
 		left: 0;
@@ -397,7 +397,7 @@
 	.navigation-wrapper .menu-helper > ul {
 		background-color: var(--me-color-white);
 		border: 1px solid var(--me-color-border);
-		border-radius: var(--me-radius-lg);
+		border-radius: var(--me-radius-sm);
 		box-shadow: var(--me-shadow-popup);
 		box-sizing: border-box;
 		padding: var(--me-space-8);
@@ -474,7 +474,7 @@
 	}
 
 	#navigation .navigation-in ul.menu-level-2 {
-		border-radius: 0 0 var(--me-radius-2xl) var(--me-radius-2xl);
+		border-radius: 0 0 var(--me-radius-sm) var(--me-radius-sm);
 		border-top: 0;
 		box-sizing: border-box;
 		column-gap: var(--me-space-32);
@@ -531,7 +531,7 @@
 		@include brand-flat;
 
 		align-content: end;
-		border-radius: var(--me-radius-lg);
+		border-radius: var(--me-radius-sm);
 		display: grid;
 		gap: var(--me-space-10);
 		grid-column: 3;

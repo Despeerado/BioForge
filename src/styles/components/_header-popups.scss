@@ -666,7 +666,7 @@ $remove-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
 	.user-action #cart-widget.popup-widget.cart-widget {
 		border-bottom: 1px solid var(--me-color-border);
 		bottom: auto;
-		box-shadow: 0 12px 24px -8px var(--me-color-shadow-primary); // panel nekončí u spodku obrazovky
+		box-shadow: var(--me-shadow-md); // panel nekončí u spodku obrazovky
 		height: auto;
 		max-height: 100%;
 

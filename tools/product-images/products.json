@@ -130,5 +130,30 @@
 			"fact": "20 g bílkovin v tyčince",
 			"source": "tycinka-crunch: 60 g, bílkoviny 20 g na tyčinku, příchuť arašídy a karamel"
 		}
+	],
+	"backs": [
+		{
+			"slug": "whey-80-zadni",
+			"pack": "jar",
+			"template": "jar-back",
+			"title": "Whey 80",
+			"sub": "Čokoláda, 1 000 g",
+			"composition": "Obsahuje <b>mléko</b> a <b>sójový lecitin</b>.",
+			"serving": "Na porci (30 g)",
+			"rows": [
+				["Energie", "480 kJ / 113 kcal", 0],
+				["Bílkoviny", "24 g", 0],
+				["Sacharidy", "2,1 g", 0],
+				["z toho cukry", "1,6 g", 1],
+				["Tuky", "1,5 g", 0],
+				["Sůl", "0,10 g", 0]
+			],
+			"dosage": "Jednu odměrku (30 g) rozmíchejte ve 200 až 250 ml vody nebo mléka.",
+			"dosageBig": "1 až 2 porce denně",
+			"claim": "Bílkoviny přispívají k nárůstu a udržení svalové hmoty.",
+			"warn": "Potravina pro sportovce. Nenahrazuje pestrou stravu.",
+			"ring": ["BioForge", "Whey 80", "1 000 g"],
+			"source": "whey-80 (https://832694.myshoptet.com/whey-80/), záložka Detailní popis: Složení na porci (30 g): energie 480 kJ / 113 kcal, bílkoviny 24 g, sacharidy 2,1 g (z toho cukry 1,6 g), tuky 1,5 g, sůl 0,10 g. Obsahuje mléko a sójový lecitin. Bílkoviny přispívají k nárůstu a udržení svalové hmoty. Dávkování: jednu odměrku (30 g) rozmíchejte ve 200 až 250 ml vody nebo mléka, 1 až 2 porce denně. Potravina pro sportovce. Nenahrazuje pestrou stravu."
+		}
 	]
 }

@@ -166,7 +166,7 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 // ---------------------------------------------------------------- Sekce
 .me-section {
 	background-color: var(--me-color-bg);
-	border-radius: var(--me-radius-xl);
+	border-radius: var(--me-radius-sm);
 	box-sizing: border-box;
 	color: var(--me-color-text);
 	margin-block: var(--me-space-40);
@@ -269,7 +269,7 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 
 .me-media__img {
 	aspect-ratio: 4 / 3;
-	border-radius: var(--me-radius-xl);
+	border-radius: var(--me-radius-sm);
 	display: block;
 	height: auto;
 	max-height: 42rem;
@@ -331,61 +331,62 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 	}
 }
 
-// ---------------------------------------------------------------- Cíle (široké řádky)
-// Markup: <li class="me-goal"> s nadpisem h3 s odkazem (roztažený přes celý řádek), textem a cenou od.
-// Bez panelu a bez ikon: řádky odděluje jen linka.
+// ---------------------------------------------------------------- Cíle (tmavý pás)
+// Markup: <li class="me-goal"> s nadpisem h3 s odkazem (roztažený přes celou buňku), textem a cenou od.
+// Číslo 01 až 03 je CSS counter, šipka je pseudoprvek ceny (bez JS a bez značek navíc).
+// Plochý pás primary (gradient jen patička a košík). Jemná meruňková jen jako akcent čísla; při najetí se posune jen šipka.
+// Kontrasty na primary: bílá 10,6:1, tlumená 6,3:1, meruňková 5,1:1, zelená šipka 4,75:1.
+.me-goals {
+	background-color: var(--me-color-primary);
+	border-radius: var(--me-radius-sm);
+	color: var(--me-goals-text);
+	padding: var(--me-goals-pad);
+}
+
 .me-goals__title {
-	color: var(--me-color-primary);
+	color: var(--me-color-white);
 	font-size: clamp(var(--me-fs-24), 3.2vw, var(--me-fs-32));
 }
 
 .me-goals__lead {
-	color: var(--me-color-muted);
+	color: var(--me-color-footer-muted);
 	font-size: var(--me-fs-18);
 	margin-top: var(--me-space-12);
 }
 
 .me-goals__list {
-	border-top: 1px solid var(--me-color-border);
+	counter-reset: me-goal;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	list-style: none;
 	margin: var(--me-space-24) 0 0;
 	padding: 0;
 }
 
 .me-goal {
-	border-bottom: 1px solid var(--me-color-border);
+	border-top: 1px solid var(--me-goals-line);
 	box-sizing: border-box;
-	display: grid;
-	gap: var(--me-space-4) var(--me-space-24);
+	counter-increment: me-goal;
+	display: flex;
+	flex-direction: column;
+	gap: var(--me-space-8);
 	list-style: none;
 	margin: 0;
-	padding: var(--me-space-20) var(--me-space-40) var(--me-space-20) 0;
+	padding: var(--me-space-24) 0;
 	position: relative;
 
+	// Velké číslo
 	&::before {
-		content: none;
+		color: var(--me-color-accent-soft);
+		content: counter(me-goal, decimal-leading-zero);
+		font-family: var(--me-font-heading);
+		font-size: var(--me-fs-48);
+		font-weight: 700;
+		line-height: var(--me-lh-100);
 	}
 
-	// Šipka vpravo naznačuje odkaz
 	&::after {
-		background-color: var(--me-color-fresh-strong);
-		content: '';
-		height: 2rem;
-		inset-block: 0;
-		margin-block: auto;
-		mask: me-glyph-url(arrow) center / contain no-repeat;
-		position: absolute;
-		right: var(--me-space-4);
-		transition: transform 0.2s;
-		width: 2rem;
-	}
-
-	&:hover::after {
-		transform: translateX(0.4rem);
-	}
-
-	&:hover .me-goal__title {
-		color: var(--me-color-fresh-strong);
+		content: none;
 	}
 }
 
@@ -393,6 +394,7 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 	color: inherit;
 	text-decoration: none;
 
+	// Roztažení odkazu přes celou buňku (TinyMCE nesmí obalovat blokové prvky)
 	&::after {
 		content: '';
 		inset: 0;
@@ -407,87 +409,241 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 		outline: none;
 
 		&::after {
-			outline: 3px solid var(--me-color-primary);
+			outline: 3px solid var(--me-color-white);
 			outline-offset: -3px;
 		}
 	}
 }
 
 .me-goal__title {
-	color: var(--me-color-primary);
+	color: var(--me-color-white);
 	font-size: var(--me-fs-22);
 	line-height: var(--me-lh-130);
-	transition: color 0.2s;
+	margin-top: var(--me-space-8);
 }
 
 .me-goal__text {
-	color: var(--me-color-text);
+	color: var(--me-color-footer-text);
 }
 
+// Dole: cena a za ní malá šipka (jako v předchozím řádkovém rozložení), zelená loga na primary 4,75:1
 .me-goal__price {
-	color: var(--me-color-primary);
+	align-items: center;
+	color: var(--me-color-white);
+	display: flex;
 	font-family: var(--me-font-heading);
 	font-size: var(--me-fs-20);
 	font-weight: 700;
+	gap: var(--me-space-12);
 	line-height: var(--me-lh-120);
-	margin: 0;
+	margin: auto 0 0;
+	padding-top: var(--me-space-8);
 	white-space: nowrap;
+
+	&::after {
+		background-color: var(--me-color-footer-brand);
+		content: '';
+		flex: none;
+		height: 2rem;
+		mask: me-glyph-url(arrow) center / contain no-repeat;
+		transition: transform 0.2s;
+		width: 2rem;
+	}
 }
 
-@container (width >= 640px) {
+.me-goal:hover .me-goal__price::after {
+	transform: translateX(0.4rem);
+}
+
+@container (width >= 840px) {
+	.me-goals__list {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
 	.me-goal {
-		align-items: center;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) 12rem;
-		padding-block: var(--me-space-24);
-	}
+		padding: var(--me-space-8) var(--me-space-32) 0;
 
-	.me-goal__price {
-		text-align: right;
+		&:first-child {
+			padding-left: 0;
+		}
+
+		&:last-child {
+			padding-right: 0;
+		}
+
+		& + & {
+			border-left: 1px solid var(--me-goals-line);
+		}
 	}
 }
 
-// ---------------------------------------------------------------- Fakta (výrazná hodnota + popis)
-// Typografický blok bez fotky a bez panelu: hodnota v Exo 2, pod ní věta.
+// ---------------------------------------------------------------- Fakta (B foto)
+// Markup: .me-facts__inner (grid) = h2 + .me-facts__media (fotka etikety se značkami 1 až 3) + ol.me-facts__list.
+// Značky jsou span s číslem nad fotkou (pozice v %), čísla bodů seznamu jsou CSS counter, takže číslo odpovídá značce.
+// Mobil: nadpis, fotka, seznam. Od šířky sloupce 800 px: vlevo nadpis a seznam, vpravo světlý panel s fotkou.
+$me-facts-wide: 800px;
+
+.me-facts__inner {
+	display: grid;
+	gap: var(--me-space-28);
+	grid-template-areas:
+		'title'
+		'media'
+		'list';
+	grid-template-columns: minmax(0, 1fr);
+}
+
 .me-facts__title {
 	color: var(--me-color-primary);
-	font-size: clamp(var(--me-fs-24), 3.2vw, var(--me-fs-32));
+	font-size: var(--me-fs-34);
+	grid-area: title;
+	line-height: var(--me-lh-110);
+}
+
+.me-facts__media {
+	background-color: var(--me-color-surface-fresh);
+	border-radius: var(--me-radius-sm);
+	box-sizing: border-box;
+	grid-area: media;
+	padding: var(--me-space-32) var(--me-space-20);
+}
+
+.me-facts__frame {
+	box-shadow: var(--me-shadow-lg);
+	margin-inline: auto;
+	max-width: 34.2rem;
+	position: relative;
+}
+
+.me-facts__img {
+	aspect-ratio: 1076 / 1200;
+	display: block;
+	height: auto;
+	object-fit: cover;
+	width: 100%;
+}
+
+.me-facts__mark {
+	align-items: center;
+	background-color: var(--me-color-primary);
+	border: 2px solid var(--me-color-white);
+	border-radius: 50%;
+	box-sizing: border-box;
+	color: var(--me-color-white);
+	display: flex;
+	font-family: var(--me-font-heading);
+	font-size: var(--me-fs-15);
+	font-weight: 700;
+	height: 2.8rem;
+	justify-content: center;
+	left: 8.4%;
+	line-height: 1;
+	margin: -1.4rem 0 0 -1.4rem;
+	position: absolute;
+	width: 2.8rem;
+}
+
+.me-facts__mark--1 {
+	top: 16.3%;
+}
+
+.me-facts__mark--2 {
+	top: 63.5%;
+}
+
+.me-facts__mark--3 {
+	top: 85.2%;
 }
 
 .me-facts__list {
-	display: grid;
-	gap: var(--me-space-24);
-	grid-template-columns: minmax(0, 1fr);
+	counter-reset: me-fact;
+	grid-area: list;
 	list-style: none;
-	margin: var(--me-space-24) 0 0;
+	margin: 0;
 	padding: 0;
 }
 
 .me-facts__item {
-	border-top: 3px solid var(--me-color-primary);
+	border-top: 1px solid var(--me-color-border);
+	box-sizing: border-box;
+	counter-increment: me-fact;
+	display: grid;
+	gap: 0 var(--me-space-16);
+	grid-template-columns: 2.8rem minmax(0, 1fr);
 	list-style: none;
 	margin: 0;
-	padding: var(--me-space-16) 0 0;
+	padding: var(--me-space-20) 0;
 
 	&::before {
-		content: none;
+		align-items: center;
+		background-color: var(--me-color-primary);
+		border-radius: 50%;
+		box-sizing: border-box;
+		color: var(--me-color-white);
+		content: counter(me-fact);
+		display: flex;
+		font-family: var(--me-font-heading);
+		font-size: var(--me-fs-15);
+		font-weight: 700;
+		grid-row: 1 / span 2;
+		height: 2.8rem;
+		justify-content: center;
+		line-height: 1;
+		width: 2.8rem;
 	}
 }
 
 .me-facts__value {
 	color: var(--me-color-primary);
-	font-size: var(--me-fs-28);
-	line-height: var(--me-lh-125);
+	font-size: var(--me-fs-24);
+	line-height: var(--me-lh-115);
 }
 
 .me-facts__text {
-	color: var(--me-color-muted);
+	color: var(--me-color-text);
+	font-size: var(--me-fs-17);
+	line-height: var(--me-lh-160);
 	margin-top: var(--me-space-8);
 }
 
-@container (width >= 640px) {
+@container (width >= #{$me-facts-wide}) {
+	.me-facts__inner {
+		column-gap: var(--me-space-64);
+		grid-template:
+			'title media' auto
+			'list media' 1fr / minmax(0, 1fr) clamp(32rem, 44cqi, 60rem);
+	}
+
+	.me-facts__title {
+		font-size: clamp(var(--me-fs-40), 3.8cqi, var(--me-fs-52));
+	}
+
+	.me-facts__media {
+		align-items: center;
+		display: flex;
+		padding: var(--me-space-24) 0;
+	}
+
+	.me-facts__frame {
+		max-width: 52rem;
+		width: 86.7%;
+	}
+
 	.me-facts__list {
-		gap: var(--me-space-32);
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		align-self: end;
+		margin-top: var(--me-space-40);
+	}
+
+	.me-facts__item {
+		padding: var(--me-space-28) 0;
+	}
+
+	.me-facts__value {
+		font-size: var(--me-fs-30);
+	}
+
+	.me-facts__text {
+		font-size: var(--me-fs-18);
 	}
 }
 
@@ -506,7 +662,7 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 .me-tile {
 	background-color: var(--me-color-white);
 	border: 1px solid var(--me-color-border);
-	border-radius: var(--me-radius-xl);
+	border-radius: var(--me-radius-sm);
 	box-sizing: border-box;
 	color: var(--me-color-text);
 	display: flex;
@@ -546,7 +702,7 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 
 	&:hover {
 		border-color: var(--me-color-fresh-strong);
-		box-shadow: var(--me-shadow-popup);
+		box-shadow: var(--me-shadow-md);
 		transform: translateY(-0.3rem);
 
 		&::after {
@@ -560,7 +716,7 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 	text-decoration: none;
 
 	&::after {
-		border-radius: var(--me-radius-xl);
+		border-radius: var(--me-radius-sm);
 		content: '';
 		inset: 0;
 		position: absolute;
@@ -674,7 +830,7 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 .me-cta__inner {
 	align-items: flex-start;
 	background-color: var(--me-color-primary);
-	border-radius: var(--me-radius-xl);
+	border-radius: var(--me-radius-sm);
 	color: var(--me-color-white);
 	display: flex;
 	flex-direction: column;
@@ -711,7 +867,7 @@ $me-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 .me-faq__item {
 	background-color: var(--me-color-white);
 	border: 1px solid var(--me-color-border);
-	border-radius: var(--me-radius-md);
+	border-radius: var(--me-radius-xs);
 	margin: 0 0 var(--me-space-10);
 	overflow: hidden;
 	transition: border-color 0.2s;

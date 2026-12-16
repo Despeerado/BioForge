@@ -14,12 +14,12 @@
 
 	// Stín formuláře byl modrý (rgba(27, 25, 57)), teď v odstínu primary
 	> div {
-		box-shadow: 0 0 30px var(--me-color-shadow-primary);
+		box-shadow: var(--me-shadow-up);
 	}
 
 	// Po scrollu je lišta přes celou šířku a stín nese kontejner
 	&[class*='--scrolled'] {
-		box-shadow: 0 0 30px var(--me-color-shadow-primary);
+		box-shadow: var(--me-shadow-up);
 	}
 
 	// Tlačítka Odmítnout, Souhlasím a Nastavení: sjednocené zaoblení s kartami a tlačítky e-shopu
@@ -44,7 +44,7 @@
 	width: auto;
 
 	> div {
-		border-radius: var(--me-radius-md);
+		border-radius: var(--me-radius-xs);
 		box-sizing: border-box;
 		display: grid;
 		gap: var(--me-space-6);

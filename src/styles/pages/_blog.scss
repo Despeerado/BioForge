@@ -56,7 +56,7 @@
 	&:hover,
 	&:focus-within {
 		border-color: var(--me-color-fresh-strong);
-		box-shadow: 0 4px 14px var(--me-color-shadow-primary);
+		box-shadow: var(--me-shadow-sm);
 	}
 
 	// Placeholder bez obrázku: plocha 4:3 na surface-fresh a ikona knihy (maska, jako me-glyph--book)
