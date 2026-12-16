@@ -98,8 +98,8 @@ export function attachCarouselControls(options: CarouselControlsOptions): Carous
 		const active = document.activeElement;
 		if (!prevDisabled) prev.disabled = false;
 		if (!nextDisabled) next.disabled = false;
-		if (prevDisabled && active === prev && !nextDisabled) next.focus();
-		if (nextDisabled && active === next && !prevDisabled) prev.focus();
+		if (prevDisabled && active === prev && !nextDisabled) next.focus({ preventScroll: true });
+		if (nextDisabled && active === next && !prevDisabled) prev.focus({ preventScroll: true });
 		prev.disabled = prevDisabled;
 		next.disabled = nextDisabled;
 	};

@@ -149,7 +149,7 @@
 		color: var(--me-color-text);
 		display: -webkit-box;
 		font-size: var(--me-fs-16);
-		line-height: var(--me-lh-155);
+		line-height: var(--me-lh-150);
 		overflow: hidden;
 
 		> :not(:first-child) {
@@ -191,7 +191,7 @@
 .type-posts-listing #content .itemsTotal {
 	color: var(--me-color-muted);
 	flex: 0 1 auto;
-	font-size: var(--me-fs-15);
+	font-size: var(--me-fs-16);
 
 	strong {
 		color: var(--me-color-text);
@@ -258,7 +258,7 @@
 	time {
 		color: var(--me-color-muted);
 		display: block;
-		font-size: var(--me-fs-15);
+		font-size: var(--me-fs-16);
 		margin-bottom: var(--me-space-24);
 	}
 
@@ -347,7 +347,7 @@
 	color: var(--me-color-muted);
 	display: flex;
 	flex-wrap: wrap;
-	font-size: var(--me-fs-15);
+	font-size: var(--me-fs-16);
 	gap: var(--me-space-4) var(--me-space-12);
 	margin: 0 0 var(--me-space-24);
 
@@ -444,7 +444,7 @@
 	font-family: var(--me-font-heading);
 	font-size: var(--me-fs-24);
 	font-weight: 700;
-	line-height: var(--me-lh-125);
+	line-height: var(--me-lh-120);
 	margin: 0 0 var(--me-space-20);
 	text-transform: none;
 }

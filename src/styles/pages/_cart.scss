@@ -42,7 +42,7 @@
 		font-size: var(--me-fs-20);
 		font-weight: 700;
 		letter-spacing: 0;
-		line-height: var(--me-lh-125);
+		line-height: var(--me-lh-120);
 		margin: 0 0 var(--me-cart-gap);
 		text-transform: none;
 	}
@@ -81,7 +81,7 @@
 		h2 {
 			color: var(--me-color-primary);
 			font-family: var(--me-font-heading);
-			font-size: var(--me-fs-22);
+			font-size: var(--me-fs-24);
 			font-weight: 700;
 			line-height: var(--me-lh-130);
 			margin: 0 0 var(--me-space-12);
@@ -374,7 +374,7 @@
 				font-weight: 700;
 				gap: var(--me-space-10);
 				height: auto;
-				line-height: var(--me-lh-125);
+				line-height: var(--me-lh-120);
 				min-height: 6rem;
 				padding: var(--me-space-12) var(--me-space-16);
 				text-decoration: none;
@@ -788,7 +788,7 @@
 			font-size: var(--me-fs-16);
 			font-weight: 700;
 			height: auto;
-			line-height: var(--me-lh-125);
+			line-height: var(--me-lh-120);
 			margin: 0;
 			min-height: var(--me-cart-control);
 			text-align: center;
@@ -825,7 +825,7 @@
 
 			.order-button-suffix {
 				flex-basis: 100%;
-				font-size: var(--me-fs-13);
+				font-size: var(--me-fs-14);
 				line-height: var(--me-lh-130);
 				font-weight: 400;
 				text-transform: none;
@@ -861,7 +861,7 @@
 		border-radius: var(--me-cart-radius);
 		color: var(--me-color-primary);
 		cursor: pointer;
-		font-size: var(--me-fs-15);
+		font-size: var(--me-fs-16);
 		font-weight: 700;
 		line-height: var(--me-lh-140);
 		margin-bottom: var(--me-space-20);
@@ -991,7 +991,7 @@
 		font-size: var(--me-fs-20);
 		font-weight: 700;
 		letter-spacing: 0;
-		line-height: var(--me-lh-125);
+		line-height: var(--me-lh-120);
 		align-items: center;
 		display: flex;
 		margin: 0 0 var(--me-space-20);
@@ -1183,7 +1183,7 @@
 		color: var(--me-color-text);
 		cursor: pointer;
 		display: inline-block;
-		font-size: var(--me-fs-15);
+		font-size: var(--me-fs-16);
 		line-height: var(--me-lh-150);
 		min-height: 2.4rem;
 		padding: 0 0 0 3.6rem;

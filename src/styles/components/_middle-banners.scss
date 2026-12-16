@@ -62,7 +62,7 @@
 		display: none; // pod 768 px jen nadpis a tlačítko
 		font-family: var(--me-font-body);
 		font-size: var(--me-fs-16);
-		line-height: var(--me-lh-145);
+		line-height: var(--me-lh-150);
 		margin: 0;
 		max-width: 52ch;
 		overflow: hidden;
@@ -76,7 +76,7 @@
 		color: var(--me-color-primary);
 		display: inline-flex;
 		font-family: var(--me-font-body);
-		font-size: var(--me-fs-15);
+		font-size: var(--me-fs-16);
 		font-weight: 600;
 		line-height: var(--me-lh-120);
 		margin-top: var(--me-space-4);
@@ -106,7 +106,7 @@
 	// od 1024 px nadpis 28 px, od 1200 px i popis (2 řádky)
 	@include bp.up(md) {
 		.extended-banner-title {
-			font-size: var(--me-fs-22);
+			font-size: var(--me-fs-24);
 		}
 	}
 

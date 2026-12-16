@@ -64,7 +64,7 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 		color: var(--me-color-text);
 		font-size: var(--me-fs-16);
 		grid-row: 2;
-		line-height: var(--me-lh-155);
+		line-height: var(--me-lh-150);
 		max-width: none;
 		padding: 0 var(--me-cat-hero-pad) var(--me-cat-hero-pad);
 
@@ -585,7 +585,7 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 	font-family: var(--me-font-heading);
 	font-size: var(--me-fs-24);
 	font-weight: 700;
-	line-height: var(--me-lh-125);
+	line-height: var(--me-lh-120);
 	margin: 0 0 var(--me-space-20);
 
 	.highlight {
@@ -658,7 +658,7 @@ $cat-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 .type-search .search-products-heading {
 	color: var(--me-color-primary);
 	font-family: var(--me-font-heading);
-	font-size: var(--me-fs-22);
+	font-size: var(--me-fs-24);
 	font-weight: 700;
 	margin: 0 0 var(--me-space-16);
 	text-transform: none;

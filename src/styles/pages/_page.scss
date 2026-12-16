@@ -33,7 +33,7 @@ $me-prose: '.type-page #content .pageArticleDetail', '.type-post #content .news-
 
 #{$me-prose} {
 	font-size: var(--me-fs-18);
-	line-height: var(--me-lh-170);
+	line-height: var(--me-lh-160);
 	overflow-wrap: anywhere;
 
 	p,
@@ -42,7 +42,7 @@ $me-prose: '.type-page #content .pageArticleDetail', '.type-post #content .news-
 	blockquote,
 	table {
 		font-size: var(--me-fs-18);
-		line-height: var(--me-lh-170);
+		line-height: var(--me-lh-160);
 		margin: 0 0 var(--me-space-20);
 	}
 
@@ -52,7 +52,7 @@ $me-prose: '.type-page #content .pageArticleDetail', '.type-post #content .news-
 		font-family: var(--me-font-heading);
 		font-weight: 700;
 		letter-spacing: 0;
-		line-height: var(--me-lh-125);
+		line-height: var(--me-lh-120);
 		text-transform: none;
 	}
 
@@ -129,7 +129,7 @@ $me-prose: '.type-page #content .pageArticleDetail', '.type-post #content .news-
 		border-spacing: 0;
 		display: block;
 		font-size: var(--me-fs-16);
-		line-height: var(--me-lh-145);
+		line-height: var(--me-lh-150);
 		max-width: 100%;
 		overflow-x: auto;
 		width: max-content;
@@ -208,7 +208,7 @@ $me-prose: '.type-page #content .pageArticleDetail', '.type-post #content .news-
 	label {
 		color: var(--me-color-text);
 		display: block;
-		font-size: var(--me-fs-15);
+		font-size: var(--me-fs-16);
 		font-weight: 600;
 		line-height: var(--me-lh-130);
 		margin: 0 0 var(--me-space-6);
@@ -311,7 +311,7 @@ $me-prose: '.type-page #content .pageArticleDetail', '.type-post #content .news-
 	.alternative-links {
 		display: flex;
 		flex-wrap: wrap;
-		font-size: var(--me-fs-15);
+		font-size: var(--me-fs-16);
 		gap: var(--me-space-8) var(--me-space-24);
 		margin: var(--me-space-20) 0 0;
 
@@ -356,7 +356,7 @@ $me-prose: '.type-page #content .pageArticleDetail', '.type-post #content .news-
 	> p {
 		color: var(--me-color-muted);
 		font-size: var(--me-fs-16);
-		line-height: var(--me-lh-155);
+		line-height: var(--me-lh-150);
 		margin: 0 0 var(--me-space-16);
 		text-align: center;
 	}

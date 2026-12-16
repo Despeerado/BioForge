@@ -21,7 +21,7 @@ $cart-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 	display: inline-flex;
 	flex-direction: column;
 	font-family: var(--me-font-body);
-	font-size: var(--me-fs-13);
+	font-size: var(--me-fs-14);
 	font-weight: 600;
 	gap: var(--me-space-2);
 	justify-content: center;
@@ -130,7 +130,7 @@ $cart-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 #header .navigation-buttons a.btn.cart-count {
 	.cart-price {
 		font-family: inherit;
-		font-size: var(--me-fs-13);
+		font-size: var(--me-fs-14);
 		font-weight: 700;
 		margin: 0;
 		order: 3;

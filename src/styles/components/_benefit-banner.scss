@@ -16,7 +16,7 @@ $benefits-two-columns: 520px;
 	font-size: var(--me-fs-16);
 	gap: var(--me-space-20) var(--me-space-24);
 	grid-template-columns: minmax(0, 1fr);
-	line-height: var(--me-lh-155);
+	line-height: var(--me-lh-150);
 	margin-block: var(--me-space-32);
 }
 
@@ -65,13 +65,13 @@ $benefits-two-columns: 520px;
 	font-family: var(--me-font-heading);
 	font-size: var(--me-fs-16);
 	font-weight: 700;
-	line-height: var(--me-lh-125);
+	line-height: var(--me-lh-120);
 }
 
 .content-wrapper .benefitBanner__data {
 	color: var(--me-color-muted);
 	font-size: var(--me-fs-16);
-	line-height: var(--me-lh-155);
+	line-height: var(--me-lh-150);
 }
 
 @include bp.up($benefits-two-columns) {

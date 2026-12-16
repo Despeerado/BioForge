@@ -160,7 +160,7 @@ $search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
 		border-radius: var(--me-form-radius);
 		color: var(--me-color-text);
 		display: flex;
-		font-size: var(--me-fs-15);
+		font-size: var(--me-fs-16);
 		gap: var(--me-space-12);
 		line-height: var(--me-lh-130);
 		min-height: 4.4rem;
@@ -281,14 +281,14 @@ $search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
 	.search-whisperer .p-name {
 		color: var(--me-color-text);
 		display: block;
-		font-size: var(--me-fs-15);
+		font-size: var(--me-fs-16);
 		font-weight: 600;
 		line-height: var(--me-lh-130);
 	}
 
 	.search-whisperer .p-availability {
 		display: block;
-		font-size: var(--me-fs-13);
+		font-size: var(--me-fs-14);
 		margin-top: var(--me-space-2);
 	}
 
@@ -335,7 +335,7 @@ $search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
 		border-top: 1px solid var(--me-color-border);
 		color: var(--me-color-primary);
 		display: flex;
-		font-size: var(--me-fs-15);
+		font-size: var(--me-fs-16);
 		font-weight: 700;
 		justify-content: center;
 		margin-top: var(--me-space-6);

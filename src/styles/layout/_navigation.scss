@@ -83,7 +83,7 @@
 		color: var(--me-color-primary);
 		font-size: var(--me-fs-16);
 		font-weight: 600;
-		line-height: var(--me-lh-125);
+		line-height: var(--me-lh-120);
 	}
 
 	#navigation .navigation-in > ul > li > a b {
@@ -126,7 +126,7 @@
 	#navigation .navigation-in ul.menu-level-2 li > div > a,
 	#navigation .navigation-in ul.menu-level-2 li > a:not([aria-hidden='true']) {
 		color: var(--me-color-text);
-		font-size: var(--me-fs-15);
+		font-size: var(--me-fs-16);
 		font-weight: 500;
 		padding-inline: 3.6rem var(--me-space-20);
 	}
@@ -139,7 +139,7 @@
 	// Přihlášení pod kategoriemi
 	#navigation .navigation-in > ul:not(.menu-level-1) li > a {
 		color: var(--me-color-primary);
-		font-size: var(--me-fs-15);
+		font-size: var(--me-fs-16);
 		font-weight: 500;
 		padding-inline: var(--me-space-20);
 	}
@@ -165,7 +165,7 @@
 		background-color: transparent;
 		font-family: var(--me-font-body);
 		font-size: var(--me-fs-16);
-		line-height: var(--me-lh-125);
+		line-height: var(--me-lh-120);
 	}
 
 	#navigation .navigation-in > ul {
@@ -320,7 +320,7 @@
 		box-sizing: border-box;
 		color: var(--me-color-text);
 		display: block;
-		font-size: var(--me-fs-15);
+		font-size: var(--me-fs-16);
 		font-weight: 500;
 		line-height: var(--me-lh-130);
 		padding: var(--me-space-10) var(--me-space-14);
@@ -411,7 +411,7 @@
 	.navigation-wrapper .menu-helper > ul > li > a,
 	.navigation-wrapper .menu-helper .menu-level-2 a {
 		border-radius: var(--me-radius-sm);
-		font-size: var(--me-fs-15);
+		font-size: var(--me-fs-16);
 		padding: 1.1rem var(--me-space-14);
 		text-decoration: none;
 	}
@@ -446,7 +446,7 @@
 
 @include bp.between(md, xl) {
 	#navigation {
-		--me-nav-font: var(--me-fs-15);
+		--me-nav-font: var(--me-fs-16);
 		--me-nav-pad: 1.5rem;
 	}
 }
@@ -544,12 +544,12 @@
 		font-family: var(--me-font-heading);
 		font-size: var(--me-fs-24);
 		font-weight: 700;
-		line-height: var(--me-lh-115);
+		line-height: var(--me-lh-110);
 	}
 
 	.me-mega-promo__text {
 		color: var(--me-brand-gradient-muted);
-		font-size: var(--me-fs-15);
+		font-size: var(--me-fs-16);
 		line-height: var(--me-lh-140);
 	}
 
@@ -559,7 +559,7 @@
 		border-radius: var(--me-radius-pill);
 		color: var(--me-color-primary);
 		display: inline-flex;
-		font-size: var(--me-fs-15);
+		font-size: var(--me-fs-16);
 		font-weight: 700;
 		justify-self: start;
 		margin-top: var(--me-space-6);

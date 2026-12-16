@@ -61,9 +61,9 @@
 	}
 
 	.siteCookies__text {
-		font-size: var(--me-fs-13);
+		font-size: var(--me-fs-14);
 		grid-column: 1 / -1;
-		line-height: var(--me-lh-135);
+		line-height: var(--me-lh-140);
 		margin: 0 0 var(--me-space-2);
 	}
 
@@ -164,7 +164,7 @@
 		}
 
 		.siteCookies__text {
-			font-size: var(--me-fs-15);
+			font-size: var(--me-fs-16);
 			margin-bottom: var(--me-space-8);
 		}
 	}
@@ -212,13 +212,13 @@ html:has([data-testid='cookiesPopup']) {
 
 		.siteCookies__text {
 			font-size: var(--me-fs-12);
-			line-height: var(--me-lh-125);
+			line-height: var(--me-lh-120);
 			margin: 0;
 		}
 
 		.siteCookies__links button,
 		.siteCookies__button {
-			font-size: var(--me-fs-13);
+			font-size: var(--me-fs-14);
 		}
 	}
 }
