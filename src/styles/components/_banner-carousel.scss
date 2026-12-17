@@ -1,5 +1,5 @@
 // Karusel bannerů na úvodní stránce (Embla, src/components/banner-carousel.ts).
-// Karty na výšku 2:3 s pevnou velikostí (mobil 280 x 420, od 768 px 380 x 570), zaoblení 10 px jako karty produktů.
+// Karty na výšku 2:3 s pevnou velikostí (mobil 280 x 420, od 768 px 320 x 480), zaoblení 10 px jako karty produktů.
 // Karusel je přes celou šířku okna: dráha slidů sahá k oběma okrajům, ale první slide (a po doběhnutí
 // i poslední) leží na hraně kontejneru, tedy pod logem. Odsazení dráhy je --me-container-edge (procenta
 // odkazují na plnou šířku obalu). Šířka okna se nepoužívá, proto stránka nezíská vodorovný posuvník.
@@ -40,7 +40,7 @@ $dots-height: 4rem; // rezerva pod karuselem: 12 px odsazení + 24 px tečka + 4
 
 	@include bp.up(md) {
 		--bc-gap: var(--me-space-20);
-		--bc-slide-width: 38rem;
+		--bc-slide-width: 32rem;
 	}
 }
 
@@ -101,7 +101,7 @@ $dots-height: 4rem; // rezerva pod karuselem: 12 px odsazení + 24 px tečka + 4
 				display: block;
 				height: 100%;
 
-				@include mb.extended-texts;
+				@include mb.extended-texts(top);
 			}
 		}
 
@@ -142,8 +142,8 @@ $dots-height: 4rem; // rezerva pod karuselem: 12 px odsazení + 24 px tečka + 4
 			display: block;
 			height: 100%;
 
-			// Rozšířené texty (nadpis, popis, tlačítko) stejně jako u středních bannerů; zatím prázdné (extended-empty)
-			@include mb.extended-texts;
+			// Texty a tlačítko z adminu (rozšířené texty banneru) nahoře na volné stěně pozadí, produkt je ve spodní části obrázku
+			@include mb.extended-texts(top);
 		}
 
 		img {

@@ -1,6 +1,6 @@
 // Sekce Blog na úvodní stránce (Embla, src/components/blog-carousel.ts): karusel posledních článků.
 // Region je kontejner (container-type), počet viditelných karet se řídí jeho šířkou, ne oknem:
-// do 479 px jedna karta a kus další, od 480 px dvě, od 640 px tři, od 960 px čtyři.
+// do 479 px jedna karta a kus další, od 480 px dvě, od 640 px tři, od 880 px čtyři, od 1140 px pět.
 // Region je přes celou šířku obalu (jako produktové karusely): hlavička i dráha si odsazení na hranu obsahu
 // berou samy (--bc-edge v cqw), takže karty při tažení zajíždějí až k okraji okna. Šipky jsou ze sdíleného mixinu.
 
@@ -63,9 +63,13 @@
 			--bc-card: calc((var(--bc-inner) - 2 * var(--bc-gap)) / 3);
 		}
 
-		@container (width >= 960px) {
+		@container (width >= 880px) {
 			--bc-gap: var(--me-space-24);
 			--bc-card: calc((var(--bc-inner) - 3 * var(--bc-gap)) / 4);
+		}
+
+		@container (width >= 1140px) {
+			--bc-card: calc((var(--bc-inner) - 4 * var(--bc-gap)) / 5);
 		}
 	}
 

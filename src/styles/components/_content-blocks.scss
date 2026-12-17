@@ -584,13 +584,19 @@ $me-facts-wide: 800px;
 		display: flex;
 		font-family: var(--me-font-heading);
 		font-size: var(--me-fs-16);
+		align-self: center; // číslo na středu řádku s nadpisem bodu
 		font-weight: 700;
-		grid-row: 1 / span 2;
+		grid-row: 1;
 		height: 2.8rem;
 		justify-content: center;
 		line-height: 1;
 		width: 2.8rem;
 	}
+}
+
+.me-facts__value,
+.me-facts__text {
+	grid-column: 2;
 }
 
 .me-facts__value {
@@ -608,6 +614,7 @@ $me-facts-wide: 800px;
 
 @container (width >= #{$me-facts-wide}) {
 	.me-facts__inner {
+		align-items: start;
 		column-gap: var(--me-space-64);
 		grid-template:
 			'title media' auto
@@ -629,9 +636,10 @@ $me-facts-wide: 800px;
 		width: 86.7%;
 	}
 
+	// Seznam navazuje na nadpis (dřív align-self: end ho odsunul ke spodní hraně fotky)
 	.me-facts__list {
-		align-self: end;
-		margin-top: var(--me-space-40);
+		align-self: start;
+		margin-top: var(--me-space-8);
 	}
 
 	.me-facts__item {

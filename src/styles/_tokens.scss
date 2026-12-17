@@ -173,7 +173,6 @@
 	--me-detail-amount: 4.4rem; // šířka pole množství
 	--me-detail-step: 4.4rem; // šířka tlačítek plus a mínus (cílová plocha 44 px)
 	--me-detail-radius: var(--me-radius-xs);
-	--me-detail-panel-pad: var(--me-space-24);
 	--me-detail-control-max: 44rem; // nejširší ovládací prvky panelu (varianta, množství + košík + srdce)
 	--me-detail-link-height: 4.4rem; // odkazy Možnosti doručení a Zeptat se (cílová plocha)
 
@@ -216,12 +215,9 @@
 	--me-card-image-pad: 10%; // vnitřní odsazení obrázku (object-fit: contain)
 	--me-card-gap-x: var(--me-space-20); // vodorovná mezera mezi kartami (vertikální je větší)
 	--me-card-gap-y: 3.6rem;
-	--me-card-shadow-hover: var(--me-shadow-lg);
-	--me-card-lift: -0.3rem;
-	--me-card-zoom: 1.04;
 	--me-card-transition: 0.25s ease-out;
 	--me-card-name-size: var(--me-fs-16);
-	--me-card-name-line: var(--me-lh-130); // název má vždy výšku 2 řádků
+	--me-card-name-line: var(--me-lh-130); // název nejvýš na 2 řádky
 	--me-card-control: 4.4rem; // kruhové tlačítko Do košíku / Detail (cílová plocha)
 	--me-card-control-bg: var(--me-color-fresh-strong); // bílá ikona 5,1:1
 	--me-card-control-bg-hover: var(--me-color-primary);
@@ -297,9 +293,22 @@
 	--me-form-card-width-wide: 60rem; // registrace
 }
 
-// Mezera mezi sekcemi titulní strany na mobilu (src/styles/pages/_index.scss): karusely, bannery, blog, uvítací pás, patička
+// Mezera mezi sekcemi titulní strany (src/styles/pages/_index.scss): karusely, bannery, výhody, blog, uvítací pás.
+// Mobil 32 px, od 768 px 40 px, od 1200 px 48 px
 :root {
 	--me-home-gap: var(--me-space-32);
+}
+
+@include bp.up(md) {
+	:root {
+		--me-home-gap: var(--me-space-40);
+	}
+}
+
+@include bp.up(xl) {
+	:root {
+		--me-home-gap: var(--me-space-48);
+	}
 }
 
 // Střední bannery a rozšířené texty bannerů (src/styles/components/_middle-banners.scss, sdílí karusel bannerů)
@@ -313,6 +322,9 @@
 	// Přechod pod text: tmavá z loga (#162420), dole 92 %, ve výšce textu aspoň 72 %. Bílý text na nejsvětlejším
 	// možném obrázku (čistě bílém) má pod přechodem 6,2:1 (nad 4,5:1), nad 72 % je kontrast jen vyšší
 	--me-banner-scrim: linear-gradient(to top, rgb(22 36 32 / 92%) 0%, rgb(22 36 32 / 72%) 60%, rgb(22 36 32 / 0%) 100%);
+
+	// Úvodní karusel: pozadí je tmavá plochá barva, nahoře jen jemné ztmavení pro jistotu kontrastu textu
+	--me-banner-scrim-top: linear-gradient(to bottom, rgb(0 0 0 / 28%) 0%, rgb(0 0 0 / 0%) 100%);
 }
 
 @include bp.up(md) {

@@ -7,6 +7,11 @@
 // Šířka mimo škálu breakpointů: do 400 px včetně (proto 401 px) se zmenšuje ovládání množství.
 $detail-narrow: 401px;
 
+// Odstup obsahu od drobečkové navigace (bez něj nadpis a galerie leží přímo na její lince)
+.type-detail .p-detail-inner {
+	margin-top: var(--me-detail-gap-24); // na lg je .p-detail-inner kontejnerem štítků v rohu fotky, padding by je posunul nad ni
+}
+
 // Hlavička: nadpis, štítky, kód
 .type-detail .p-detail-inner-header {
 	margin-bottom: var(--me-detail-gap-8);
@@ -41,30 +46,49 @@ $detail-narrow: 401px;
 }
 
 .type-detail .p-detail .p-detail-info {
-	margin-bottom: var(--me-detail-gap-16);
+	margin: 0;
 	padding: 0;
 
+	// Štítky pod sebou, každý na šířku svého textu
 	.flags {
+		align-items: flex-start;
+		display: flex;
+		flex-direction: column;
+		gap: var(--me-detail-gap-4);
 		margin: 0;
 		padding: 0;
+	}
+
+	.flag {
+		margin: 0;
 	}
 }
 
 // Sloupce řádku bez bočního paddingu Bootstrapu, odsazení dává kontejner, panel si nese vlastní
 .type-detail .p-detail .product-top {
 	margin-inline: 0;
+	position: relative;
+
+	// Štítky (sloupec s .p-detail-info před galerií) leží v levém horním rohu fotky, mimo tok řádku
+	> .col-xs-12:has(> .p-detail-info) {
+		left: var(--me-detail-gap-24);
+		position: absolute;
+		top: var(--me-detail-gap-24);
+		width: auto;
+		z-index: 1;
+	}
 
 	> [class*='col-'] {
 		padding-inline: 0;
 	}
 }
 
-// Obrázek: plocha surface, placeholder se nemá tvářit jako díra
+// Obrázek: čtverec jako fotky produktů (při 4:3 zůstávaly po stranách pruhy plochy), bez rámečku.
+// Plocha surface je vidět jen bez fotky, placeholder se nemá tvářit jako díra.
 .type-detail .p-detail .p-image {
 	align-items: center;
-	aspect-ratio: 4 / 3;
+	aspect-ratio: 1;
 	background-color: var(--me-color-surface);
-	border: 1px solid var(--me-color-border);
 	border-radius: var(--me-detail-radius);
 	display: flex;
 	justify-content: center;
@@ -587,37 +611,56 @@ $detail-narrow: 401px;
 	}
 }
 
-// Desktop: informační sloupec jako panel
+// Desktop: galerie a informační sloupec vedle sebe
 @include bp.up(lg) {
 	.type-detail .p-detail-inner-header h1 {
 		font-size: var(--me-fs-32);
 	}
 
-	// Řádek přechází na flex, sloupce bez bočního paddingu Bootstrapu (panel si nese vlastní)
-	.type-detail .p-detail .product-top {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
+	// Mřížka: galerie vlevo přes oba řádky, vpravo nadpis a pod ním informační panel. Nadpis je v DOM nad formulářem
+	// (sourozenec .pr-action), proto formulář a řádek .product-top mizí z rozložení (display: contents) a jejich
+	// sloupce se řadí přímo do mřížky. Bez JS i pod lg zůstává nadpis nad galerií v pořadí DOM.
+	.type-detail .p-detail-inner {
+		column-gap: calc(2 * var(--me-detail-gap-16));
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-rows: auto 1fr;
+		position: relative; // kontejner pro štítky v rohu fotky (.product-top už box nemá)
 
-		&::before,
-		&::after {
-			content: none;
+		> .pr-action,
+		.product-top {
+			display: contents;
 		}
+
+		// Obaly mikrodat nabídky (jen meta a link) by se staly prázdnými položkami mřížky a přidaly řádek
+		> .pr-action > span[itemprop='offers'] {
+			display: none;
+		}
+	}
+
+	.type-detail .p-detail-inner-header {
+		grid-column: 2;
+		grid-row: 1;
 	}
 
 	.type-detail .p-detail .p-image-wrapper,
 	.type-detail .p-detail .product-top .p-info-wrapper {
 		float: none;
 		padding-inline: 0;
-		width: calc(50% - var(--me-detail-gap-16));
+		width: auto;
 	}
 
+	.type-detail .p-detail .p-image-wrapper {
+		grid-column: 1;
+		grid-row: 1 / span 2;
+	}
+
+	// Informační sloupec bez rámečku a plochy, pod nadpisem
 	.type-detail .p-detail .product-top .p-info-wrapper {
-		align-self: flex-start;
-		background-color: var(--me-color-white);
-		border: 1px solid var(--me-color-border);
-		border-radius: var(--me-detail-radius);
-		padding: var(--me-detail-panel-pad);
+		align-self: start;
+		grid-column: 2;
+		grid-row: 2;
+		padding: 0;
 	}
 }
 

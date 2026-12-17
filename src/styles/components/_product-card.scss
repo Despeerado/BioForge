@@ -60,6 +60,7 @@ $icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 			box-sizing: border-box;
 			height: 100%;
 			inset: 0;
+			mix-blend-mode: darken; // světlé pozadí fotky splyne s plochou karty i po jejím ztmavení při najetí
 			object-fit: contain;
 			padding: var(--me-card-image-pad);
 			position: absolute;
@@ -149,8 +150,8 @@ $icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 		position: static;
 	}
 
-	// Název: nadpisové písmo, vždy výška dvou řádků, aby cena a tlačítko v řadě ležely na stejné úrovni.
-	// Odkaz se přes ::after roztáhne přes celou kartu (ovládací prvky mají vyšší z-index).
+	// Název: nadpisové písmo, nejvýš dva řádky. Dostupnost leží hned pod ním; cenu a tlačítko na stejnou úroveň
+	// v řadě dorovná .p-in-in (flex 1), volné místo je tedy nad cenou, ne pod krátkým názvem. Odkaz se přes ::after roztáhne přes celou kartu (ovládací prvky mají vyšší z-index).
 	.name {
 		color: var(--me-color-text);
 		display: block;
@@ -158,8 +159,8 @@ $icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 		font-size: var(--me-card-name-size);
 		font-weight: 600;
 		line-height: var(--me-card-name-line);
+		height: auto; // Classic dává názvu pevnou výšku dvou řádků
 		margin: 0;
-		min-height: calc(2em * var(--me-card-name-line));
 		position: static;
 		text-decoration: none;
 
@@ -233,7 +234,7 @@ $icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 		display: none;
 	}
 
-	// Spodní řádek: cena vlevo, kulaté tlačítko vpravo. Název má pevnou výšku, takže řádek leží v řadě stejně.
+	// Spodní řádek: cena vlevo, kulaté tlačítko vpravo. Leží na spodku karty (.p-in-in roste), takže je v řadě stejně.
 	.p-bottom {
 		border: 0;
 		margin: var(--me-space-12) 0 0;
@@ -391,43 +392,21 @@ $icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 	}
 }
 
-// Hover jen na zařízeních s ukazatelem. Pohyb (zdvih karty, zvětšení obrázku) jen bez prefers-reduced-motion,
-// změna plochy a stínu zůstává. Přechody do data-me-ready vypíná base/_preload.scss.
+// Hover jen na zařízeních s ukazatelem: plocha obrázku lehce ztmavne, karta se nehýbe a obrázek se nezvětšuje.
+// Přechody do data-me-ready vypíná base/_preload.scss.
 @media (hover: hover) {
 	.products-block > .product > .p {
 		a.image {
-			transition:
-				background-color var(--me-card-transition),
-				box-shadow var(--me-card-transition);
+			transition: background-color var(--me-card-transition);
 		}
 
 		&:hover a.image {
 			background-color: var(--me-card-surface-hover);
-			box-shadow: var(--me-card-shadow-hover);
-		}
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		.products-block > .product > .p {
-			transition: transform var(--me-card-transition);
-
-			a.image img {
-				transition: transform var(--me-card-transition);
-			}
-
-			&:hover {
-				transform: translateY(var(--me-card-lift));
-
-				a.image img {
-					transform: scale(var(--me-card-zoom));
-				}
-			}
 		}
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.products-block > .product > .p,
 	.products-block > .product > .p a.image,
 	.products-block > .product > .p .p-tools .btn {
 		transition: none;
@@ -449,4 +428,9 @@ $icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 		border-color: var(--me-color-primary);
 		color: var(--me-color-white);
 	}
+}
+
+// Detail: bez šipky, kterou Classic kreslí písmem ikon na ::before
+.type-detail .btn.add-to-cart-button::before {
+	content: none;
 }

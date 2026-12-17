@@ -9,8 +9,11 @@
 
 // Rozšířené texty přes obrázek. Vkládá se do odkazu banneru (rodič má position: relative a overflow: hidden).
 // Text vlevo dole na tmavém přechodu (--me-banner-scrim), popis jen od 768 px. Tlačítko je span uvnitř odkazu,
-// proto nenese vlastní odkaz, celá karta je jeden cíl.
-@mixin extended-texts {
+// proto nenese vlastní odkaz, celá karta je jeden cíl. $position: top dá nadpis a popis nahoru a tlačítko dolů
+// (úvodní karusel: plochá barva, produkt vyčnívá vpravo dole).
+@mixin extended-texts($position: bottom) {
+	$top: $position == top;
+
 	.extended-banner-texts {
 		align-items: flex-start;
 		background-image: var(--me-banner-scrim);
@@ -27,6 +30,14 @@
 		position: absolute;
 		text-align: left;
 		width: 100%;
+
+		// Nadpis a popis nahoře, tlačítko dole vlevo; produkt v obrázku vyčnívá přes pravý dolní roh
+		@if $top {
+			background-image: var(--me-banner-scrim-top);
+			height: 100%;
+			inset: 0;
+			justify-content: flex-start;
+		}
 	}
 
 	// Shoptet staví všechny tři texty absolutně (bílé pozadí 90 %, padding 5 px, pevné posuny): vrací se do toku
@@ -86,6 +97,10 @@
 		transition:
 			background-color 0.2s,
 			color 0.2s;
+
+		@if $top {
+			margin-top: auto;
+		}
 	}
 
 	// Prázdné texty (Shoptet přidává třídu extended-empty): žádný přechod ani prázdné tlačítko

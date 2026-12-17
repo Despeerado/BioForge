@@ -1,5 +1,5 @@
-// Titulní strana (body.type-index), mobil: jednotná mezera mezi sekcemi (--me-home-gap). Shoptet dává nadpisům skupin
-// 57 px nahoře a uvítacímu pásu 38 px okraj i padding, bannery se lepily na karty nad sebou. Desktop beze změny.
+// Titulní strana (body.type-index): jednotná mezera mezi sekcemi (--me-home-gap). Shoptet dává nadpisům skupin
+// 57 px nahoře a uvítacímu pásu 38 px okraj i padding, bannery se na mobilu lepily na karty nad sebou.
 @use '../base/breakpoints' as bp;
 
 @include bp.down(md) {
@@ -55,5 +55,59 @@
 		.welcome .me-faq {
 			max-width: none;
 		}
+	}
+}
+
+// Od 768 px: stejná mezera mezi sekcemi (dřív 57 až 110 px podle dvojice sekcí). Svislé okraje sousedních bloků
+// se slučují, proto mají horní i spodní okraj stejnou hodnotu.
+// Karusel bannerů: pod řadou teček nic navíc (Shoptet 20 px padding a 20 px okraj), mezeru dává další sekce
+.type-index .homepage-box.before-carousel {
+	margin-bottom: 0;
+	padding-bottom: 0;
+}
+
+@include bp.up(md) {
+	/* stylelint-disable-next-line selector-class-pattern -- třída Shoptetu (camelCase) */
+	.type-index .content-wrapper .benefitBanner,
+	.type-index .content-wrapper-in > .content > .me-blog {
+		margin-block: var(--me-home-gap);
+	}
+
+	.type-index .content-wrapper-in > .content > .homepage-group-title {
+		margin-top: var(--me-home-gap);
+	}
+
+	.type-index .middle-banners-wrapper {
+		margin-block: var(--me-home-gap) 0;
+		padding-block: 0;
+	}
+
+	// Uvítací pás (linka nahoře): okraj předchozí sekce se s ním neslučuje, mezeru nad linkou dává jen ona
+	.type-index .homepage-box.welcome-wrapper {
+		margin-block: 0;
+		padding-block: var(--me-home-gap);
+	}
+}
+
+// Úvod pásu: nativní nadpis obchodu (div.h1, pole v adminu) a první odstavec popisu titulní strany.
+// Bez stylu působily jako nedokončený text (tenký nadpis Classicu, drobné písmo), teď jako úvod sekce.
+.type-index .homepage-box.welcome-wrapper .welcome {
+	> .h1 {
+		color: var(--me-color-primary);
+		font-family: var(--me-font-heading);
+		font-size: clamp(var(--me-fs-24), 2.4vw, var(--me-fs-32));
+		font-weight: 700;
+		line-height: var(--me-lh-120);
+		margin: 0 0 var(--me-space-8);
+		text-align: start;
+		text-transform: none;
+	}
+
+	> .h1 + div > p:first-child {
+		color: var(--me-color-muted);
+		font-size: var(--me-fs-18);
+		line-height: var(--me-lh-150);
+		margin: 0 0 var(--me-space-24);
+		max-width: 72ch;
 	}
 }

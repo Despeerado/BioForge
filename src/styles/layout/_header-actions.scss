@@ -97,6 +97,7 @@ $cart-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 	align-items: center;
 	background-color: var(--me-color-accent-strong);
 	border-radius: var(--me-radius-pill);
+	box-shadow: 0 0 0 2px var(--me-badge-ring, var(--me-color-white)); // obrys v barvě hlavičky odděluje odznak od ikony pod ním
 	box-sizing: border-box;
 	color: var(--me-color-white);
 	display: inline-flex;
@@ -213,6 +214,13 @@ $cart-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 // Po akcích je jediné skrývání přihlašovacího tlačítka v horní liště: účet je teď ikona v hlavičce
 html[data-me-header-actions] .top-navigation-bar .top-nav-button-login {
 	display: none;
+}
+
+// Na mobilu leží odznaky v zelené liště, obrys má její barvu
+@include bp.down(md) {
+	#header .navigation-buttons {
+		--me-badge-ring: var(--me-color-primary);
+	}
 }
 
 @include bp.down(md) {

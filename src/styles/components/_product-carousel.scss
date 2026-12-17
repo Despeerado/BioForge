@@ -16,7 +16,8 @@ $group: "[data-testid^='productGroup_'], .products-block[class*='homepage-produc
 
 // Rozměry karet: na mobilu 42 vw (2 karty a ukázka třetí, peek), od 576 px pevné šířky. Karta je měkká dlaždice
 // bez rámečku a odsazení (_product-card.scss), šířka karty je tedy šířka plochy obrázku. Cena (18 px) a kulaté
-// tlačítko 44 px se vejdou vedle sebe i na 150 px.
+// tlačítko 44 px se vejdou vedle sebe i na 150 px. Viditelné karty (s kusem další): 768 px 3,7, 992 px 4,4,
+// 1200 px 5,2, 1440 px 5,4, od 1920 px 6,6.
 .type-index {
 	--pc-gap: var(--me-space-12);
 	--pc-card-width: 42vw;
@@ -27,11 +28,11 @@ $group: "[data-testid^='productGroup_'], .products-block[class*='homepage-produc
 
 	@include bp.up(md) {
 		--pc-gap: var(--me-space-20);
-		--pc-card-width: 23rem;
+		--pc-card-width: 18rem;
 	}
 
 	@include bp.up(lg) {
-		--pc-card-width: 26rem;
+		--pc-card-width: 20rem;
 	}
 
 	@include bp.up(xl) {
@@ -39,7 +40,7 @@ $group: "[data-testid^='productGroup_'], .products-block[class*='homepage-produc
 	}
 
 	@include bp.up(wide) {
-		--pc-card-width: 30rem;
+		--pc-card-width: 23.5rem;
 	}
 }
 
@@ -56,9 +57,22 @@ $group: "[data-testid^='productGroup_'], .products-block[class*='homepage-produc
 	padding-inline: var(--me-container-edge);
 }
 
-// Nadpis skupiny vlevo na hraně kontejneru (Shoptet ho centruje)
-.type-index .content-wrapper-in > .content > .homepage-group-title {
+// Nadpis skupiny vlevo na hraně kontejneru (Shoptet ho centruje). Classic mu jako .h4 dává písmo textu
+// v řezu 400; typografie odpovídá nadpisům sekcí obsahových bloků (.me-section__title). Platí i pro blog.
+.type-index .content-wrapper-in > .content > .homepage-group-title,
+.type-index .me-blog__head .homepage-group-title {
+	color: var(--me-color-primary);
+	font-family: var(--me-font-heading);
+	font-size: clamp(var(--me-fs-24), 2.4vw, var(--me-fs-32));
+	font-weight: 700;
+	letter-spacing: 0;
+	line-height: var(--me-lh-120);
 	text-align: start;
+	text-transform: none;
+}
+
+.type-index .content-wrapper-in > .content > .homepage-group-title {
+	margin-bottom: var(--me-space-20);
 }
 
 // Region karuselu vkládá komponenta, odsazení dráhy řeší až skupina uvnitř
