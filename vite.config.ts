@@ -12,6 +12,9 @@ export default defineConfig(({ mode }) => {
 	return {
 		define: {
 			__APP_VERSION__: JSON.stringify(pkg.version),
+			// Režim knihovny process.env nenahrazuje a wheel-gestures (embla-carousel-wheel-gestures) ho čte;
+			// v prohlížeči by vyhodil ReferenceError a modul stránky by se nespustil
+			'process.env.NODE_ENV': JSON.stringify(mode === 'production' ? 'production' : 'development'),
 		},
 		plugins: [basicSsl(), shoptetProxy({ shopUrl })],
 		server: { port: 5173, strictPort: true },
