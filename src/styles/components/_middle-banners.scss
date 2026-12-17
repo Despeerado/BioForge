@@ -37,6 +37,11 @@
 			height: 100%;
 			inset: 0;
 			justify-content: flex-start;
+
+			// Mobilní karta 280 px: odsazení 20 px jako na tabletu (16 px působilo nalepeně k okraji)
+			@include bp.down(md) {
+				padding: var(--me-space-20);
+			}
 		}
 	}
 
@@ -64,19 +69,38 @@
 		max-width: 22ch;
 		text-transform: none;
 		text-wrap: balance;
+
+		// Úvodní banner na mobilu: výrazný nadpis nahoře (jako desktop 28 px)
+		@if $top {
+			@include bp.down(md) {
+				font-size: var(--me-fs-28);
+			}
+		}
 	}
 
 	.extended-banner-text {
 		-webkit-box-orient: vertical;
 		-webkit-line-clamp: 2;
 		color: var(--me-color-white);
-		display: none; // pod 768 px jen nadpis a tlačítko
+		display: none; // spodní varianta (střední bannery): popis až od 1200 px
 		font-family: var(--me-font-body);
 		font-size: var(--me-fs-16);
 		line-height: var(--me-lh-150);
 		margin: 0;
 		max-width: 52ch;
 		overflow: hidden;
+
+		// Úvodní bannery jsou na mobilu vysoké karty s volnou plochou nahoře, popis se tam vejde na všech šířkách
+		@if $top {
+			display: -webkit-box;
+
+			// Na úzké kartě menší a hustší popis odsazený od nadpisu: vyplní volnou plochu nad produktem
+			@include bp.down(md) {
+				font-size: var(--me-fs-14);
+				line-height: var(--me-lh-140);
+				margin-top: var(--me-space-16);
+			}
+		}
 	}
 
 	.extended-banner-link {
