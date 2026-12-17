@@ -1,0 +1,354 @@
+@use '../base/breakpoints' as bp;
+
+/* stylelint-disable selector-class-pattern -- třídy Shoptetu jsou camelCase (p-name__codeLabel) */
+@use '../base/mixins' as *;
+
+// Klientské centrum (body.customer-page): menu účtu, přehled, objednávky, detail objednávky, doklady.
+// Formulář Nastavení mého účtu (#register-form) stylují pravidla v pages/_page.scss.
+// Jen vzhled: DOM, pořadí a texty Shoptetu se nemění. Mobilní popisky buněk (.client-table-heading) řeší Classic.
+
+// ---------------------------------------------------------------- Menu účtu (levý sloupec)
+// Stejná plocha jako filtry kategorie: surface s rámečkem a zaoblením, od md vlevo, níže nad obsahem.
+.customer-page .sidebar {
+	background-color: transparent;
+	margin-bottom: var(--me-space-16);
+
+	@include bp.up(md) {
+		margin-bottom: 0;
+	}
+}
+
+.customer-page .sidebar-inner {
+	background-color: var(--me-color-surface);
+	border: 1px solid var(--me-color-border);
+	border-radius: var(--me-radius-xs);
+	padding: var(--me-space-16) var(--me-space-20);
+}
+
+.customer-page .client-center-box {
+	padding: 0;
+
+	ul {
+		display: flex;
+		flex-direction: column;
+		gap: var(--me-space-2);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	li {
+		margin: 0;
+		padding: 0;
+
+		&::before {
+			content: none;
+		}
+	}
+
+	// Tlačítko Odhlásit se
+	li.logout {
+		margin: var(--me-space-4) 0 var(--me-space-12);
+
+		.btn {
+			@include pill-button(4.4rem, var(--me-space-24));
+
+			background-color: var(--me-color-white);
+			border-color: var(--me-color-primary);
+			color: var(--me-color-primary);
+			font-size: var(--me-fs-14);
+			letter-spacing: 0;
+			text-transform: none;
+			transition:
+				background-color 0.2s,
+				color 0.2s;
+
+			&:hover,
+			&:focus-visible {
+				background-color: var(--me-color-primary);
+				color: var(--me-color-white);
+			}
+
+			&:focus-visible {
+				outline: var(--me-focus-outline);
+				outline-offset: var(--me-focus-offset);
+			}
+		}
+	}
+
+	// Odkazy menu: cílová plocha 44 px
+	li:not(.logout) > a {
+		align-items: center;
+		border-radius: var(--me-radius-hairline);
+		color: var(--me-color-text);
+		display: flex;
+		font-size: var(--me-fs-16);
+		font-weight: 400;
+		line-height: var(--me-lh-130);
+		min-height: 4.4rem;
+		padding: var(--me-space-6) var(--me-space-10);
+		text-decoration: none;
+		transition: background-color 0.2s;
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--me-color-surface-fresh);
+			color: var(--me-color-primary);
+		}
+
+		&:focus-visible {
+			outline: var(--me-focus-outline);
+			outline-offset: -3px;
+		}
+	}
+
+	// Jméno zákazníka (první položka, odkaz na přehled) je nadpis menu
+	li:first-child > a {
+		color: var(--me-color-primary);
+		font-family: var(--me-font-heading);
+		font-size: var(--me-fs-20);
+		font-weight: 700;
+	}
+
+	// Aktuální stránka
+	li.active > a {
+		background-color: var(--me-color-surface-fresh);
+		color: var(--me-color-primary);
+		font-weight: 700;
+	}
+}
+
+// ---------------------------------------------------------------- Obsah
+// Classic centruje .content-inner na 800 px, pod menem účtu zabírá obsah celou šířku sloupce.
+.customer-page #content .content-inner {
+	font-size: var(--me-fs-16);
+	line-height: var(--me-lh-150);
+	max-width: none;
+	padding-top: var(--me-space-4);
+}
+
+.customer-page #content {
+	h1,
+	h2,
+	h4 {
+		color: var(--me-color-primary);
+		font-family: var(--me-font-heading);
+		font-weight: 700;
+		letter-spacing: 0;
+		text-transform: none;
+	}
+
+	h1 {
+		font-size: var(--me-fs-32);
+		line-height: var(--me-lh-120);
+		margin: 0 0 var(--me-space-20);
+	}
+
+	h2 {
+		font-size: var(--me-fs-24);
+		line-height: var(--me-lh-120);
+		margin: var(--me-space-32) 0 var(--me-space-12);
+	}
+
+	h4 {
+		font-size: var(--me-fs-18);
+		line-height: var(--me-lh-130);
+		margin: var(--me-space-20) 0 var(--me-space-8);
+	}
+
+	.row h4 {
+		margin-top: 0;
+	}
+
+	// Fakturační a doručovací adresa: na mobilu pod sebou s mezerou
+	.row > [class*='col-'] {
+		margin-bottom: var(--me-space-12);
+	}
+
+	p {
+		font-size: var(--me-fs-16);
+		line-height: var(--me-lh-150);
+		margin: 0 0 var(--me-space-12);
+	}
+
+	// Odkazy v textu (tlačítka a tabulkové odkazy mají vlastní pravidla)
+	p a:not(.btn),
+	.row a:not(.btn) {
+		color: var(--me-color-fresh-strong);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+
+		&:hover {
+			color: var(--me-color-primary);
+		}
+	}
+
+	// Tlačítko Znovu nakoupit a další akce: stejné jako odeslání formulářů
+	.btn.btn-primary {
+		@include pill-button(var(--me-form-control), 3.2rem);
+
+		background-color: var(--me-color-fresh-strong);
+		box-shadow: none;
+		color: var(--me-color-white);
+		letter-spacing: 0;
+		text-decoration: none;
+		text-transform: none;
+		transition:
+			background-color 0.2s,
+			color 0.2s;
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--me-color-primary);
+			color: var(--me-color-white);
+		}
+
+		&:focus-visible {
+			outline: var(--me-focus-outline);
+			outline-offset: var(--me-focus-offset);
+		}
+	}
+}
+
+// ---------------------------------------------------------------- Tabulky (objednávky, detail objednávky, doklady)
+// Vzhled jako tabulka obsahu stránek: zaoblený rám, tmavá hlavička, zebra.
+.customer-page #content table.table {
+	border: 1px solid var(--me-color-border);
+	border-collapse: separate;
+	border-radius: var(--me-form-radius);
+	border-spacing: 0;
+	font-size: var(--me-fs-16);
+	line-height: var(--me-lh-150);
+	margin: 0 0 var(--me-space-20);
+	overflow: hidden;
+	width: 100%;
+
+	th,
+	td {
+		border: 0;
+		border-bottom: 1px solid var(--me-color-border);
+		color: var(--me-color-text);
+		padding: var(--me-space-12) var(--me-space-16);
+		vertical-align: middle;
+	}
+
+	thead th {
+		background-color: var(--me-color-primary);
+		border-bottom: 0;
+		color: var(--me-color-white);
+		font-weight: 600;
+	}
+
+	tbody tr:nth-child(even) {
+		background-color: var(--me-color-surface);
+	}
+
+	tbody tr:last-child td {
+		border-bottom: 0;
+	}
+
+	a:not(.btn) {
+		color: var(--me-color-fresh-strong);
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+
+		&:hover {
+			color: var(--me-color-primary);
+		}
+
+		&:focus-visible {
+			outline: var(--me-focus-outline);
+			outline-offset: var(--me-focus-offset);
+		}
+	}
+
+	.cell--price {
+		text-align: end;
+		white-space: nowrap;
+	}
+
+	// Kód produktu pod názvem v detailu objednávky
+	.p-name__codeLabel,
+	.p-name__code {
+		color: var(--me-color-muted);
+		font-size: var(--me-fs-14);
+		font-style: normal;
+	}
+
+	// Celková cena objednávky
+	.row-summary td {
+		background-color: var(--me-color-surface-fresh);
+		color: var(--me-color-primary);
+		font-size: var(--me-fs-18);
+		text-align: end;
+	}
+
+	.list-summary {
+		margin: 0;
+
+		dt,
+		dd {
+			display: inline;
+			font-weight: 700;
+			margin: 0;
+		}
+	}
+}
+
+// Stav objednávky (Nevyřízená, Vyřízená...): neutrální štítek, barvy stavů dodává nativní .status-N
+.customer-page #content .status {
+	background-color: var(--me-color-surface);
+	border: 1px solid var(--me-color-border);
+	border-radius: var(--me-radius-pill);
+	color: var(--me-color-text);
+	display: inline-block;
+	font-size: var(--me-fs-14);
+	font-weight: 600;
+	line-height: var(--me-lh-120);
+	padding: var(--me-space-4) var(--me-space-12);
+}
+
+// Mobil: Classic (table-mobile-enriched) převádí řádky na karty s popisky buněk; zebra a hlavička se tam nepoužívají
+@include bp.down(md) {
+	.customer-page #content table.table-mobile-enriched {
+		background-color: transparent;
+		border: 0;
+		border-radius: 0;
+		overflow: visible;
+
+		tbody tr:nth-child(even) {
+			background-color: transparent;
+		}
+
+		tbody tr:not(.row-summary) {
+			background-color: var(--me-color-white);
+			border: 1px solid var(--me-color-border);
+			border-radius: var(--me-form-radius);
+			display: block;
+			margin-bottom: var(--me-space-12);
+			padding: var(--me-space-8) var(--me-space-16);
+		}
+
+		tbody td {
+			border-bottom: 0;
+			padding: var(--me-space-6) 0;
+			text-align: start;
+		}
+
+		.cell--price {
+			text-align: start;
+			white-space: normal;
+		}
+
+		.client-table-heading {
+			color: var(--me-color-muted);
+			font-size: var(--me-fs-14);
+			font-weight: 600;
+		}
+
+		.row-summary td {
+			text-align: start;
+		}
+	}
+}
