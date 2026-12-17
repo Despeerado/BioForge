@@ -1,28 +1,26 @@
 import EmblaCarousel, { type EmblaCarouselType, type EmblaOptionsType } from 'embla-carousel';
 import { carouselPlugins } from '../core/embla';
-import { ICON_BLOG_PLACEHOLDER } from '../core/icons';
 import { devLog } from '../core/log';
 import { attachCarouselControls, type CarouselControls } from './carousel-controls';
-import { findProductGroups } from './product-carousel';
 
-// Sekce Blog na úvodní stránce: karusel posledních článků. Články se načtou z výpisu Shoptetu
-//   /nase-novinky/ > .news-wrapper#newsWrapper > .news-item > .text > a.title[data-testid=textArticleTitle] + time + .description
-// Výpis nemá miniaturu ani samostatný perex, proto karta bere první obrázek z položky (pokud existuje)
-// a jinak zobrazí placeholder. Sekce vzniká jen v JS (bez něj se nic nevloží) a při chybě fetch zůstane stránka beze změny.
+// Sekce Nové články na úvodní stránce: karusel nad nativním blokem Shoptetu (zapíná se v adminu)
+//   div.homepage-blog-wrapper.row.blog-wrapper > div.homepage-group-title + div.news-item > a > (.image + .text)
+// Komponenta nic nenačítá: wrapper se stane kontejnerem Embla (zůstanou třídy i obsah karet) a vloží se do
+// regionu s hlavičkou. Nativní nadpis se přesune do hlavičky vedle odkazu Zobrazit vše (/nase-novinky/).
+// Lazy load obrázků (data-src) řeší Shoptet, komponenta na obrázky nesahá.
 // Styly: src/styles/components/_blog-carousel.scss (blok me-blog).
 
 const BLOCK = 'me-blog';
+const WRAPPER_SELECTOR = '.homepage-blog-wrapper';
+const TITLE_CLASS = 'homepage-group-title';
 const LIST_URL = '/nase-novinky/';
-export const MAX_ARTICLES = 10;
 
-export interface BlogArticle {
-	title: string;
-	url: string;
-	/** Datum tak, jak ho vypisuje Shoptet (např. 10.12.2026), prázdné, když ho výpis nemá */
-	date: string;
-	/** Hodnota atributu datetime pro prvek time */
-	dateTime: string;
-	image: { src: string; alt: string; width: number; height: number } | null;
+export interface BlogCarouselDom {
+	root: HTMLElement;
+	stage: HTMLElement;
+	viewport: HTMLElement;
+	container: HTMLElement;
+	slides: HTMLElement[];
 }
 
 export interface BlogCarouselHandle {
@@ -32,137 +30,102 @@ export interface BlogCarouselHandle {
 }
 
 const instances = new WeakMap<HTMLElement, BlogCarouselHandle>();
-let pending: Promise<HTMLElement | null> | null = null;
 
-function positiveInt(value: string | null): number {
-	const parsed = Number.parseInt(value ?? '', 10);
-	return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+export function findBlogWrapper(scope: ParentNode = document): HTMLElement | null {
+	return scope.querySelector<HTMLElement>(WRAPPER_SELECTOR);
 }
 
-/** Vyparsuje články z HTML výpisu /nase-novinky/ (nejvýš MAX_ARTICLES, bez položek bez nadpisu nebo odkazu). */
-export function parseArticles(html: string): BlogArticle[] {
-	const doc = new DOMParser().parseFromString(html, 'text/html');
-	const articles: BlogArticle[] = [];
-	for (const item of Array.from(doc.querySelectorAll('.news-wrapper .news-item'))) {
-		const link = item.querySelector<HTMLAnchorElement>('a.title[data-testid="textArticleTitle"], a.title');
-		const title = link?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
-		const url = link?.getAttribute('href')?.trim() ?? '';
-		if (!title || !url) continue;
+function blogSlides(wrapper: HTMLElement): HTMLElement[] {
+	return Array.from(wrapper.children).filter((child): child is HTMLElement => child instanceof HTMLElement && child.classList.contains('news-item'));
+}
 
-		const time = item.querySelector('time');
-		const img = item.querySelector('img');
-		const src = img?.getAttribute('data-src') || img?.getAttribute('src') || '';
-		articles.push({
-			title,
-			url,
-			date: time?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
-			dateTime: time?.getAttribute('datetime')?.trim() ?? '',
-			image:
-				img && src && !src.startsWith('data:')
-					? { src, alt: img.getAttribute('alt') ?? '', width: positiveInt(img.getAttribute('width')), height: positiveInt(img.getAttribute('height')) }
-					: null,
-		});
-		if (articles.length >= MAX_ARTICLES) break;
+/**
+ * Obalí nativní blok do regionu (region > hlavička + stage > viewport > wrapper). Karty se jen označí,
+ * jejich obsah se nemění. Při opakovaném volání vrací existující prvky.
+ */
+export function buildBlogCarouselDom(wrapper: HTMLElement): BlogCarouselDom | null {
+	const existing = wrapper.closest<HTMLElement>(`.${BLOCK}`);
+	const slides = blogSlides(wrapper);
+	if (existing) {
+		const stage = existing.querySelector<HTMLElement>(`.${BLOCK}__stage`);
+		const viewport = existing.querySelector<HTMLElement>(`.${BLOCK}__viewport`);
+		return stage && viewport && slides.length > 0 ? { root: existing, stage, viewport, container: wrapper, slides } : null;
 	}
-	return articles;
-}
+	if (slides.length === 0 || !wrapper.parentElement) return null;
 
-function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string): HTMLElementTagNameMap[K] {
-	const element = document.createElement(tag);
-	element.className = className;
-	if (text !== undefined) element.textContent = text;
-	return element;
-}
-
-function placeholder(): HTMLElement {
-	const wrap = el('div', `${BLOCK}__media ${BLOCK}__media--empty`);
-	wrap.setAttribute('aria-hidden', 'true');
-	wrap.insertAdjacentHTML('beforeend', ICON_BLOG_PLACEHOLDER);
-	return wrap;
-}
-
-function buildCard(article: BlogArticle, index: number, total: number): HTMLElement {
-	const card = el('article', `${BLOCK}__slide`);
-	card.setAttribute('role', 'group');
-	card.setAttribute('aria-roledescription', 'slide');
-	card.setAttribute('aria-label', `${index + 1} z ${total}`);
-
-	const inner = el('div', `${BLOCK}__card`);
-	if (article.image) {
-		const media = el('div', `${BLOCK}__media`);
-		const img = document.createElement('img');
-		img.className = `${BLOCK}__image`;
-		img.src = article.image.src;
-		img.alt = article.image.alt;
-		img.setAttribute('loading', 'lazy');
-		img.setAttribute('decoding', 'async');
-		img.draggable = false;
-		// Rozměry kvůli CLS; poměr karty vynutí CSS (aspect-ratio + object-fit)
-		img.width = article.image.width || 640;
-		img.height = article.image.height || 480;
-		media.appendChild(img);
-		inner.appendChild(media);
-	} else {
-		inner.appendChild(placeholder());
-	}
-
-	const body = el('div', `${BLOCK}__body`);
-	if (article.date) {
-		const time = el('time', `${BLOCK}__date`, article.date);
-		if (article.dateTime) time.setAttribute('datetime', article.dateTime);
-		body.appendChild(time);
-	}
-	// Odkaz je jen v nadpisu, celou kartu klikací dělá ::after odkazu
-	const heading = el('h3', `${BLOCK}__name`);
-	const link = el('a', `${BLOCK}__link`, article.title);
-	link.href = article.url;
-	link.draggable = false;
-	heading.appendChild(link);
-	body.appendChild(heading);
-	inner.appendChild(body);
-	card.appendChild(inner);
-	return card;
-}
-
-/** Sestaví sekci (header s odkazem Zobrazit vše + viewport s kartami). Bez článků vrací null. */
-export function buildBlogSection(articles: BlogArticle[]): HTMLElement | null {
-	if (articles.length === 0) return null;
-	const list = articles.slice(0, MAX_ARTICLES);
-
-	const root = el('section', BLOCK);
+	const root = document.createElement('section');
+	root.className = BLOCK;
 	root.setAttribute('role', 'region');
 	root.setAttribute('aria-roledescription', 'carousel');
-	root.setAttribute('aria-labelledby', `${BLOCK}-title`);
 
-	const head = el('div', `${BLOCK}__head`);
-	const title = el('h2', `${BLOCK}__title homepage-group-title h4`, 'Z našeho blogu');
-	title.id = `${BLOCK}-title`;
-	const all = el('a', `${BLOCK}__all me-btn me-btn--outline`, 'Zobrazit vše');
+	const head = document.createElement('div');
+	head.className = `${BLOCK}__head`;
+	const title = wrapper.querySelector<HTMLElement>(`:scope > .${TITLE_CLASS}`);
+	if (title) {
+		title.classList.add(`${BLOCK}__title`);
+		if (!title.id) title.id = `${BLOCK}-title`;
+		root.setAttribute('aria-labelledby', title.id);
+		head.appendChild(title);
+	} else {
+		root.setAttribute('aria-label', 'Nové články');
+	}
+	const all = document.createElement('a');
+	all.className = `${BLOCK}__all me-btn me-btn--outline`;
 	all.href = LIST_URL;
-	head.append(title, all);
+	all.textContent = 'Zobrazit vše';
+	head.appendChild(all);
 
-	const stage = el('div', `${BLOCK}__stage`);
-	const viewport = el('div', `${BLOCK}__viewport`);
-	const container = el('div', `${BLOCK}__container`);
-	list.forEach((article, index) => container.appendChild(buildCard(article, index, list.length)));
-	viewport.appendChild(container);
+	const stage = document.createElement('div');
+	stage.className = `${BLOCK}__stage`;
+	const viewport = document.createElement('div');
+	viewport.className = `${BLOCK}__viewport`;
+
+	wrapper.before(root);
+	viewport.appendChild(wrapper);
 	stage.appendChild(viewport);
 	root.append(head, stage);
-	return root;
+
+	wrapper.classList.add(`${BLOCK}__container`);
+	slides.forEach((slide, index) => {
+		slide.classList.add(`${BLOCK}__slide`);
+		slide.setAttribute('role', 'group');
+		slide.setAttribute('aria-roledescription', 'slide');
+		slide.setAttribute('aria-label', `${index + 1} z ${slides.length}`);
+		// Zabrání nativnímu tažení odkazu a obrázku, které by kolidovalo s tažením karuselu
+		slide.querySelectorAll('a, img').forEach((element) => element.setAttribute('draggable', 'false'));
+	});
+
+	return { root, stage, viewport, container: wrapper, slides };
 }
 
-/** Spustí Emblu nad hotovou sekcí (musí být ve stránce kvůli měření). */
-export function initBlogEmbla(root: HTMLElement): BlogCarouselHandle | null {
-	const existing = instances.get(root);
-	if (existing) return existing;
-	const stage = root.querySelector<HTMLElement>(`.${BLOCK}__stage`);
-	const viewport = root.querySelector<HTMLElement>(`.${BLOCK}__viewport`);
-	const container = root.querySelector<HTMLElement>(`.${BLOCK}__container`);
-	if (!stage || !viewport || !container) return null;
+/** Vodorovné odsazení dráhy (hrana kontejneru) v px, ze kterého se počítá zarovnání snapů. */
+function trackEdge(container: HTMLElement): number {
+	return parseFloat(getComputedStyle(container).paddingInlineStart) || 0;
+}
 
-	const edge = (): number => parseFloat(getComputedStyle(container).paddingInlineStart) || 0;
+/** Kolik karet se vejde do šířky kontejneru, nejméně 1. O tolik se posune šipka. */
+function cardsPerPage(dom: BlogCarouselDom): number {
+	const { viewport, container, slides } = dom;
+	const gap = parseFloat(getComputedStyle(container).columnGap) || 0;
+	const width = slides[0]?.getBoundingClientRect().width ?? 0;
+	if (width <= 0) return 1;
+	const available = viewport.clientWidth - 2 * trackEdge(container);
+	return Math.max(Math.floor((available + gap) / (width + gap)), 1);
+}
+
+/** Spustí karusel nad nativním blokem článků. Opakované volání vrací stejnou instanci, bez karet vrací null. */
+export function initBlogCarousel(scope: ParentNode = document): BlogCarouselHandle | null {
+	const wrapper = findBlogWrapper(scope);
+	if (!wrapper) return null;
+	const existing = instances.get(wrapper);
+	if (existing) return existing;
+
+	const dom = buildBlogCarouselDom(wrapper);
+	if (!dom) return null;
+	const { root, stage, viewport, container, slides } = dom;
+
 	const options: EmblaOptionsType = {
-		align: edge,
+		align: () => trackEdge(container),
 		containScroll: 'trimSnaps',
 		loop: false,
 		watchDrag: (api) => api.canScrollPrev() || api.canScrollNext(),
@@ -180,13 +143,7 @@ export function initBlogEmbla(root: HTMLElement): BlogCarouselHandle | null {
 			next: 'Další články',
 			dot: (position, count) => `Přejít na pozici ${position + 1} z ${count}`,
 		},
-		getStep: () => {
-			const slide = container.firstElementChild as HTMLElement | null;
-			const width = slide?.getBoundingClientRect().width ?? 0;
-			if (width <= 0) return 1;
-			const gap = parseFloat(getComputedStyle(container).columnGap) || 0;
-			return Math.max(Math.floor((viewport.clientWidth - 2 * edge() + gap) / (width + gap)), 1);
-		},
+		getStep: () => cardsPerPage(dom),
 	});
 
 	const handle: BlogCarouselHandle = {
@@ -195,50 +152,10 @@ export function initBlogEmbla(root: HTMLElement): BlogCarouselHandle | null {
 		destroy() {
 			controls.destroy();
 			embla.destroy();
-			instances.delete(root);
-			root.remove();
+			instances.delete(wrapper);
 		},
 	};
-	instances.set(root, handle);
+	instances.set(wrapper, handle);
+	devLog('blog carousel ready', slides.length);
 	return handle;
-}
-
-/** Místo pro sekci: za posledním karuselem produktové skupiny, jinak na konec hlavního obsahu. */
-function insertSection(root: HTMLElement): boolean {
-	const groups = findProductGroups(document);
-	const last = groups[groups.length - 1];
-	if (last) {
-		(last.closest<HTMLElement>('.product-carousel') ?? last).after(root);
-		return true;
-	}
-	const main = document.querySelector<HTMLElement>('main.content');
-	if (!main) return false;
-	main.appendChild(root);
-	return true;
-}
-
-async function load(): Promise<HTMLElement | null> {
-	const existing = document.querySelector<HTMLElement>(`.${BLOCK}`);
-	if (existing) return existing;
-	try {
-		const response = await fetch(LIST_URL, { credentials: 'same-origin' });
-		if (!response.ok) return null;
-		const root = buildBlogSection(parseArticles(await response.text()));
-		// Mezitím mohla sekci vložit jiná instance
-		if (!root || document.querySelector(`.${BLOCK}`) || !insertSection(root)) return null;
-		initBlogEmbla(root);
-		devLog('blog carousel ready', root.querySelectorAll(`.${BLOCK}__slide`).length);
-		return root;
-	} catch (error) {
-		devLog('blog carousel failed', error);
-		return null;
-	}
-}
-
-/** Načte články a vloží sekci Blog. Opakované volání (i souběžné) vloží sekci jen jednou. */
-export function initBlogCarousel(): Promise<HTMLElement | null> {
-	pending ??= load().finally(() => {
-		pending = null;
-	});
-	return pending;
 }

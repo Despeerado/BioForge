@@ -124,9 +124,6 @@ export const ICON_HEADSET = svgIcon(['M4 14v-2a8 8 0 0 1 16 0v2', 'M4 14h2.5v4.5
 	className: 'me-support__placeholder-icon',
 });
 
-// Blog: zástupná kniha bez fotky (dekoraci skrývá rodič)
-export const ICON_BLOG_PLACEHOLDER = svgIcon('M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z', { ariaHidden: false, className: 'me-blog__placeholder' });
-
 // Toolbar kategorie
 export const ICON_FILTER = svgIcon('M3 5h18l-7 8v6l-4 2v-8z', { size: 18, strokeWidth: 2, className: 'me-cat-toolbar__icon' });
 export const ICON_CHEVRON_DOWN = svgIcon('M6 9l6 6 6-6', { size: 16, strokeWidth: 2.2, className: 'me-cat-toolbar__chevron' });

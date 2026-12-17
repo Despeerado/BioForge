@@ -60,6 +60,12 @@
 
 // Od 768 px: stejná mezera mezi sekcemi (dřív 57 až 110 px podle dvojice sekcí). Svislé okraje sousedních bloků
 // se slučují, proto mají horní i spodní okraj stejnou hodnotu.
+// Poslední sekce obsahu (karusel článků, bez něj karusel produktů) má pod sebou mezeru k lince uvítacího pásu.
+// Pás má margin 0, okraj sekce přes obaly .content propadne až nad linku.
+.type-index .content-wrapper-in > .content > :last-child {
+	margin-bottom: var(--me-home-gap);
+}
+
 // Karusel bannerů: pod řadou teček nic navíc (Shoptet 20 px padding a 20 px okraj), mezeru dává další sekce
 .type-index .homepage-box.before-carousel {
 	margin-bottom: 0;

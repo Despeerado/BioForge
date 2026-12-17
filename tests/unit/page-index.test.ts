@@ -4,12 +4,7 @@ const calls: string[] = [];
 
 vi.mock('../../src/components/banner-carousel', () => ({ initBannerCarousel: () => calls.push('banner') }));
 vi.mock('../../src/components/product-carousel', () => ({ initProductCarousels: () => calls.push('products') }));
-vi.mock('../../src/components/blog-carousel', () => ({
-	initBlogCarousel: () => {
-		calls.push('blog');
-		return Promise.resolve(null);
-	},
-}));
+vi.mock('../../src/components/blog-carousel', () => ({ initBlogCarousel: () => calls.push('blog') }));
 
 describe('pages/index init', () => {
 	afterEach(() => {

@@ -13,6 +13,6 @@ export function init(): void {
 		initProductCarousels();
 	});
 	whenIdle(() => {
-		void initBlogCarousel();
+		initBlogCarousel();
 	});
 }

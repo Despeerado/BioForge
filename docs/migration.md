@@ -13,7 +13,7 @@ Postup obnovy krok za krokem: `~/Desktop/BioForge/backup/2026-12-11/RESTORE.md`.
 ## Místa v kódu závislá na instanci
 
 - Adresa: `.env` `SHOP_URL`, `vite.config.ts:10`, `playwright.config.ts:3`, `scripts/backup.mjs:17`.
-- Slugy a stránky: `/sortiment/` (`src/core/catalog.ts:5`, `article.ts:150`, `search-empty.ts:43`, `not-found.ts:9`, `_navigation.scss:233`), `/oblibene/` a třída `in-oblibene` (`router.ts:5`, `header-actions.ts:10`, `toast.ts:138`, `_favorites.scss`), `/kontakty/` (`search-empty.ts:51`, `not-found.ts:20,80`), `/nase-novinky/` (`blog-carousel.ts:13`).
+- Slugy a stránky: `/sortiment/` (`src/core/catalog.ts:5`, `article.ts:150`, `search-empty.ts:43`, `not-found.ts:9`, `_navigation.scss:233`), `/oblibene/` a třída `in-oblibene` (`router.ts:5`, `header-actions.ts:10`, `toast.ts:138`, `_favorites.scss`), `/kontakty/` (`search-empty.ts:51`, `not-found.ts:20,80`), `/nase-novinky/` (`blog-carousel.ts:16`).
 - Patička: slugy stránek a kategorií (`src/components/site-footer.ts:32-76`).
 - Obchodní data: `src/data/shop.ts` (práh dopravy zdarma 1 500 Kč, měna), `src/data/contact.ts` (demo kontakty, sítě, otevírací doba, dopravci a platby).
 - Loader: `scripts/loader.mjs` (verze z `package.json`, cesty písem šablony), tag a `dist/` musí být na GitHubu.

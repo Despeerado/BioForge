@@ -1,4 +1,5 @@
-// Sekce Blog na úvodní stránce (Embla, src/components/blog-carousel.ts): karusel posledních článků.
+// Sekce Nové články na úvodní stránce (Embla, src/components/blog-carousel.ts): karusel nad nativním blokem
+// Shoptetu .homepage-blog-wrapper (karty .news-item > a). Bez JS zůstává nativní blok jako zalomená mřížka karet.
 // Region je kontejner (container-type), počet viditelných karet se řídí jeho šířkou, ne oknem:
 // do 479 px jedna karta a kus další, od 480 px dvě, od 640 px tři, od 880 px čtyři, od 1140 px pět.
 // Region je přes celou šířku obalu (jako produktové karusely): hlavička i dráha si odsazení na hranu obsahu
@@ -7,9 +8,42 @@
 @use 'carousel-controls' as controls;
 @use '../base/breakpoints' as bp;
 
-// Region vkládá komponenta jako přímého potomka .content, odsazení si řeší uvnitř
+// Region vkládá komponenta na místo nativního bloku (přímý potomek .content), odsazení si řeší uvnitř
 .type-index .content-wrapper-in > .content > .me-blog {
 	padding-inline: 0;
+}
+
+// Nativní blok: Bootstrap .row (záporné okraje) a Shoptet odsazení přebíjí specificita 0,3,0 a víc.
+// Před inicializací (a bez JS) leží blok přímo v .content jako zalomená řada karet se šířkou --bc-card.
+.type-index .homepage-blog-wrapper {
+	box-sizing: border-box;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--bc-gap, var(--me-space-16));
+	justify-content: flex-start;
+	margin-block: var(--me-home-gap);
+	margin-inline: 0;
+
+	// Clearfix Bootstrap .row (::before, ::after) by ve flexu dělal prázdnou položku s mezerou
+	&::before,
+	&::after {
+		display: none;
+	}
+
+	> .homepage-group-title {
+		flex: 0 0 100%;
+		margin: 0;
+	}
+
+	> .news-item {
+		box-sizing: border-box;
+		flex: 0 0 var(--bc-card, 28rem);
+		float: none;
+		margin: 0;
+		max-width: none;
+		padding: 0;
+		width: var(--bc-card, 28rem);
+	}
 }
 
 .me-blog {
@@ -18,7 +52,7 @@
 	box-sizing: border-box;
 	container-type: inline-size;
 	font-family: var(--me-font-body);
-	margin-block: var(--me-space-32);
+	margin-block: var(--me-home-gap);
 	position: relative;
 
 	&__head {
@@ -79,129 +113,120 @@
 		overflow: clip visible;
 	}
 
-	// Dráha: vlevo hrana obsahu, vpravo ji dělá okraj poslední karty. Při málo kartách zůstávají vlevo.
-	&__container {
+	// Dráha je nativní wrapper článků. Vlevo hrana obsahu, vpravo ji dělá okraj poslední karty. Při málo kartách zůstávají vlevo.
+	// Prefix .type-index (0,3,0) přebíjí mobilní okraje Bootstrap .row a zarovnání na střed z Shoptetu
+	.type-index &__container.homepage-blog-wrapper {
+		align-items: stretch;
 		display: flex;
 		flex-wrap: nowrap;
 		gap: var(--bc-gap);
+		justify-content: flex-start;
+		margin: 0;
 		padding-block: var(--me-space-4) var(--me-space-12);
 		padding-inline: var(--bc-edge) 0;
 		touch-action: pan-y pinch-zoom;
 	}
 
-	&__slide {
-		box-sizing: border-box;
-		flex: 0 0 var(--bc-card);
+	// Slide (.news-item) s kartou. Prefix 0,3,0 přebíjí Shoptet písma, šířky a odsazení.
+	&__container.homepage-blog-wrapper > &__slide {
+		display: flex;
 		min-width: 0;
-		width: var(--bc-card);
 
 		&:last-child {
 			margin-inline-end: var(--bc-edge);
 		}
-	}
 
-	// Karta: zaoblení, rámeček a hover jako u produktových karet
-	&__card {
-		background-color: var(--me-color-surface);
-		border: 1px solid var(--me-color-border);
-		border-radius: var(--me-blog-radius);
-		display: flex;
-		flex-direction: column;
-		height: 100%;
-		overflow: hidden;
-		position: relative;
-		transition:
-			border-color 0.2s,
-			box-shadow 0.2s;
-
-		&:hover,
-		&:focus-within {
-			border-color: var(--me-color-fresh-strong);
-			box-shadow: var(--me-shadow-sm);
-		}
-	}
-
-	// Poměr 4:3 drží rámec i bez načteného obrázku (žádný posun layoutu)
-	&__media {
-		aspect-ratio: 4 / 3;
-		background-color: var(--me-color-surface-fresh);
-		display: block;
-		overflow: hidden;
-		width: 100%;
-
-		&--empty {
-			align-items: center;
-			color: var(--me-color-fresh-strong);
+		> a {
+			background-color: var(--me-color-surface);
+			border: 1px solid var(--me-color-border);
+			border-radius: var(--me-blog-radius);
+			color: inherit;
 			display: flex;
-			justify-content: center;
-		}
-	}
+			flex-direction: column;
+			flex: 1;
+			min-width: 0;
+			overflow: hidden;
+			position: relative;
+			text-decoration: none;
+			transition:
+				border-color 0.2s,
+				box-shadow 0.2s;
 
-	&__image {
-		display: block;
-		height: 100%;
-		max-width: none;
-		object-fit: cover;
-		width: 100%;
-	}
+			&:hover,
+			&:focus-visible {
+				border-color: var(--me-color-fresh-strong);
+				box-shadow: var(--me-shadow-sm);
+			}
 
-	&__placeholder {
-		fill: none;
-		height: 4.8rem;
-		stroke: currentcolor;
-		stroke-linecap: round;
-		stroke-linejoin: round;
-		stroke-width: 1.6;
-		width: 4.8rem;
-	}
-
-	&__body {
-		display: flex;
-		flex: 1;
-		flex-direction: column;
-		gap: var(--me-space-6);
-		padding: var(--me-space-16) var(--me-space-20) var(--me-space-20);
-	}
-
-	&__date {
-		color: var(--me-color-muted);
-		font-size: var(--me-fs-14);
-		line-height: var(--me-lh-120);
-	}
-
-	&__name {
-		font-family: var(--me-font-heading);
-		font-size: var(--me-fs-18);
-		font-weight: 700;
-		line-height: var(--me-lh-130);
-		margin: 0;
-		text-transform: none;
-	}
-
-	// Odkaz je jen v nadpisu, ::after ho roztáhne přes celou kartu
-	&__link {
-		color: var(--me-color-primary);
-		text-decoration: none;
-
-		&::after {
-			content: '';
-			inset: 0;
-			position: absolute;
-		}
-
-		&:hover {
-			color: var(--me-color-fresh-strong);
-		}
-
-		&:focus-visible {
-			outline: none;
-
-			&::after {
-				border-radius: var(--me-blog-radius);
+			&:focus-visible {
 				box-shadow:
 					0 0 0 3px var(--me-carousel-focus-inner),
 					0 0 0 6px var(--me-carousel-focus-outer);
+				outline: none;
 			}
+		}
+
+		// Poměr 4:3 drží rámec i bez načteného obrázku (žádný posun layoutu), nativní obrázek je 16:9
+		.image {
+			aspect-ratio: 4 / 3;
+			background-color: var(--me-color-surface-fresh);
+			display: block;
+			margin: 0;
+			overflow: hidden;
+			padding: 0;
+			width: 100%;
+		}
+
+		.image img {
+			display: block;
+			height: 100%;
+			max-width: none;
+			object-fit: cover;
+			width: 100%;
+		}
+
+		.text {
+			background: transparent;
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+			gap: var(--me-space-8);
+			margin: 0;
+			padding: var(--me-space-16) var(--me-space-20) var(--me-space-20);
+		}
+
+		.title {
+			color: var(--me-color-primary);
+			display: block;
+			font-family: var(--me-font-heading);
+			font-size: var(--me-fs-18);
+			font-weight: 700;
+			line-height: var(--me-lh-130);
+			margin: 0;
+			padding: 0;
+			text-transform: none;
+		}
+
+		a:hover .title {
+			color: var(--me-color-fresh-strong);
+		}
+
+		// Perex nejvýš tři řádky
+		.description {
+			-webkit-box-orient: vertical;
+			-webkit-line-clamp: 3;
+			color: var(--me-color-muted);
+			display: -webkit-box;
+			font-size: var(--me-fs-16);
+			line-height: var(--me-lh-140);
+			margin: 0;
+			overflow: hidden;
+			padding: 0;
+		}
+
+		// Celou kartu už dělá klikací odkaz, vizuální "Číst článek" nic nepřidává
+		.read-article {
+			display: none;
 		}
 	}
 
